@@ -58,6 +58,12 @@ body.panel-open header,body.panel-open .bottom{display:none}
 body.panel-open #homePage > :not(.panel){display:none!important}
 body.panel-open #homePage{padding-top:18px}
 body.panel-open .panel.active{display:block;position:relative;inset:auto;left:auto;top:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:none;height:auto;min-height:calc(100vh - 36px);margin:0;border-radius:20px;overflow:visible;box-shadow:0 4px 20px #202b4808}
+
+.admin-entry{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:26px 0 10px;padding:13px;border:1px solid #d9dee7;border-radius:12px;background:#fff;color:#667085;font-size:13px;font-weight:700;cursor:pointer}
+.admin-entry:active{background:#f4f6f9}
+#adminLogin.panel{background:#f1f5f9;border:1px solid #d8e0ea}
+#adminLogin .primary{background:#263b59}
+.admin-caption{text-align:center;color:#667085;font-size:13px;margin:-8px 0 22px}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -112,6 +118,15 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <div class="field"><label>Nom complet du bénéficiaire</label><input placeholder="Nom et prénom" required></div>
 <button class="primary">Retirer</button><div class="notice">Maquette : aucun retrait réel n'a été demandé. L'API autorisée sera connectée côté serveur.</div></form></section>
 <p class="subtle">Les transactions visibles sont des exemples de présentation, pas des opérations réelles.</p>
+<section id="adminLogin" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Connexion administrateur</h2></div>
+<div class="admin-caption">Accès réservé à l'administration Bet-Recharge</div>
+<form onsubmit="adminLoginPreview(event)">
+<div class="field"><label>Identifiant administrateur</label><input autocomplete="username" placeholder="Votre identifiant" required></div>
+<div class="field"><label>Mot de passe</label><input type="password" autocomplete="current-password" placeholder="Votre mot de passe" required></div>
+<button class="primary" type="submit">Se connecter</button>
+<p class="notice show">Aperçu uniquement : la connexion sécurisée et le tableau de bord seront activés après configuration du service d'authentification.</p>
+</form></section>
+<button class="admin-entry" type="button" onclick="openPanel('adminLogin')"><span aria-hidden="true">♙</span> ADMINISTRATION</button>
 </main>
 <nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil">⌂</button><button onclick="showNotice('Promotions','Les annonces seront disponibles ici.')" aria-label="Promotions">◢</button><button onclick="showNotice('Assistance','Le support client sera connecté ici.')" aria-label="Assistance">◉</button></nav>
 </div>
@@ -124,4 +139,5 @@ function showNotice(title,msg){alert(title+'\n\n'+msg)}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function setAuth(mode){document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');document.getElementById('nameField').style.display=mode==='register'?'block':'none';document.getElementById('authSubmit').textContent=mode==='login'?'Se connecter':'Créer mon compte'}
 function authDemo(e){e.preventDefault();alert('Interface de démonstration. Le serveur d’authentification sera ajouté avant la mise en production.')}
+function adminLoginPreview(e){e.preventDefault();alert('La connexion administrateur sera activée après configuration de l’authentification sécurisée.');}
 </script></body></html>
