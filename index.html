@@ -102,7 +102,8 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil">⌂</button><button onclick="showNotice('Promotions','Les annonces seront disponibles ici.')" aria-label="Promotions">◢</button><button onclick="showNotice('Assistance','Le support client sera connecté ici.')" aria-label="Assistance">◉</button></nav>
 </div>
 <script>
-function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.add('panel-open');document.getElementById(id).scrollTop=0}\nfunction closePanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.body.classList.remove('panel-open');window.scrollTo({top:0,behavior:'smooth'})}
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.add('panel-open');document.getElementById(id).scrollTop=0}
+function closePanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.body.classList.remove('panel-open');window.scrollTo({top:0,behavior:'smooth'})}
 function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
 function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}form.querySelector('.notice').classList.add('show')}
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
