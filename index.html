@@ -249,6 +249,34 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 .network-moov i{right:auto!important;top:auto!important;width:11px!important;height:22px!important;margin-left:-3px!important}
 .network-celtiis i{right:auto!important;top:auto!important;width:12px!important;height:9px!important;margin-left:-3px!important}
 }
+
+/* Ajustement esthétique final des flèches */
+.network-moov i{
+  margin-left:-4px!important;
+  width:11px!important;
+  flex-basis:11px!important;
+  height:22px!important;
+  border-right:3px solid #fff!important;
+  border-bottom:3px solid #fff!important;
+  border-radius:0 85% 28% 0!important;
+  transform:rotate(-16deg)!important;
+}
+.network-moov i:after{
+  right:-4px!important;
+  top:-2px!important;
+  transform:rotate(0deg)!important;
+}
+.network-celtiis i{
+  margin-left:-4px!important;
+  transform:translateY(-3px) rotate(18deg)!important;
+}
+.network-celtiis i:after{
+  top:-5px!important;
+}
+@media(max-width:390px){
+  .network-moov i{margin-left:-4px!important;width:10px!important;flex-basis:10px!important;height:20px!important}
+  .network-celtiis i{margin-left:-4px!important;transform:translateY(-3px) rotate(18deg)!important}
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
