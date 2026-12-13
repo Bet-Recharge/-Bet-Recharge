@@ -201,6 +201,15 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
  .address-detail span{font-size:11px!important}
 }
 
+
+/* Moyens de paiement : présentation commune dans Dépôt et Retrait */
+.networks{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;gap:clamp(6px,2vw,14px)!important;margin:10px 0 2px!important;padding:13px 10px!important;background:#edf2f8!important;border:2px solid #cbd8e9!important;border-radius:23px!important;box-shadow:0 7px 20px #243b5b20!important}
+.network{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:58px!important;padding:8px 4px!important;border:0!important;border-radius:15px!important;font-size:clamp(14px,4vw,22px)!important;font-weight:900!important;letter-spacing:-.5px!important;overflow:hidden!important;cursor:pointer!important}
+.network-mtn{background:#ffd52b!important;color:#ffd52b!important}.network-mtn span{display:inline-block;background:#07549b;color:#ffdf38;border-radius:50%;padding:7px 9px;font-style:italic}
+.network-moov{background:#ff780c!important;color:#fff!important}.network-moov span{font-size:clamp(16px,4.4vw,24px)!important;font-style:italic}.network-moov i{position:absolute;right:5px;top:9px;width:15px;height:31px;border-right:4px solid #fff;border-radius:0 100% 100% 0;transform:rotate(-12deg)}
+.network-celtiis{background:#07539a!important;color:#fff!important;font-style:italic}.network-celtiis i{position:absolute;top:7px;right:19%;width:15px;height:10px;border-top:3px solid #8bc63f;border-radius:50%}
+.network[aria-pressed=true]{outline:3px solid #20232b!important;outline-offset:2px!important;filter:brightness(.92)!important}
+@media(max-width:390px){.networks{gap:5px!important;padding:10px 7px!important}.network{min-height:52px!important;border-radius:13px!important;font-size:14px!important}.network-mtn span{padding:6px 7px!important}.network-moov span{font-size:16px!important}.network-moov i{right:4px;top:8px;width:12px;height:27px}.network-celtiis i{top:6px}}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -238,13 +247,7 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 </div>
 </div>
 </div>
-<div class="payment-methods-card" aria-label="Moyens de paiement">
-<div class="payment-brand payment-mtn"><span>MTN</span></div>
-<div class="payment-separator"></div>
-<div class="payment-brand payment-moov"><span>moov</span><i></i></div>
-<div class="payment-separator"></div>
-<div class="payment-brand payment-celtiis"><span>Celtiis</span><i></i></div>
-</div>
+
 
 </section>
 <div class="actions">
@@ -287,14 +290,14 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Montant (FCFA)</label><input type="number" min="200" max="2000000" placeholder="Ex : 1000" required><div class="small">Montant minimum : 200 F · Maximum : 2 000 000 F</div></div>
 <div class="field"><label>Pays</label><select required><option value="BJ" selected>Bénin</option><option value="TG">Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
-<div class="field"><label>Moyen de paiement</label><div class="networks"><button type="button" class="network network-mtn" onclick="pick(this,'depNet')">MTN</button><button type="button" class="network network-moov" onclick="pick(this,'depNet')">MOOV</button><button type="button" class="network network-celtiis" onclick="pick(this,'depNet')">CELTIIS</button></div><input id="depNet" type="hidden" required></div>
+<div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" onclick="pick(this,'depNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'depNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'depNet')"><span>Celtiis</span><i></i></button></div><input id="depNet" type="hidden" required></div>
 <div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000000" required></div>
 <button class="primary">Payer &amp; recharger</button><div class="notice">Maquette : aucun paiement réel n'a été lancé. L'API de paiement sera connectée côté serveur.</div></form></section>
 <section id="withdraw" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Effectuer un retrait</h2></div><form onsubmit="demoSubmit(event,'Retrait',900)">
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Code de retrait 1XBET</label><input placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
 <div class="field"><label>Montant (FCFA)</label><input type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
-<div class="field"><label>Moyen de paiement</label><div class="networks"><button type="button" class="network network-mtn" onclick="pick(this,'wdNet')">MTN</button><button type="button" class="network network-moov" onclick="pick(this,'wdNet')">MOOV</button><button type="button" class="network network-celtiis" onclick="pick(this,'wdNet')">CELTIIS</button></div><input id="wdNet" type="hidden" required></div>
+<div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" onclick="pick(this,'wdNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'wdNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'wdNet')"><span>Celtiis</span><i></i></button></div><input id="wdNet" type="hidden" required></div>
 <div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000009" required><div class="small">Vérifiez que ce numéro peut recevoir de l'argent sur le réseau choisi.</div></div>
 <div class="field"><label>Nom complet du bénéficiaire</label><input placeholder="Nom et prénom" required></div>
 <button class="primary">Retirer</button><div class="notice">Maquette : aucun retrait réel n'a été demandé. L'API autorisée sera connectée côté serveur.</div></form></section>
