@@ -521,16 +521,27 @@ body.theme-night #adminLogin .admin-back{color:#082b63!important}
 
 
 
-/* Titres distinctifs des pages Dépôt et Retrait */
+/* Titres principaux des pages Dépôt et Retrait */
+#deposit .panel-head,
+#withdraw .panel-head{
+ display:flex;flex-direction:column;align-items:stretch;gap:10px;
+ white-space:normal;margin-bottom:20px;
+}
 #deposit .panel-head h2,
 #withdraw .panel-head h2{
- flex:1;min-width:0;margin:0;padding:12px 8px;border-radius:12px;
- text-align:center;font-size:clamp(15px,4.2vw,19px);font-weight:900;
- letter-spacing:.2px;white-space:normal;
+ order:1;display:block;width:100%;box-sizing:border-box;flex:none;
+ margin:0;padding:14px 10px;border-radius:12px;
+ text-align:center;text-transform:uppercase;
+ font-size:clamp(20px,5.5vw,25px);font-weight:900;
+ letter-spacing:.3px;white-space:normal;
  box-shadow:0 4px 10px #102a5318;
 }
 #deposit .panel-head h2{background:#168a45;color:#fff}
 #withdraw .panel-head h2{background:#d94b43;color:#fff}
+#deposit .panel-head .back-button,
+#withdraw .panel-head .back-button{
+ order:2;align-self:flex-start;
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
