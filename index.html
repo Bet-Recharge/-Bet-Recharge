@@ -520,6 +520,17 @@ body.theme-night #withdraw .back-button,
 body.theme-night #adminLogin .admin-back{color:#082b63!important}
 
 
+
+/* Titres distinctifs des pages Dépôt et Retrait */
+#deposit .panel-head h2,
+#withdraw .panel-head h2{
+ flex:1;min-width:0;margin:0;padding:12px 8px;border-radius:12px;
+ text-align:center;font-size:clamp(15px,4.2vw,19px);font-weight:900;
+ letter-spacing:.2px;white-space:normal;
+ box-shadow:0 4px 10px #102a5318;
+}
+#deposit .panel-head h2{background:#168a45;color:#fff}
+#withdraw .panel-head h2{background:#d94b43;color:#fff}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
