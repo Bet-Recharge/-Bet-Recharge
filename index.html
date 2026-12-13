@@ -223,6 +223,20 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 .network-moov i:after{right:-5px;top:-2px;width:8px;height:8px}
 .network-celtiis i{right:11%!important;top:9px!important;width:14px!important}
 }
+
+/* Rapprocher les flèches des noms des réseaux */
+.network-moov{gap:3px!important;padding-right:4px!important}
+.network-moov span{flex:0 0 auto!important}
+.network-moov i{position:relative!important;right:auto!important;top:auto!important;display:inline-block!important;flex:0 0 12px!important;width:12px!important;height:24px!important;margin:0 0 0 1px!important;border-right:3px solid #fff!important;border-radius:0 100% 100% 0!important;transform:rotate(-18deg)!important}
+.network-moov i:after{right:-4px!important;top:-1px!important;width:7px!important;height:7px!important;border-top:3px solid #fff!important;border-right:3px solid #fff!important}
+.network-celtiis{gap:3px!important;padding-right:4px!important}
+.network-celtiis span{flex:0 0 auto!important}
+.network-celtiis i{position:relative!important;right:auto!important;top:auto!important;display:inline-block!important;flex:0 0 13px!important;width:13px!important;height:9px!important;margin:0 0 0 1px!important;border-top:3px solid #8bc63f!important;border-radius:70% 70% 0 0!important;transform:rotate(18deg)!important}
+.network-celtiis i:after{right:-2px!important;top:-5px!important;width:7px!important;height:7px!important;border-top:3px solid #8bc63f!important;border-right:3px solid #8bc63f!important}
+@media(max-width:390px){
+.network-moov i{width:10px!important;flex-basis:10px!important;height:21px!important}
+.network-celtiis i{width:11px!important;flex-basis:11px!important}
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
