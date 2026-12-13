@@ -14,6 +14,21 @@ main{padding:28px 30px}
 .balance{background:white;border-radius:24px;padding:28px 30px;box-shadow:0 4px 20px #202b4808}
 .label{font-size:16px;color:#666e7c;margin-bottom:16px;font-weight:700}
 .address-card{background:#fff;border:1px solid #e1e6ed;border-radius:16px;padding:16px;margin:0 0 4px;box-shadow:0 3px 12px #202b4808}
+.address-card{padding:14px;border:1px solid #cbd8e9;border-radius:24px;box-shadow:0 8px 22px #243b5b18;overflow:hidden}
+.address-main-title{display:flex;align-items:center;justify-content:center;gap:15px;min-height:76px;padding:12px 16px;background:#102b55;color:#fff;border-radius:18px;font-size:clamp(15px,4.4vw,23px);font-weight:900;text-align:center;line-height:1.2}
+.exchange-mark{font-size:34px;line-height:1;flex:none}
+.address-content{display:flex;align-items:center;gap:12px;padding:20px 8px 8px}
+.address-map-mark{font-size:clamp(42px,13vw,68px);line-height:1;flex:none}
+.address-details{flex:1;min-width:0}
+.address-title{display:inline-block;background:#102b55;color:#fff;padding:10px 14px;border-radius:14px;font-size:clamp(13px,3.8vw,19px);font-weight:900;margin:0 0 12px}
+.address-line{gap:8px;margin:12px 0;font-size:14px}
+.address-icon{color:#102b55;font-size:24px;width:25px;font-weight:900}
+.address-detail{gap:3px}.address-detail b{font-size:12px;color:#102b55}.address-detail span{font-size:15px;font-weight:800;color:#102b55}
+.payment-methods-card{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;align-items:center;gap:10px;margin:16px 0 2px;padding:16px 12px;background:#edf2f8;border:1px solid #cbd8e9;border-radius:24px;box-shadow:0 7px 20px #243b5b18}
+.payment-brand{display:flex;align-items:center;justify-content:center;min-height:66px;border-radius:16px;font-size:clamp(17px,4.8vw,25px);font-weight:900;letter-spacing:-.5px}
+.payment-mtn{background:#ffda24;color:#07549b;font-style:italic}.payment-moov{background:#f47716;color:#fff;font-style:italic}.payment-celtiis{background:#0870b8;color:#fff;font-style:italic}
+.payment-separator{height:62px;background:#8da4c2}
+@media(max-width:390px){.address-content{gap:7px;padding-left:2px;padding-right:2px}.payment-methods-card{gap:6px;padding:12px 8px}.payment-brand{min-height:58px;font-size:16px}}
 .address-card .label{font-size:16px;color:#000;font-weight:900;text-align:center;width:100%;margin:0 0 13px;text-shadow:none}
 .address-divider{height:1px;background:#e5e7eb;margin:0 0 13px}
 .address-title{font-size:13px;font-weight:700;margin-bottom:10px;text-align:left;line-height:1.25;color:#000}
@@ -137,12 +152,22 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <main id="homePage">
 <section class="balance">
 <div class="address-card">
-<div class="label">DÉPÔT &amp; RETRAIT INSTANTANÉ</div>
-<div class="address-divider"></div>
+<div class="address-main-title"><span class="exchange-mark" aria-hidden="true">⇄</span><span>DÉPÔT &amp; RETRAIT INSTANTANÉ</span></div>
+<div class="address-content">
+<div class="address-map-mark" aria-hidden="true">📍</div>
+<div class="address-details">
 <div class="address-title">ADRESSE DE RETRAIT</div>
-<div class="address-line"><span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="address-detail"><b>VILLE</b><span>Porto-Novo</span></span></div>
-<div class="address-divider"></div>
-<div class="address-line"><span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="address-detail"><b>RUE</b><span>CHEZ PALMER</span></span></div>
+<div class="address-line"><span class="address-icon" aria-hidden="true">▦</span><span class="address-detail"><b>VILLE :</b><span>Porto-Novo</span></span></div>
+<div class="address-line"><span class="address-icon" aria-hidden="true">⌂</span><span class="address-detail"><b>RUE :</b><span>CHEZ PALMER</span></span></div>
+</div>
+</div>
+</div>
+<div class="payment-methods-card" aria-label="Moyens de paiement">
+<div class="payment-brand payment-mtn">MTN</div>
+<div class="payment-separator"></div>
+<div class="payment-brand payment-moov">moov</div>
+<div class="payment-separator"></div>
+<div class="payment-brand payment-celtiis">Celtiis</div>
 </div>
 
 </section>
