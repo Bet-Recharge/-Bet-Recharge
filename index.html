@@ -92,6 +92,20 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 .admin-login-card .primary{background:#168a45;margin-top:10px;height:51px}
 .admin-preview-note{font-size:12px;color:#8a929e;margin-top:17px}
 .admin-back{border:0;border-radius:10px;background:#64b5f6;color:#082b63;font-size:13px;font-weight:700;padding:10px 14px;margin-top:13px;cursor:pointer}
+
+/* Écrans de consultation de l'historique */
+.history-lock-card{max-width:480px;margin:24px auto;background:#fff;border:1px solid #e2e7ef;border-radius:20px;padding:25px 20px;box-shadow:0 8px 25px #202b480d;text-align:center}
+.history-lock-icon{width:66px;height:66px;margin:0 auto 15px;border-radius:20px;background:#eef2f8;display:grid;place-items:center;font-size:30px}
+.history-lock-card h3{font-size:20px;margin:0 0 10px;color:#20232b}
+.history-lock-card>p{font-size:14px;line-height:1.5;color:#687385;margin:0 0 22px}
+.history-lock-card form{text-align:left}
+.history-lock-card .primary{margin-top:8px}
+.history-security-note{font-size:12px;line-height:1.5;color:#758094;background:#f5f7fa;border-radius:10px;padding:11px;margin-top:17px;text-align:left}
+.history-id-banner{padding:14px;background:#eef2f8;border-radius:12px;font-size:14px;margin:8px 0 18px;overflow-wrap:anywhere}
+.history-empty-state{background:#fff;border:1px solid #e3e7ed;border-radius:16px;padding:28px 18px;text-align:center;color:#687385;line-height:1.5}
+.history-empty-state strong{display:block;color:#252b36;font-size:17px;margin:10px 0}
+.history-empty-state p{font-size:13px;margin:6px 0 0}
+.history-empty-icon{font-size:34px}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -130,7 +144,26 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...979</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+200.00 F</div><div class="tx-date">12.12.2026 / 19:19:26</div></div></div>
 <div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...225</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+100.00 F</div><div class="tx-date">12.12.2026 / 19:18:28</div></div></div>
 </div>
-<section id="history" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Historique des opérations</h2></div><div id="historySignedOut"><p>Cette rubrique est réservée à l’administration.</p><button class="primary" type="button" onclick="openPanel('adminLogin')">Connexion Administrateur</button></div><div id="historySignedIn" class="hidden"><p id="historyClientId" class="small"></p><button class="primary" type="button" onclick="loadMyHistory()">Actualiser mon historique</button><div id="historyResults"></div></div><div id="historyNotice" class="notice"></div></section>
+<section id="history" class="panel menu-page">
+<div id="historyLookupPage">
+ <div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Historique des opérations</h2></div>
+ <div class="history-lock-card">
+  <div class="history-lock-icon" aria-hidden="true">🔒</div>
+  <h3>Accès sécurisé à votre historique</h3>
+  <p>Veuillez saisir l'ID-1XBET utilisé lors de vos opérations sur BET-RECHARGE.</p>
+  <form onsubmit="consultHistory(event)">
+   <div class="field"><label for="historyIdInput">Votre ID-1XBET</label><input id="historyIdInput" type="text" inputmode="text" autocomplete="off" placeholder="Saisir votre ID-1XBET" minlength="3" maxlength="40" required></div>
+   <button class="primary" type="submit">Consulter</button>
+  </form>
+  <div class="history-security-note">🔐 Vos opérations doivent être vérifiées par le système avant affichage.</div>
+ </div>
+</div>
+<div id="historyResultsPage" class="hidden">
+ <div class="panel-head"><button type="button" class="back-button" onclick="backToHistoryLookup()">← Retour</button><h2>Vos opérations</h2></div>
+ <div class="history-id-banner">Historique pour l'ID-1XBET : <strong id="historyRequestedId"></strong></div>
+ <div id="historyResultsMessage" class="history-empty-state"><div class="history-empty-icon">🗂️</div><strong>Historique non disponible</strong><p>La consultation des opérations réelles sera activée après connexion à la base de données sécurisée.</p></div>
+</div>
+</section>
 
 <section id="support" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Service client</h2></div><p>Besoin d'aide concernant un dépôt ou un retrait ?</p><div class="notice show">Les coordonnées et le canal de contact du service client seront ajoutés ici.</div></section>
 <section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>BET-RECHARGE</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
@@ -195,6 +228,22 @@ function closeMenu(){document.getElementById('mainMenu').classList.remove('open'
 function navigateMenu(page){closeMenu();if(page==='home'){closePanel();return}const ids={deposit:'deposit',withdraw:'withdraw',history:'history',support:'support',about:'about',login:'adminLogin'};openPanel(ids[page]||'homePage')}
 function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.add('panel-open');document.getElementById(id).scrollTop=0}
 function closePanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.body.classList.remove('panel-open');window.scrollTo({top:0,behavior:'smooth'})}
+
+function consultHistory(e){
+ e.preventDefault();
+ const input=document.getElementById('historyIdInput');
+ const id=input.value.trim();
+ if(!id){input.focus();return}
+ document.getElementById('historyRequestedId').textContent=id;
+ document.getElementById('historyLookupPage').classList.add('hidden');
+ document.getElementById('historyResultsPage').classList.remove('hidden');
+ document.getElementById('historyResultsPage').scrollIntoView({block:'start'});
+}
+function backToHistoryLookup(){
+ document.getElementById('historyResultsPage').classList.add('hidden');
+ document.getElementById('historyLookupPage').classList.remove('hidden');
+}
+
 function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
 function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}form.querySelector('.notice').classList.add('show')}
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
