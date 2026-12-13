@@ -519,6 +519,27 @@ body.theme-night #deposit .back-button,
 body.theme-night #withdraw .back-button,
 body.theme-night #adminLogin .admin-back{color:#082b63!important}
 
+
+/* Guide des opérations sur la page d'accueil */
+.how-to-section{margin:22px 0 26px}
+.how-to-section>h2{margin:0 0 14px;text-align:center;color:#102A53;font-size:19px;font-weight:900}
+.how-to-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.how-to-card{min-width:0;padding:12px 10px;background:#fff;border:1px solid #d8e2ef;border-radius:15px;box-shadow:0 5px 15px #102a5310}
+.how-to-card h3{margin:0 0 12px;text-align:center;color:#fff;background:#102A53;border-radius:9px;padding:9px 4px;font-size:16px;font-weight:900}
+.how-to-card ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:13px}
+.how-to-card li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:7px;align-items:start}
+.how-to-number{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#102A53;color:#fff;font-size:12px;font-weight:900}
+.how-to-card li strong{display:block;color:#102A53;font-size:12px;line-height:1.3;margin:1px 0 4px}
+.how-to-card li p{margin:0;color:#344054;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+@media(min-width:600px){
+ .how-to-grid{gap:16px}
+ .how-to-card{padding:16px}
+ .how-to-card li{grid-template-columns:28px minmax(0,1fr);gap:10px}
+ .how-to-number{width:27px;height:27px;font-size:13px}
+ .how-to-card li strong{font-size:14px}
+ .how-to-card li p{font-size:13px}
+}
+
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -557,6 +578,29 @@ body.theme-night #adminLogin .admin-back{color:#082b63!important}
 <button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
 <button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
 </div>
+<section class="how-to-section" aria-labelledby="howToTitle">
+  <h2 id="howToTitle">Comment effectuer une opération ?</h2>
+  <div class="how-to-grid">
+    <article class="how-to-card">
+      <h3>Dépôt</h3>
+      <ol>
+        <li><span class="how-to-number">1</span><div><strong>Renseigne ta demande</strong><p>Saisis ton identifiant 1XBET, le montant et ton numéro Mobile Money.</p></div></li>
+        <li><span class="how-to-number">2</span><div><strong>Choisis ton opérateur</strong><p>Sélectionne MTN MoMo, Moov Money ou Celtiis Cash.</p></div></li>
+        <li><span class="how-to-number">3</span><div><strong>Effectue le paiement</strong><p>Suis les instructions de paiement affichées, puis soumets ta demande.</p></div></li>
+        <li><span class="how-to-number">4</span><div><strong>Confirmation</strong><p>Après vérification, consulte le statut de ta demande.</p></div></li>
+      </ol>
+    </article>
+    <article class="how-to-card">
+      <h3>Retrait</h3>
+      <ol>
+        <li><span class="how-to-number">1</span><div><strong>Génère ton code de retrait</strong><p>Depuis ton compte 1XBET, crée le code de retrait.</p></div></li>
+        <li><span class="how-to-number">2</span><div><strong>Remplis ta demande</strong><p>Indique ton identifiant, le montant et ton numéro Mobile Money.</p></div></li>
+        <li><span class="how-to-number">3</span><div><strong>Transmets le code</strong><p>Saisis le code de retrait demandé, jamais ton mot de passe 1XBET.</p></div></li>
+        <li><span class="how-to-number">4</span><div><strong>Reçois ton paiement</strong><p>Après contrôle et validation de la demande, le paiement est effectué.</p></div></li>
+      </ol>
+    </article>
+  </div>
+</section>
 <section id="history" class="panel menu-page">
 <div id="historyLookupPage">
  <div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Historique des opérations</h2></div>
@@ -596,7 +640,6 @@ body.theme-night #adminLogin .admin-back{color:#082b63!important}
 <div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000009" required><div class="small">Vérifiez que ce numéro peut recevoir de l'argent sur le réseau choisi.</div></div>
 <div class="field"><label>Nom complet du bénéficiaire</label><input placeholder="Nom et prénom" required></div>
 <button class="primary">Retirer</button><div class="notice">Maquette : aucun retrait réel n'a été demandé. L'API autorisée sera connectée côté serveur.</div></form></section>
-<p class="subtle">Les transactions visibles sont des exemples de présentation, pas des opérations réelles.</p>
 <section id="adminLogin" class="panel admin-login-panel">
 <div class="admin-login-card">
 <div class="admin-shield" aria-hidden="true">
