@@ -350,6 +350,15 @@ body.theme-night .menu-admin-item{border-color:#34506f!important}
 body.theme-night .admin-entry{background:#193454;border-color:#34506f;color:#d8e5f7}
 body.theme-night .subtle{color:#b5c3d8}
 body.theme-night .panel.active{box-shadow:0 0 0 100vmax #0b1930}
+
+/* Ville et rue présentées côte à côte, dans deux colonnes séparées */
+.address-info-grid{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:center;gap:12px;margin:8px 0 2px}
+.address-info-item{display:flex;align-items:center;gap:8px;min-width:0}
+.address-info-item .address-icon{width:20px;flex:none}
+.address-info-item .address-detail{min-width:0}
+.address-info-item .address-detail span{overflow-wrap:anywhere}
+.address-info-separator{width:1px;height:38px;background:#e1e6ed}
+@media(max-width:390px){.address-info-grid{gap:7px}.address-info-item{gap:5px}.address-info-item .address-icon{width:18px}.address-info-item .address-icon svg{width:18px;height:18px}.address-info-item .address-detail span{font-size:12px}}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -370,9 +379,17 @@ body.theme-night .panel.active{box-shadow:0 0 0 100vmax #0b1930}
 <div class="label">DÉPÔT &amp; RETRAIT INSTANTANÉ</div>
 <div class="address-divider"></div>
 <div class="address-title">ADRESSE DE RETRAIT</div>
-<div class="address-line"><span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="address-detail"><b>VILLE</b><span>Porto-Novo</span></span></div>
-<div class="address-divider"></div>
-<div class="address-line"><span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="address-detail"><b>RUE</b><span>CHEZ PALMER</span></span></div>
+<div class="address-info-grid">
+  <div class="address-info-item">
+    <span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span class="address-detail"><b>VILLE</b><span>Porto-Novo</span></span>
+  </div>
+  <div class="address-info-separator" aria-hidden="true"></div>
+  <div class="address-info-item">
+    <span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span class="address-detail"><b>RUE</b><span>CHEZ PALMER</span></span>
+  </div>
+</div>
 </div>
 
 </section>
