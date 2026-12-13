@@ -27,8 +27,13 @@ main{padding:28px 30px}
 .tx-right{text-align:right}.tx-amount{font-size:21px;font-weight:750;margin-bottom:10px;white-space:nowrap}.positive{color:#20232b}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(720px,100%);height:76px;background:#fff;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #eceef2;z-index:5}
 .bottom button{border:0;background:none;font-size:27px;color:#aeb3bd;cursor:pointer}.bottom button.active{color:var(--blue)}
-.panel{display:none;background:#fff;border-radius:22px;padding:24px;margin-top:20px;box-shadow:0 4px 20px #202b4808}.panel.active{display:block}
-.panel h2{margin:0 0 20px;font-size:22px}
+.panel{display:none;background:#fff;border-radius:22px;padding:24px;margin-top:20px;box-shadow:0 4px 20px #202b4808}
+.panel.active{display:block;position:fixed;inset:0;z-index:20;max-width:720px;width:100%;height:100dvh;margin:0 auto;padding:24px 20px 40px;border-radius:0;overflow-y:auto;box-shadow:0 0 0 100vmax #f5f6f8}
+.panel h2{margin:0;font-size:22px}
+.panel-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.back-button{border:0;border-radius:10px;background:#f0f2f7;padding:10px 14px;font-weight:700;font-size:15px;cursor:pointer}
+body.panel-open .bottom{display:none}
+@media(min-width:721px){.panel.active{left:50%;transform:translateX(-50%)}}
 .field{margin:15px 0}.field label{display:block;font-weight:700;margin-bottom:8px;font-size:15px}
 input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;padding:0 13px;font-size:16px;background:white}
 .small{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
@@ -71,14 +76,14 @@ input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;
 <div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...979</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+200.00 F</div><div class="tx-date">12.12.2026 / 19:19:26</div></div></div>
 <div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...225</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+100.00 F</div><div class="tx-date">12.12.2026 / 19:18:28</div></div></div>
 </div>
-<section id="deposit" class="panel"><h2>Effectuer un dépôt</h2><form onsubmit="demoSubmit(event,'Dépôt',200)">
+<section id="deposit" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Effectuer un dépôt</h2></div><form onsubmit="demoSubmit(event,'Dépôt',200)">
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Montant (FCFA)</label><input type="number" min="200" max="2000000" placeholder="Ex : 1000" required><div class="small">Montant minimum : 200 F · Maximum : 2 000 000 F</div></div>
 <div class="field"><label>Pays</label><select required><option value="">Choisir un pays</option><option>Bénin</option><option>Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
 <div class="field"><label>Moyen de paiement</label><div class="networks"><button type="button" class="network" onclick="pick(this,'depNet')">MTN</button><button type="button" class="network" onclick="pick(this,'depNet')">MOOV</button><button type="button" class="network" onclick="pick(this,'depNet')">CELTIIS</button></div><input id="depNet" type="hidden" required></div>
 <div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000000" required></div>
 <button class="primary">Payer &amp; recharger</button><div class="notice">Maquette : aucun paiement réel n'a été lancé. L'API de paiement sera connectée côté serveur.</div></form></section>
-<section id="withdraw" class="panel"><h2>Effectuer un retrait</h2><form onsubmit="demoSubmit(event,'Retrait',900)">
+<section id="withdraw" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Effectuer un retrait</h2></div><form onsubmit="demoSubmit(event,'Retrait',900)">
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Code de retrait 1XBET</label><input placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
 <div class="field"><label>Montant (FCFA)</label><input type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
@@ -91,11 +96,11 @@ input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;
 <nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil">⌂</button><button onclick="showNotice('Promotions','Les annonces seront disponibles ici.')" aria-label="Promotions">◢</button><button onclick="showNotice('Assistance','Le support client sera connecté ici.')" aria-label="Assistance">◉</button></nav>
 </div>
 <script>
-function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.add('panel-open');document.getElementById(id).scrollTop=0}\nfunction closePanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.body.classList.remove('panel-open');window.scrollTo({top:0,behavior:'smooth'})}
 function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
 function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}form.querySelector('.notice').classList.add('show')}
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
-function navHome(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}
+function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function setAuth(mode){document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');document.getElementById('nameField').style.display=mode==='register'?'block':'none';document.getElementById('authSubmit').textContent=mode==='login'?'Se connecter':'Créer mon compte'}
 function authDemo(e){e.preventDefault();alert('Interface de démonstration. Le serveur d’authentification sera ajouté avant la mise en production.')}
 </script></body></html>
