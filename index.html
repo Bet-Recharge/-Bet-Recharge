@@ -703,8 +703,31 @@ function toggleTheme(){
 function openMenu(){document.getElementById('mainMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('open')}
 function closeMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('open')}
 function navigateMenu(page){closeMenu();if(page==='home'){closePanel();return}const ids={deposit:'deposit',withdraw:'withdraw',history:'history',support:'support',about:'about',login:'adminLogin'};openPanel(ids[page]||'homePage')}
-function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.add('panel-open');document.getElementById(id).scrollTop=0}
-function closePanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.body.classList.remove('panel-open');window.scrollTo({top:0,behavior:'smooth'})}
+function openPanel(id){
+ const panel=document.getElementById(id);
+ if(!panel||!panel.classList.contains('panel'))return;
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ panel.classList.add('active');
+ document.body.classList.add('panel-open');
+ panel.scrollTop=0;
+ if(location.hash!=='#'+id)history.replaceState(null,'',location.pathname+location.search+'#'+id);
+}
+function closePanel(){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.body.classList.remove('panel-open');
+ history.replaceState(null,'',location.pathname+location.search);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function restoreOpenPanel(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ const panel=id&&document.getElementById(id);
+ if(panel&&panel.classList.contains('panel')){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  panel.classList.add('active');
+  document.body.classList.add('panel-open');
+ }
+}
+restoreOpenPanel();
 
 function consultHistory(e){
  e.preventDefault();
