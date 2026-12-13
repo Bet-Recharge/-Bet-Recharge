@@ -43,6 +43,12 @@ input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;
 .auth{max-width:440px;margin:8vh auto;background:#fff;padding:28px;border-radius:24px}.auth h1{margin-top:0}.auth-switch{display:flex;gap:8px}.auth-switch button{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:700}.auth-switch button.active{background:#eef0ff;border-color:var(--blue);color:var(--blue)}
 .hidden{display:none!important}.subtle{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:18px 4px}
 @media(max-width:500px){header{height:90px;padding:0 18px}.brand{font-size:23px}main{padding:20px 16px}.balance{padding:23px}.section-title{font-size:22px}.transaction{padding:15px 13px;grid-template-columns:52px 1fr auto;gap:10px}.tx-icon{width:52px;height:52px}.tx-ref{font-size:17px}.tx-id,.tx-date{font-size:12px}.tx-amount{font-size:17px}.address-title{font-size:21px}}
+
+/* Affichage robuste des rubriques Dépôt et Retrait */
+body.panel-open header,body.panel-open .bottom{display:none}
+body.panel-open #homePage > :not(.panel){display:none!important}
+body.panel-open #homePage{padding-top:18px}
+body.panel-open .panel.active{display:block;position:relative;inset:auto;left:auto;top:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:none;height:auto;min-height:calc(100vh - 36px);margin:0;border-radius:20px;overflow:visible;box-shadow:0 4px 20px #202b4808}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
