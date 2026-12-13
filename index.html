@@ -300,6 +300,28 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 @media(max-width:390px){
   .network-moov i{right:4px!important;top:8px!important;width:12px!important;height:27px!important}
 }
+
+/* MOOV : parenthèse ) rapprochée du nom et légèrement inclinée vers le haut */
+.network-moov{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding-right:4px!important}
+.network-moov span{position:relative!important;z-index:1!important;flex:0 0 auto!important}
+.network-moov i{
+  position:relative!important;
+  right:auto!important;
+  top:auto!important;
+  display:inline-block!important;
+  flex:0 0 11px!important;
+  width:11px!important;
+  height:23px!important;
+  margin:0 0 0 -2px!important;
+  border:0!important;
+  border-right:3px solid #fff!important;
+  border-radius:0 100% 100% 0!important;
+  transform:rotate(-13deg)!important;
+}
+.network-moov i:after{content:none!important;display:none!important}
+@media(max-width:390px){
+  .network-moov i{flex-basis:10px!important;width:10px!important;height:21px!important;margin-left:-2px!important}
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
