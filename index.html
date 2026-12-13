@@ -210,6 +210,19 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 .network-celtiis{background:#07539a!important;color:#fff!important;font-style:italic}.network-celtiis i{position:absolute;top:7px;right:19%;width:15px;height:10px;border-top:3px solid #8bc63f;border-radius:50%}
 .network[aria-pressed=true]{outline:3px solid #20232b!important;outline-offset:2px!important;filter:brightness(.92)!important}
 @media(max-width:390px){.networks{gap:5px!important;padding:10px 7px!important}.network{min-height:52px!important;border-radius:13px!important;font-size:14px!important}.network-mtn span{padding:6px 7px!important}.network-moov span{font-size:16px!important}.network-moov i{right:4px;top:8px;width:12px;height:27px}.network-celtiis i{top:6px}}
+
+/* Correction des flèches des logos MOOV et CELTIIS */
+.network-moov{padding-right:14px!important}
+.network-moov i{right:8px!important;top:11px!important;width:15px!important;height:27px!important;border-right:4px solid #fff!important;border-radius:0 100% 100% 0!important;transform:rotate(-18deg)!important}
+.network-moov i:after{content:"";position:absolute;right:-5px;top:-2px;width:9px;height:9px;border-top:4px solid #fff;border-right:4px solid #fff;transform:rotate(0deg)}
+.network-celtiis{padding-right:14px!important}
+.network-celtiis i{top:10px!important;right:13%!important;width:17px!important;height:11px!important;border-top:3px solid #8bc63f!important;border-radius:70% 70% 0 0!important;transform:rotate(18deg)!important}
+.network-celtiis i:after{content:"";position:absolute;right:-2px;top:-6px;width:8px;height:8px;border-top:3px solid #8bc63f;border-right:3px solid #8bc63f;transform:rotate(22deg)}
+@media(max-width:390px){
+.network-moov i{right:6px!important;top:10px!important;width:12px!important;height:23px!important}
+.network-moov i:after{right:-5px;top:-2px;width:8px;height:8px}
+.network-celtiis i{right:11%!important;top:9px!important;width:14px!important}
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
