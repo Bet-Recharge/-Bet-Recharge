@@ -53,6 +53,19 @@ input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;
 .hidden{display:none!important}.subtle{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:18px 4px}
 @media(max-width:500px){header{height:90px;padding:0 18px}.brand{font-size:23px}main{padding:20px 16px}.balance{padding:23px}.section-title{font-size:22px}.transaction{padding:15px 13px;grid-template-columns:52px 1fr auto;gap:10px}.tx-icon{width:52px;height:52px}.tx-ref{font-size:17px}.tx-id,.tx-date{font-size:12px}.tx-amount{font-size:17px}.address-title{font-size:13px}}
 
+.menu-trigger{border:0;cursor:pointer}
+.menu-overlay{display:none;position:fixed;inset:0;background:#10182880;z-index:29}
+.menu-overlay.open{display:block}
+.main-menu{position:fixed;z-index:30;top:0;bottom:0;left:0;width:min(330px,86vw);background:#fff;box-shadow:8px 0 30px #10182825;transform:translateX(-105%);transition:transform .22s ease;padding:22px 16px;overflow-y:auto}
+.main-menu.open{transform:translateX(0)}
+.menu-heading{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 20px;border-bottom:1px solid #edf0f3;font-size:18px;letter-spacing:.6px}
+.menu-heading button{border:0;background:#f1f3f5;border-radius:10px;width:36px;height:36px;font-size:25px;color:#596273;cursor:pointer}
+.menu-items{display:flex;flex-direction:column;gap:5px;padding-top:15px}
+.menu-items>button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 10px;border:0;border-radius:12px;background:transparent;color:#20232b;text-align:left;font-size:15px;font-weight:700;cursor:pointer}
+.menu-items>button:active,.menu-items>button:hover{background:#eaf5ed}
+.menu-icon{width:25px;height:25px;display:grid;place-items:center;color:#168a45;flex:none}
+.menu-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-page>p{line-height:1.55}
 /* Affichage robuste des rubriques Dépôt et Retrait */
 body.panel-open header,body.panel-open .bottom{display:none}
 body.panel-open #homePage > :not(.panel){display:none!important}
@@ -92,7 +105,7 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 </form><p class="subtle">Démo d'interface : l'authentification réelle nécessitera un serveur sécurisé.</p>
 </div>
 <div class="app" id="appView">
-<header><div class="head-icon">♙</div><div class="brand">Bet-Recharge</div><button class="head-icon" onclick="showNotice('Compte','Espace compte de démonstration.')" aria-label="Notifications">♧</button></header>
+<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Bet-Recharge</div><button class="head-icon" onclick="navigateMenu('account')" aria-label="Mon compte"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button></header>
 <main id="homePage">
 <section class="balance">
 <div class="address-card">
@@ -117,6 +130,11 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...979</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+200.00 F</div><div class="tx-date">12.12.2026 / 19:19:26</div></div></div>
 <div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...225</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+100.00 F</div><div class="tx-date">12.12.2026 / 19:18:28</div></div></div>
 </div>
+<section id="history" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Historique des opérations</h2></div><p>Retrouvez ici vos dépôts et retraits.</p><div class="notice show">Les opérations affichées actuellement sont des exemples. Votre historique personnel sera disponible après activation du compte client et du serveur.</div></section>
+<section id="account" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Mon compte</h2></div><p>Connectez-vous pour accéder à vos informations personnelles.</p><button class="primary" type="button" onclick="navigateMenu('login')">Se connecter</button><p class="small">L'espace client sera activé avec l'authentification sécurisée.</p></section>
+<section id="support" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Service client</h2></div><p>Besoin d'aide concernant un dépôt ou un retrait ?</p><div class="notice show">Les coordonnées et le canal de contact du service client seront ajoutés ici.</div></section>
+<section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>BET-RECHARGE</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
+<section id="clientLogin" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Connexion</h2></div><form onsubmit="clientLoginPreview(event)"><div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Votre numéro de téléphone" required></div><div class="field"><label>Mot de passe</label><input type="password" placeholder="Votre mot de passe" required></div><button class="primary" type="submit">Se connecter</button></form><p class="small">Aperçu uniquement. La connexion réelle nécessite une authentification sécurisée.</p></section>
 <section id="deposit" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Effectuer un dépôt</h2></div><form onsubmit="demoSubmit(event,'Dépôt',200)">
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Montant (FCFA)</label><input type="number" min="200" max="2000000" placeholder="Ex : 1000" required><div class="small">Montant minimum : 200 F · Maximum : 2 000 000 F</div></div>
@@ -157,8 +175,26 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <button class="admin-entry" type="button" onclick="openPanel('adminLogin')"><span aria-hidden="true">♙</span> ADMINISTRATION</button>
 </main>
 <nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil">⌂</button><button onclick="showNotice('Promotions','Les annonces seront disponibles ici.')" aria-label="Promotions">◢</button><button onclick="showNotice('Assistance','Le support client sera connecté ici.')" aria-label="Assistance">◉</button></nav>
+<div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
+<aside id="mainMenu" class="main-menu" aria-label="Menu principal">
+ <div class="menu-heading"><strong>BET-RECHARGE</strong><button type="button" onclick="closeMenu()" aria-label="Fermer le menu">×</button></div>
+ <div class="menu-items">
+  <button onclick="navigateMenu('home')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg></span>Accueil</button>
+  <button onclick="navigateMenu('deposit')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg></span>Effectuer un dépôt</button>
+  <button onclick="navigateMenu('withdraw')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 21V8m-5 5 5-5 5 5M4 4h16"/></svg></span>Effectuer un retrait</button>
+  <button onclick="navigateMenu('history')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>Historique des opérations</button>
+  <button onclick="navigateMenu('account')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Mon compte</button>
+  <button onclick="navigateMenu('support')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM12 20h3"/></svg></span>Service client</button>
+  <button onclick="navigateMenu('about')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>À propos</button>
+  <button onclick="navigateMenu('login')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>Connexion</button>
+ </div>
+</aside>
 </div>
 <script>
+function openMenu(){document.getElementById('mainMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('open')}
+function closeMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('open')}
+function navigateMenu(page){closeMenu();if(page==='home'){closePanel();return}const ids={deposit:'deposit',withdraw:'withdraw',history:'history',account:'account',support:'support',about:'about',login:'clientLogin'};openPanel(ids[page]||'homePage')}
+function clientLoginPreview(e){e.preventDefault();alert('Aperçu uniquement. L’authentification sécurisée sera configurée avant l’activation du compte client.')}
 function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.body.classList.add('panel-open');document.getElementById(id).scrollTop=0}
 function closePanel(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.body.classList.remove('panel-open');window.scrollTo({top:0,behavior:'smooth'})}
 function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
