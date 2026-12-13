@@ -66,7 +66,6 @@ input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;
 .networks{display:flex;gap:9px;flex-wrap:wrap}.network{border:2px solid transparent;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;color:#20232b}.network-mtn{background:#ffdf00;color:#171717}.network-moov{background:#f58220;color:#fff}.network-celtiis{background:#64b5f6;color:#082b63}.network[aria-pressed=true]{outline:3px solid #20232b;outline-offset:2px;filter:brightness(.92)}
 .primary{width:100%;border:0;border-radius:12px;background:var(--blue);color:white;font-size:17px;font-weight:800;padding:16px;margin-top:17px;cursor:pointer}
 .notice{display:none;background:#fff8e7;border:1px solid #f1dfac;color:#715a20;padding:12px;border-radius:10px;margin-top:13px;font-size:13px;line-height:1.45}.notice.show{display:block}
-.auth{max-width:440px;margin:8vh auto;background:#fff;padding:28px;border-radius:24px}.auth h1{margin-top:0}.auth-switch{display:flex;gap:8px}.auth-switch button{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:700}.auth-switch button.active{background:#eef0ff;border-color:var(--blue);color:var(--blue)}
 .hidden{display:none!important}.subtle{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:18px 4px}
 @media(max-width:500px){header{height:90px;padding:0 18px}.brand{font-size:23px}main{padding:20px 16px}.balance{padding:23px}.section-title{font-size:22px}.transaction{padding:15px 13px;grid-template-columns:52px 1fr auto;gap:10px}.tx-icon{width:52px;height:52px}.tx-ref{font-size:17px}.tx-id,.tx-date{font-size:12px}.tx-amount{font-size:17px}.address-title{font-size:13px}}
 
@@ -123,19 +122,18 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 .history-empty-state strong{display:block;color:#252b36;font-size:17px;margin:10px 0}
 .history-empty-state p{font-size:13px;margin:6px 0 0}
 .history-empty-icon{font-size:34px}
-/* Thème anthracite de la page Historique */
-#history.panel{background:#343a40;border:0}
-#history .panel-head h2{font-size:18px}
-#history .panel-head h2{color:#fff}
-#history .history-lock-card{background:#343a40;border:1px solid #59616a;box-shadow:0 8px 25px #00000024}
-#history .history-lock-icon{background:#4b545e;color:#fff}
-#history .history-lock-card h3{color:#fff}
-#history .history-lock-card>p{color:#e1e5e9}
-#history .history-lock-card .field label{color:#fff}
+/* Fond de la page Historique identique à celui de la connexion administrateur */
+#history.panel{background:#f3f6fa;border:0}
+#history .panel-head h2{font-size:18px;color:#17243a}
+#history .history-lock-card{background:#fff;border:1px solid #dce0e8;box-shadow:0 8px 25px #263b5912}
+#history .history-lock-icon{background:#e8edf4;color:#263b59}
+#history .history-lock-card h3{color:#20232b}
+#history .history-lock-card>p{color:#687385}
+#history .history-lock-card .field label{color:#20232b}
 #history .history-lock-card input{background:#fff;color:#20232b}
-#history .history-lock-card .primary{background:#fff;color:#343a40}
-#history .history-security-note{background:#454d55;color:#f1f3f5}
-#history .history-id-banner{background:#454d55;color:#fff}
+#history .history-lock-card .primary{background:#263b59;color:#fff}
+#history .history-security-note{background:#eef2f7;color:#667085}
+#history .history-id-banner{background:#eef2f7;color:#263b59}
 #history .history-empty-state{background:#fff;color:#687385}
 
 /* Ajustements fidèles à l'illustration, avec adaptation mobile */
@@ -635,16 +633,6 @@ body.panel-open .panel.active{
 }
 </style></head>
 <body>
-<div id="authView" class="auth hidden">
-<h1>Bet-Recharge</h1><p>Connectez-vous à votre espace client.</p>
-<div class="auth-switch"><button id="loginTab" class="active" onclick="setAuth('login')">Connexion</button><button id="registerTab" onclick="setAuth('register')">Inscription</button></div>
-<form onsubmit="authDemo(event)">
-<div class="field" id="nameField" style="display:none"><label>Nom complet</label><input placeholder="Nom et prénom"></div>
-<div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000000" required></div>
-<div class="field"><label>Mot de passe</label><input type="password" placeholder="Mot de passe" required></div>
-<button class="primary" id="authSubmit">Se connecter</button>
-</form><p class="subtle">Démo d'interface : l'authentification réelle nécessitera un serveur sécurisé.</p>
-</div>
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Bet-Recharge</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
 <main id="homePage">
@@ -852,8 +840,6 @@ function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Numb
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function setAuth(mode){document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');document.getElementById('nameField').style.display=mode==='register'?'block':'none';document.getElementById('authSubmit').textContent=mode==='login'?'Se connecter':'Créer mon compte'}
-function authDemo(e){e.preventDefault();alert('Interface de démonstration. Le serveur d’authentification sera ajouté avant la mise en production.')}
 function adminLoginPreview(e){e.preventDefault();alert('La connexion administrateur sera activée après configuration de l’authentification sécurisée.');}
 
 
