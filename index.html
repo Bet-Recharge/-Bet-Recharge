@@ -617,6 +617,22 @@ body.panel-open .panel.active{
   background:#102a53!important;
   color:#fff!important;
 }
+
+/* Titre de l'historique au-dessus du bouton Retour */
+#history #historyLookupPage .panel-head{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+}
+#history #historyLookupPage .panel-head h2{
+  order:0;
+  width:100%;
+}
+#history #historyLookupPage .panel-head .back-button{
+  order:1;
+  align-self:flex-start;
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
