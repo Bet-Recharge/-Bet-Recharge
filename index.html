@@ -322,6 +322,34 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 @media(max-width:390px){
   .network-moov i{flex-basis:10px!important;width:10px!important;height:21px!important;margin-left:-2px!important}
 }
+
+/* Sélecteur de thème clair / bleu nuit */
+.theme-toggle{border:0;cursor:pointer;transition:background .2s ease,color .2s ease}
+body.theme-night{--bg:#0b1930;--ink:#edf3ff;--muted:#b5c3d8;background:#0b1930;color:#edf3ff}
+body.theme-night .app{background:#102440}
+body.theme-night header{background:#18365d;color:#fff}
+body.theme-night .head-icon{background:#25476f;color:#fff}
+body.theme-night .balance,
+body.theme-night .transaction,
+body.theme-night .panel:not(#deposit):not(#withdraw),
+body.theme-night .bottom{background:#193454;color:#edf3ff;border-color:#2c4b70}
+body.theme-night .section-title,
+body.theme-night .tx-ref,
+body.theme-night .tx-amount{color:#edf3ff}
+body.theme-night .tx-id,body.theme-night .tx-date{color:#bdcbe0}
+body.theme-night .tx-icon.in{background:#214d43;color:#8ce0aa}
+body.theme-night .tx-icon.out{background:#563b48;color:#ffaaa4}
+body.theme-night .bottom button{color:#a9bad2}
+body.theme-night .bottom button.active{color:#9bbcff}
+body.theme-night .main-menu{background:#142d4b;color:#edf3ff}
+body.theme-night .menu-heading{border-color:#34506f}
+body.theme-night .menu-heading button{background:#294665;color:#fff}
+body.theme-night .menu-items>button{color:#edf3ff}
+body.theme-night .menu-items>button:active,body.theme-night .menu-items>button:hover{background:#25476a}
+body.theme-night .menu-admin-item{border-color:#34506f!important}
+body.theme-night .admin-entry{background:#193454;border-color:#34506f;color:#d8e5f7}
+body.theme-night .subtle{color:#b5c3d8}
+body.theme-night .panel.active{box-shadow:0 0 0 100vmax #0b1930}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -335,7 +363,7 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 </form><p class="subtle">Démo d'interface : l'authentification réelle nécessitera un serveur sécurisé.</p>
 </div>
 <div class="app" id="appView">
-<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Bet-Recharge</div></header>
+<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Bet-Recharge</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
 <main id="homePage">
 <section class="balance">
 <div class="address-card">
@@ -439,6 +467,28 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 </aside>
 </div>
 <script>
+
+function toggleTheme(){
+ const night=document.body.classList.toggle('theme-night');
+ const button=document.getElementById('themeToggle');
+ const icon=document.getElementById('themeIcon');
+ button.setAttribute('aria-label',night?'Activer le thème blanc clair':'Activer le thème bleu nuit');
+ button.setAttribute('title',night?'Passer au thème blanc clair':'Passer au thème bleu nuit');
+ icon.innerHTML=night
+  ? '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'
+  : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+ try{localStorage.setItem('betRechargeTheme',night?'night':'light')}catch(e){}
+}
+(function(){
+ try{
+  if(localStorage.getItem('betRechargeTheme')==='night'){
+   document.body.classList.add('theme-night');
+   const b=document.getElementById('themeToggle'),i=document.getElementById('themeIcon');
+   if(b&&i){b.setAttribute('aria-label','Activer le thème blanc clair');b.setAttribute('title','Passer au thème blanc clair');i.innerHTML='<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'}
+  }
+ }catch(e){}
+})();
+
 function openMenu(){document.getElementById('mainMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('open')}
 function closeMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('open')}
 function navigateMenu(page){closeMenu();if(page==='home'){closePanel();return}const ids={deposit:'deposit',withdraw:'withdraw',history:'history',support:'support',about:'about',login:'adminLogin'};openPanel(ids[page]||'homePage')}
