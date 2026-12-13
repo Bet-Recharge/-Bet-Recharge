@@ -574,6 +574,17 @@ form .primary{padding:13px!important;margin-top:13px!important}
 .status-cross{background:#fdeaea;border:4px solid #d92d36;color:#d92d36;font-size:49px;font-weight:500;line-height:1}
 .status-button{width:100%;border:0;border-radius:11px;padding:14px 16px;background:#102a53;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 #depositStatus .notice{margin-top:15px;text-align:left}
+
+/* Suppression du cadre extérieur autour des moyens de paiement */
+#deposit .networks,
+#withdraw .networks{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:10px 0 2px!important;
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -796,14 +807,3 @@ function adminLoginPreview(e){e.preventDefault();alert('La connexion administrat
 
 
 </script></body></html>
-
-
-/* Suppression du cadre extérieur autour des moyens de paiement */
-.networks{
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  padding:0!important;
-  margin:10px 0 2px!important;
-}
