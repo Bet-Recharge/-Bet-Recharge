@@ -278,6 +278,28 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
   .network-celtiis i{margin-left:-4px!important;transform:translateY(-3px) rotate(18deg)!important}
 }
 
+
+/* Retour de la flèche MOOV à sa forme d'origine */
+.network-moov{gap:0!important;padding-right:4px!important}
+.network-moov span{flex:initial!important;position:static!important}
+.network-moov i{
+  position:absolute!important;
+  right:5px!important;
+  top:9px!important;
+  display:block!important;
+  flex:none!important;
+  width:15px!important;
+  height:31px!important;
+  margin:0!important;
+  border:0!important;
+  border-right:4px solid #fff!important;
+  border-radius:0 100% 100% 0!important;
+  transform:rotate(-12deg)!important;
+}
+.network-moov i:after{content:none!important;display:none!important}
+@media(max-width:390px){
+  .network-moov i{right:4px!important;top:8px!important;width:12px!important;height:27px!important}
+}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
