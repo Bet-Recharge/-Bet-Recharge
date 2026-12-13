@@ -338,26 +338,14 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Bet-Recharge</div></header>
 <main id="homePage">
 <section class="balance">
-<div class="address-card address-unified">
-<div class="address-content">
-<div class="address-details">
-<div class="address-main-title">DÉPÔT &amp; RETRAIT INSTANTANÉ</div>
-<svg class="address-map-mark" viewBox="0 0 180 150" aria-hidden="true">
-<path d="M8 83 55 63l42 13 38-25 37 17-7 62-47 12-42-12-39 12-29-16Z" fill="#27a9d7"/>
-<path d="m8 83 47-20 42 13 38-25 37 17-7 20-38-13-40 25-42-13-31 14Z" fill="#72c85b"/>
-<path d="m18 113 37-18 42 13 39-25 33 12-2 28-47 12-42-12-39 12Z" fill="#168fc5"/>
-<path d="m35 72 45 29 35 8 31-20M56 64l-1 31m42-19 1 25m38-50 0 43" fill="none" stroke="#ffd34e" stroke-width="7"/>
-<path d="M91 12c-23 0-39 17-39 39 0 29 39 72 39 72s39-43 39-72c0-22-16-39-39-39Z" fill="#e32626"/>
-<circle cx="91" cy="51" r="14" fill="#fff"/>
-</svg>
-<div class="address-details">
+<div class="address-card">
+<div class="label">DÉPÔT &amp; RETRAIT INSTANTANÉ</div>
+<div class="address-divider"></div>
 <div class="address-title">ADRESSE DE RETRAIT</div>
-<div class="address-line"><svg class="address-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28V8h10v20M13 28V3h9v25M22 28V13h7v15M7 12h2m-2 5h2m-2 5h2m8-15h2m-2 5h2m-2 5h2m7 0h1m-1 5h1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="address-detail"><b>VILLE :</b><span>Porto-Novo</span></span></div>
-<div class="address-line"><svg class="address-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m3 15 13-11 13 11M7 13v15h18V13M13 28V18h6v10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="address-detail"><b>RUE :</b><span>CHEZ PALMER</span></span></div>
+<div class="address-line"><span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="address-detail"><b>VILLE</b><span>Porto-Novo</span></span></div>
+<div class="address-divider"></div>
+<div class="address-line"><span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="address-detail"><b>RUE</b><span>CHEZ PALMER</span></span></div>
 </div>
-</div>
-</div>
-
 
 </section>
 <div class="actions">
@@ -516,3 +504,18 @@ function adminLoginPreview(e){e.preventDefault();alert('La connexion administrat
 .address-unified .address-title{display:block!important;background:transparent!important;color:#526783!important;padding:0!important;margin:0 0 10px!important;font-size:clamp(12px,3.5vw,17px)!important;font-weight:900!important;text-align:left!important}
 .address-unified .address-line{margin:9px 0!important}
 @media(max-width:390px){.address-card.address-unified{padding:14px!important}.address-unified .address-content{padding:2px!important}.address-unified .address-main-title{font-size:12px!important;padding-bottom:11px!important;margin-bottom:12px!important}}
+
+
+
+/* Restauration du tableau d'adresse dans son style d'avant l'illustration */
+.address-card{background:#fff!important;border:1px solid #e1e6ed!important;border-radius:16px!important;padding:16px!important;margin:0 0 4px!important;box-shadow:0 3px 12px #202b4808!important;overflow:visible!important}
+.address-card .label{font-size:16px!important;color:#000!important;font-weight:900!important;text-align:center!important;width:100%!important;margin:0 0 13px!important;text-shadow:none!important}
+.address-divider{display:block!important;height:1px!important;background:#e5e7eb!important;margin:0 0 13px!important;border:0!important}
+.address-title{display:block!important;width:auto!important;max-width:none!important;background:transparent!important;color:#000!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 10px!important;font-size:13px!important;font-weight:700!important;text-align:left!important;line-height:1.25!important;letter-spacing:normal!important}
+.address-line{display:flex!important;align-items:center!important;gap:10px!important;font-size:13px!important;margin:8px 0!important;text-align:left!important;line-height:1.25!important;color:#000!important}
+.address-icon{color:#2563eb!important;font-size:20px!important;width:20px!important;height:auto!important;flex:0 0 20px!important;text-align:center!important}
+.address-detail{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+.address-detail b{font-size:11px!important;letter-spacing:.4px!important;color:#000!important}
+.address-detail span{font-size:14px!important;font-weight:700!important;color:#000!important}
+.address-content,.address-details{display:block!important;width:auto!important;gap:normal!important;padding:0!important;flex:initial!important;min-width:0!important}
+
