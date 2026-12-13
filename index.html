@@ -35,9 +35,9 @@ main{padding:28px 30px}
 .address-line{display:flex;align-items:center;gap:10px;font-size:13px;margin:8px 0;text-align:left;line-height:1.25;color:#000}.address-icon{color:#2563eb;font-size:20px;width:20px;text-align:center;flex:none}.address-detail{display:flex;flex-direction:column;gap:2px}.address-detail b{font-size:11px;letter-spacing:.4px;color:#000}.address-detail span{font-size:14px;font-weight:700;color:#000}
 .progress{height:14px;background:#f1f2f5;border-radius:20px;margin-top:24px;overflow:hidden}.progress span{display:block;width:82%;height:100%;background:var(--blue);border-radius:20px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.action{height:126px;border:0;border-radius:18px;font-size:20px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 5px 14px #202b481c;transition:transform .15s ease,filter .15s ease}
+.action{height:126px;min-width:0;padding:10px 6px;border:1px solid #ffffff45;border-radius:18px;font-size:20px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 7px 16px #102a532b,inset 0 1px 0 #ffffff45;transition:transform .15s ease,filter .15s ease}
 .action:active{transform:scale(.97);filter:brightness(.95)}
-.action .symbol{font-size:34px;line-height:1;display:block;margin-bottom:2px;color:#fff}.action-label{font-size:20px;letter-spacing:.5px;color:#fff}.action-subtitle{font-size:11px;font-weight:500;color:#fff;opacity:.95}.deposit{background:#168a45;color:#fff}.withdraw{background:#d94b43;color:#fff}
+.action .symbol{font-size:34px;line-height:1;display:block;margin-bottom:2px;color:#fff}.action-label{font-size:14px;line-height:1.2;text-align:center;letter-spacing:.35px;color:#fff;font-weight:900}.action-subtitle{font-size:11px;font-weight:500;color:#fff;opacity:.95}.deposit{background:linear-gradient(145deg,#20a65a,#08783b);color:#fff}.withdraw{background:linear-gradient(145deg,#f05b52,#bd302d);color:#fff}
 .section-title{font-size:25px;font-weight:750;margin:42px 0 18px;display:flex;align-items:center;justify-content:space-between}
 .transaction{background:white;border-radius:22px;margin:0 0 16px;padding:19px 22px;display:grid;grid-template-columns:64px 1fr auto;gap:15px;align-items:center}
 .tx-icon{width:64px;height:64px;border-radius:17px;display:grid;place-items:center;font-size:30px}
@@ -555,8 +555,8 @@ body.theme-night #adminLogin .admin-back{color:#082b63!important}
 
 </section>
 <div class="actions">
-<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
-<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
+<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">EFFECTUER UN DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
+<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">EFFECTUER UN RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
 </div>
 <div class="section-title">Transactions récentes <span style="color:var(--blue);font-size:25px">↗</span></div>
 <div id="txList">
