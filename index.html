@@ -64,6 +64,21 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 #adminLogin.panel{background:#f1f5f9;border:1px solid #d8e0ea}
 #adminLogin .primary{background:#263b59}
 .admin-caption{text-align:center;color:#667085;font-size:13px;margin:-8px 0 22px}
+
+#adminLogin.admin-login-panel{background:#f3f6fa;border:0;padding:26px 18px;display:none}
+#adminLogin.admin-login-panel.active{display:flex;align-items:center;justify-content:center}
+.admin-login-card{width:100%;max-width:430px;margin:auto;background:#fff;border:1px solid #e5eaf0;border-radius:24px;padding:30px 24px;box-shadow:0 12px 35px #263b5912;text-align:center}
+.admin-shield{width:58px;height:58px;border-radius:18px;background:#eaf3ed;color:#168a45;display:grid;place-items:center;font-size:29px;margin:0 auto 14px}
+.admin-brand{font-size:19px;font-weight:900;letter-spacing:1.1px;color:#20232b}
+.admin-login-card h2{font-size:23px;margin:12px 0 7px;color:#20232b}
+.admin-subtitle{font-size:13px;color:#7b8492;margin-bottom:25px}
+.admin-login-card form{text-align:left}
+.admin-login-card .field{margin:16px 0}
+.admin-login-card .field label{font-size:14px}
+.admin-login-card input{height:50px;background:#fff}
+.admin-login-card .primary{background:#168a45;margin-top:10px;height:51px}
+.admin-preview-note{font-size:12px;color:#8a929e;margin-top:17px}
+.admin-back{border:0;background:transparent;color:#64748b;font-size:13px;font-weight:700;padding:13px 8px 0;cursor:pointer}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -118,14 +133,21 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <div class="field"><label>Nom complet du bénéficiaire</label><input placeholder="Nom et prénom" required></div>
 <button class="primary">Retirer</button><div class="notice">Maquette : aucun retrait réel n'a été demandé. L'API autorisée sera connectée côté serveur.</div></form></section>
 <p class="subtle">Les transactions visibles sont des exemples de présentation, pas des opérations réelles.</p>
-<section id="adminLogin" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Connexion administrateur</h2></div>
-<div class="admin-caption">Accès réservé à l'administration Bet-Recharge</div>
+<section id="adminLogin" class="panel admin-login-panel">
+<div class="admin-login-card">
+<div class="admin-shield" aria-hidden="true">♙</div>
+<div class="admin-brand">BET-RECHARGE</div>
+<h2>Connexion Administrateur</h2>
+<div class="admin-subtitle">Accès réservé à l'administration</div>
 <form onsubmit="adminLoginPreview(event)">
-<div class="field"><label>Identifiant administrateur</label><input autocomplete="username" placeholder="Votre identifiant" required></div>
-<div class="field"><label>Mot de passe</label><input type="password" autocomplete="current-password" placeholder="Votre mot de passe" required></div>
-<button class="primary" type="submit">Se connecter</button>
-<p class="notice show">Aperçu uniquement : la connexion sécurisée et le tableau de bord seront activés après configuration du service d'authentification.</p>
-</form></section>
+<div class="field"><label>Identifiant administrateur</label><input autocomplete="username" placeholder="Entrer votre identifiant" required></div>
+<div class="field"><label>Mot de passe</label><input type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required></div>
+<button class="primary" type="submit">SE CONNECTER</button>
+</form>
+<div class="admin-preview-note">Aperçu du design uniquement</div>
+<button type="button" class="admin-back" onclick="closePanel()">← Retour à l'accueil</button>
+</div>
+</section>
 <button class="admin-entry" type="button" onclick="openPanel('adminLogin')"><span aria-hidden="true">♙</span> ADMINISTRATION</button>
 </main>
 <nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil">⌂</button><button onclick="showNotice('Promotions','Les annonces seront disponibles ici.')" aria-label="Promotions">◢</button><button onclick="showNotice('Assistance','Le support client sera connecté ici.')" aria-label="Assistance">◉</button></nav>
