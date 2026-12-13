@@ -135,6 +135,44 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 #history .history-security-note{background:#454d55;color:#f1f3f5}
 #history .history-id-banner{background:#454d55;color:#fff}
 #history .history-empty-state{background:#fff;color:#687385}
+
+/* Ajustements fidèles à l'illustration, avec adaptation mobile */
+.address-card{background:#fff!important;border:2px solid #cbd8e9!important;border-radius:28px!important;padding:12px!important;box-shadow:0 8px 20px #243b5b20!important;margin-bottom:0!important}
+.address-main-title{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;min-height:86px!important;padding:14px 18px!important;background:#102a53!important;color:#fff!important;border-radius:22px!important;font-size:clamp(15px,4.3vw,27px)!important;font-weight:900!important;line-height:1.15!important;text-align:left!important}
+.exchange-mark{width:54px!important;height:54px!important;flex:0 0 54px!important;border-right:3px solid #fff;padding-right:12px;box-sizing:content-box}
+.address-content{display:flex!important;align-items:center!important;gap:14px!important;padding:20px 8px 10px!important}
+.address-map-mark{width:clamp(86px,27vw,150px)!important;height:auto!important;flex:0 0 clamp(86px,27vw,150px)!important;font-size:initial!important}
+.address-details{flex:1!important;min-width:0!important}
+.address-title{display:block!important;width:max-content!important;max-width:100%!important;background:#102a53!important;color:#fff!important;border-radius:17px!important;padding:10px 14px!important;margin:0 0 16px!important;font-size:clamp(12px,3.4vw,20px)!important;font-weight:900!important;line-height:1.15!important;text-align:center!important}
+.address-line{display:flex!important;align-items:center!important;gap:10px!important;margin:13px 0!important;font-size:14px!important;color:#102a53!important;line-height:1.2!important}
+.address-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;color:#102a53!important;font-size:initial!important}
+.address-detail{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+.address-detail b{font-size:clamp(11px,3vw,16px)!important;color:#102a53!important;font-weight:800!important}
+.address-detail span{font-size:clamp(13px,3.6vw,19px)!important;color:#102a53!important;font-weight:800!important;overflow-wrap:anywhere}
+.payment-methods-card{display:grid!important;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr) 2px minmax(0,1fr)!important;align-items:center!important;gap:clamp(6px,2vw,14px)!important;margin:18px 0 2px!important;padding:18px 14px!important;background:#edf2f8!important;border:2px solid #cbd8e9!important;border-radius:28px!important;box-shadow:0 7px 20px #243b5b20!important}
+.payment-brand{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:70px!important;border-radius:20px!important;font-size:clamp(15px,4.5vw,27px)!important;font-weight:900!important;letter-spacing:-.6px!important;overflow:hidden!important}
+.payment-mtn{background:#ffd52b!important;color:#ffd52b!important}.payment-mtn span{background:#07549b;color:#ffdf38;border-radius:50%;padding:8px 12px;font-style:italic}
+.payment-moov{background:#ff780c!important;color:#fff!important}.payment-moov span{font-size:clamp(18px,5vw,29px)!important;font-style:italic}
+.payment-moov i{position:absolute;right:8px;top:12px;width:24px;height:42px;border-right:5px solid #fff;border-radius:0 100% 100% 0;transform:rotate(-12deg)}
+.payment-celtiis{background:#07539a!important;color:#fff!important;font-style:italic}
+.payment-celtiis i{position:absolute;top:9px;right:23%;width:20px;height:13px;border-top:4px solid #8bc63f;border-radius:50%}
+.payment-separator{height:68px!important;background:#8da4c2!important}
+@media(max-width:390px){
+ .address-card{padding:9px!important;border-radius:22px!important}
+ .address-main-title{gap:10px!important;min-height:72px!important;padding:11px!important;font-size:14px!important}
+ .exchange-mark{width:40px!important;height:40px!important;flex-basis:40px!important;padding-right:8px}
+ .address-content{gap:8px!important;padding:17px 3px 8px!important}
+ .address-map-mark{width:78px!important;flex-basis:78px!important}
+ .address-title{font-size:11px!important;padding:9px 8px!important}
+ .address-line{gap:6px!important;margin:11px 0!important}
+ .address-icon{width:26px!important;height:26px!important;flex-basis:26px!important}
+ .address-detail b{font-size:10px!important}.address-detail span{font-size:12px!important}
+ .payment-methods-card{padding:12px 8px!important;gap:5px!important}
+ .payment-brand{min-height:55px!important;border-radius:14px!important;font-size:15px!important}
+ .payment-mtn span{padding:6px 8px!important}.payment-moov span{font-size:17px!important}
+ .payment-separator{height:52px!important}
+}
+
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -152,22 +190,32 @@ body.panel-open .panel.active{display:block;position:relative;inset:auto;left:au
 <main id="homePage">
 <section class="balance">
 <div class="address-card">
-<div class="address-main-title"><span class="exchange-mark" aria-hidden="true">⇄</span><span>DÉPÔT &amp; RETRAIT INSTANTANÉ</span></div>
+<div class="address-main-title">
+<svg class="exchange-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 22h38l-9-9m9 9-9 9M55 42H17l9 9m-9-9 9-9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>DÉPÔT &amp; RETRAIT INSTANTANÉ</span>
+</div>
 <div class="address-content">
-<div class="address-map-mark" aria-hidden="true">📍</div>
+<svg class="address-map-mark" viewBox="0 0 180 150" aria-hidden="true">
+<path d="M8 83 55 63l42 13 38-25 37 17-7 62-47 12-42-12-39 12-29-16Z" fill="#27a9d7"/>
+<path d="m8 83 47-20 42 13 38-25 37 17-7 20-38-13-40 25-42-13-31 14Z" fill="#72c85b"/>
+<path d="m18 113 37-18 42 13 39-25 33 12-2 28-47 12-42-12-39 12Z" fill="#168fc5"/>
+<path d="m35 72 45 29 35 8 31-20M56 64l-1 31m42-19 1 25m38-50 0 43" fill="none" stroke="#ffd34e" stroke-width="7"/>
+<path d="M91 12c-23 0-39 17-39 39 0 29 39 72 39 72s39-43 39-72c0-22-16-39-39-39Z" fill="#e32626"/>
+<circle cx="91" cy="51" r="14" fill="#fff"/>
+</svg>
 <div class="address-details">
 <div class="address-title">ADRESSE DE RETRAIT</div>
-<div class="address-line"><span class="address-icon" aria-hidden="true">▦</span><span class="address-detail"><b>VILLE :</b><span>Porto-Novo</span></span></div>
-<div class="address-line"><span class="address-icon" aria-hidden="true">⌂</span><span class="address-detail"><b>RUE :</b><span>CHEZ PALMER</span></span></div>
+<div class="address-line"><svg class="address-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28V8h10v20M13 28V3h9v25M22 28V13h7v15M7 12h2m-2 5h2m-2 5h2m8-15h2m-2 5h2m-2 5h2m7 0h1m-1 5h1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="address-detail"><b>VILLE :</b><span>Porto-Novo</span></span></div>
+<div class="address-line"><svg class="address-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m3 15 13-11 13 11M7 13v15h18V13M13 28V18h6v10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="address-detail"><b>RUE :</b><span>CHEZ PALMER</span></span></div>
 </div>
 </div>
 </div>
 <div class="payment-methods-card" aria-label="Moyens de paiement">
-<div class="payment-brand payment-mtn">MTN</div>
+<div class="payment-brand payment-mtn"><span>MTN</span></div>
 <div class="payment-separator"></div>
-<div class="payment-brand payment-moov">moov</div>
+<div class="payment-brand payment-moov"><span>moov</span><i></i></div>
 <div class="payment-separator"></div>
-<div class="payment-brand payment-celtiis">Celtiis</div>
+<div class="payment-brand payment-celtiis"><span>Celtiis</span><i></i></div>
 </div>
 
 </section>
