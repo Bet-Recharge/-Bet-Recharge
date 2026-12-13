@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bet-Recharge</title>
+<style>
+:root{--blue:#4d5fe8;--bg:#f3f4f7;--ink:#20232b;--muted:#777e8b;--green:#2d9d57;--red:#c94f4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.app{max-width:720px;margin:auto;min-height:100vh;background:#f5f6f8;padding-bottom:86px}
+header{height:100px;background:#e8eaf0;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.head-icon{width:54px;height:54px;border-radius:17px;background:white;display:grid;place-items:center;color:#707784;font-size:24px}
+.brand{font-size:27px;font-weight:800;letter-spacing:.2px}
+main{padding:28px 30px}
+.balance{background:white;border-radius:24px;padding:28px 30px;box-shadow:0 4px 20px #202b4808}
+.label{font-size:16px;color:#666e7c;margin-bottom:16px;font-weight:700}
+.address-title{font-size:23px;font-weight:800;margin-bottom:17px}
+.address-line{font-size:18px;margin:9px 0}.address-line b{display:inline-block;min-width:75px}
+.progress{height:14px;background:#f1f2f5;border-radius:20px;margin-top:24px;overflow:hidden}.progress span{display:block;width:82%;height:100%;background:var(--blue);border-radius:20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.action{height:116px;border:0;border-radius:12px;background:white;font-size:21px;font-weight:750;cursor:pointer}
+.action .symbol{font-size:32px;display:block;margin-bottom:4px}.deposit{color:var(--green)}.withdraw{color:var(--red)}
+.section-title{font-size:25px;font-weight:750;margin:42px 0 18px;display:flex;align-items:center;justify-content:space-between}
+.transaction{background:white;border-radius:22px;margin:0 0 16px;padding:19px 22px;display:grid;grid-template-columns:64px 1fr auto;gap:15px;align-items:center}
+.tx-icon{width:64px;height:64px;border-radius:17px;display:grid;place-items:center;font-size:30px}
+.tx-icon.in{background:#e0f5e5;color:var(--green)}.tx-icon.out{background:#fae8e6;color:var(--red)}
+.tx-ref{font-size:20px;font-weight:700;margin-bottom:10px}.tx-id,.tx-date{font-size:16px;color:#747b89;white-space:nowrap}
+.tx-right{text-align:right}.tx-amount{font-size:21px;font-weight:750;margin-bottom:10px;white-space:nowrap}.positive{color:#20232b}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(720px,100%);height:76px;background:#fff;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #eceef2;z-index:5}
+.bottom button{border:0;background:none;font-size:27px;color:#aeb3bd;cursor:pointer}.bottom button.active{color:var(--blue)}
+.panel{display:none;background:#fff;border-radius:22px;padding:24px;margin-top:20px;box-shadow:0 4px 20px #202b4808}.panel.active{display:block}
+.panel h2{margin:0 0 20px;font-size:22px}
+.field{margin:15px 0}.field label{display:block;font-weight:700;margin-bottom:8px;font-size:15px}
+input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;padding:0 13px;font-size:16px;background:white}
+.small{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.networks{display:flex;gap:9px;flex-wrap:wrap}.network{border:1px solid #dfe2e9;border-radius:12px;padding:11px 16px;background:white;font-weight:800;cursor:pointer}.network[aria-pressed=true]{border:2px solid var(--blue);background:#f0f2ff;color:var(--blue);padding:10px 15px}
+.primary{width:100%;border:0;border-radius:12px;background:var(--blue);color:white;font-size:17px;font-weight:800;padding:16px;margin-top:17px;cursor:pointer}
+.notice{display:none;background:#fff8e7;border:1px solid #f1dfac;color:#715a20;padding:12px;border-radius:10px;margin-top:13px;font-size:13px;line-height:1.45}.notice.show{display:block}
+.auth{max-width:440px;margin:8vh auto;background:#fff;padding:28px;border-radius:24px}.auth h1{margin-top:0}.auth-switch{display:flex;gap:8px}.auth-switch button{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:700}.auth-switch button.active{background:#eef0ff;border-color:var(--blue);color:var(--blue)}
+.hidden{display:none!important}.subtle{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:18px 4px}
+@media(max-width:500px){header{height:90px;padding:0 18px}.brand{font-size:23px}main{padding:20px 16px}.balance{padding:23px}.section-title{font-size:22px}.transaction{padding:15px 13px;grid-template-columns:52px 1fr auto;gap:10px}.tx-icon{width:52px;height:52px}.tx-ref{font-size:17px}.tx-id,.tx-date{font-size:12px}.tx-amount{font-size:17px}.address-title{font-size:21px}}
+</style></head>
+<body>
+<div id="authView" class="auth hidden">
+<h1>Bet-Recharge</h1><p>Connectez-vous à votre espace client.</p>
+<div class="auth-switch"><button id="loginTab" class="active" onclick="setAuth('login')">Connexion</button><button id="registerTab" onclick="setAuth('register')">Inscription</button></div>
+<form onsubmit="authDemo(event)">
+<div class="field" id="nameField" style="display:none"><label>Nom complet</label><input placeholder="Nom et prénom"></div>
+<div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000000" required></div>
+<div class="field"><label>Mot de passe</label><input type="password" placeholder="Mot de passe" required></div>
+<button class="primary" id="authSubmit">Se connecter</button>
+</form><p class="subtle">Démo d'interface : l'authentification réelle nécessitera un serveur sécurisé.</p>
+</div>
+<div class="app" id="appView">
+<header><div class="head-icon">♙</div><div class="brand">Bet-Recharge</div><button class="head-icon" onclick="showNotice('Compte','Espace compte de démonstration.')" aria-label="Notifications">♧</button></header>
+<main id="homePage">
+<section class="balance">
+<div class="label">ADRESSE DE RETRAIT</div>
+<div class="address-title">Ville</div><div class="address-line">Porto-Novo</div>
+<div class="address-title" style="margin-top:13px">Rue</div><div class="address-line">CHEZ PALMER</div>
+<div class="progress"><span></span></div>
+</section>
+<div class="actions">
+<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span>Déposer</button>
+<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span>Retirer</button>
+</div>
+<div class="section-title">Transactions récentes <span style="color:var(--blue);font-size:25px">↗</span></div>
+<div id="txList">
+<div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...347</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+100.00 F</div><div class="tx-date">12.12.2026 / 20:06:37</div></div></div>
+<div class="transaction"><div class="tx-icon out">⇧</div><div><div class="tx-ref">Nº ...575</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">-18 005.00 F</div><div class="tx-date">12.12.2026 / 20:04:45</div></div></div>
+<div class="transaction"><div class="tx-icon out">⇧</div><div><div class="tx-ref">Nº ...167</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">-1 224.20 F</div><div class="tx-date">12.12.2026 / 19:24:43</div></div></div>
+<div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...979</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+200.00 F</div><div class="tx-date">12.12.2026 / 19:19:26</div></div></div>
+<div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...225</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+100.00 F</div><div class="tx-date">12.12.2026 / 19:18:28</div></div></div>
+</div>
+<section id="deposit" class="panel"><h2>Effectuer un dépôt</h2><form onsubmit="demoSubmit(event,'Dépôt',200)">
+<div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
+<div class="field"><label>Montant (FCFA)</label><input type="number" min="200" max="2000000" placeholder="Ex : 1000" required><div class="small">Montant minimum : 200 F · Maximum : 2 000 000 F</div></div>
+<div class="field"><label>Pays</label><select required><option value="">Choisir un pays</option><option>Bénin</option><option>Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
+<div class="field"><label>Moyen de paiement</label><div class="networks"><button type="button" class="network" onclick="pick(this,'depNet')">MTN</button><button type="button" class="network" onclick="pick(this,'depNet')">MOOV</button><button type="button" class="network" onclick="pick(this,'depNet')">CELTIIS</button></div><input id="depNet" type="hidden" required></div>
+<div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000000" required></div>
+<button class="primary">Payer &amp; recharger</button><div class="notice">Maquette : aucun paiement réel n'a été lancé. L'API de paiement sera connectée côté serveur.</div></form></section>
+<section id="withdraw" class="panel"><h2>Effectuer un retrait</h2><form onsubmit="demoSubmit(event,'Retrait',900)">
+<div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
+<div class="field"><label>Code de retrait 1XBET</label><input placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
+<div class="field"><label>Montant (FCFA)</label><input type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
+<div class="field"><label>Moyen de paiement</label><div class="networks"><button type="button" class="network" onclick="pick(this,'wdNet')">MTN</button><button type="button" class="network" onclick="pick(this,'wdNet')">MOOV</button><button type="button" class="network" onclick="pick(this,'wdNet')">CELTIIS</button></div><input id="wdNet" type="hidden" required></div>
+<div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000009" required><div class="small">Vérifiez que ce numéro peut recevoir de l'argent sur le réseau choisi.</div></div>
+<div class="field"><label>Nom complet du bénéficiaire</label><input placeholder="Nom et prénom" required></div>
+<button class="primary">Retirer</button><div class="notice">Maquette : aucun retrait réel n'a été demandé. L'API autorisée sera connectée côté serveur.</div></form></section>
+<p class="subtle">Les transactions visibles sont des exemples de présentation, pas des opérations réelles.</p>
+</main>
+<nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil">⌂</button><button onclick="showNotice('Promotions','Les annonces seront disponibles ici.')" aria-label="Promotions">◢</button><button onclick="showNotice('Assistance','Le support client sera connecté ici.')" aria-label="Assistance">◉</button></nav>
+</div>
+<script>
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
+function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}form.querySelector('.notice').classList.add('show')}
+function showNotice(title,msg){alert(title+'\n\n'+msg)}
+function navHome(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}
+function setAuth(mode){document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register');document.getElementById('nameField').style.display=mode==='register'?'block':'none';document.getElementById('authSubmit').textContent=mode==='login'?'Se connecter':'Créer mon compte'}
+function authDemo(e){e.preventDefault();alert('Interface de démonstration. Le serveur d’authentification sera ajouté avant la mise en production.')}
+</script></body></html>
