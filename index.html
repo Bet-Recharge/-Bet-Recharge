@@ -562,6 +562,18 @@ form .small{margin-top:4px!important;line-height:1.3!important}
 }
 form .primary{padding:13px!important;margin-top:13px!important}
 
+
+/* Fenêtres de statut du paiement */
+.deposit-status{margin-top:18px;padding:22px 16px;background:#fff;border:1px solid #dce3eb;border-radius:18px;text-align:center;box-shadow:0 5px 18px #1d355710}
+.deposit-status-view h3{font-size:19px;font-weight:900;margin:14px 0 9px;color:#20232b}
+.deposit-status-view p{font-size:14px;line-height:1.5;color:#596273;margin:0 0 18px}
+.status-symbol{width:66px;height:66px;margin:0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.status-loading{border:5px solid #e5eaf0;border-top-color:#d99a18;animation:depositSpin .8s linear infinite}
+@keyframes depositSpin{to{transform:rotate(360deg)}}
+.status-check{background:#e5f6eb;border:4px solid #20a451;color:#20a451;font-size:43px;font-weight:800;line-height:1}
+.status-cross{background:#fdeaea;border:4px solid #d92d36;color:#d92d36;font-size:49px;font-weight:500;line-height:1}
+.status-button{width:100%;border:0;border-radius:11px;padding:14px 16px;background:#102a53;color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+#depositStatus .notice{margin-top:15px;text-align:left}
 </style></head>
 <body>
 <div id="authView" class="auth hidden">
@@ -638,7 +650,25 @@ form .primary{padding:13px!important;margin-top:13px!important}
 <div class="field"><label>Pays</label><select required><option value="BJ" selected>Bénin</option><option value="TG">Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
 <div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" onclick="pick(this,'depNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'depNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'depNet')"><span>Celtiis</span><i></i></button></div><input id="depNet" type="hidden" required></div>
 <div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000000" required></div>
-<button class="primary">Payer &amp; recharger</button><div class="notice">Maquette : aucun paiement réel n'a été lancé. L'API de paiement sera connectée côté serveur.</div></form></section>
+<button class="primary" type="submit">Payer &amp; recharger</button>
+<div id="depositStatus" class="deposit-status hidden" aria-live="polite">
+ <div id="depositPending" class="deposit-status-view hidden">
+  <div class="status-symbol status-loading" aria-hidden="true"></div>
+  <h3>PAIEMENT EN COURS</h3><p>Validez le paiement sur votre téléphone.</p>
+  <button type="button" class="status-button" onclick="followDeposit()">Suivi du paiement</button>
+ </div>
+ <div id="depositSuccess" class="deposit-status-view hidden">
+  <div class="status-symbol status-check" aria-hidden="true">✓</div>
+  <h3>PAIEMENT CONFIRMÉ</h3><p>Votre paiement a été confirmé et votre ID-1XBET a bien été crédité.</p>
+  <button type="button" class="status-button" onclick="closeDepositStatus()">Fermer</button>
+ </div>
+ <div id="depositFailedCredit" class="deposit-status-view hidden">
+  <div class="status-symbol status-cross" aria-hidden="true">×</div>
+  <h3>PAIEMENT CONFIRMÉ</h3><p>Votre paiement a été confirmé, mais votre ID-1XBET n'a pas été crédité.</p>
+  <button type="button" class="status-button" onclick="openPanel('support')">Contacter le support</button>
+ </div>
+ <div id="depositDemoNote" class="notice show">Maquette : aucun paiement réel n'a été lancé. La confirmation sera activée après connexion du service de paiement.</div>
+</div></form></section>
 <section id="withdraw" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Effectuer un retrait</h2></div><form onsubmit="demoSubmit(event,'Retrait',900)">
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Code de retrait 1XBET</label><input placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
@@ -753,7 +783,10 @@ function backToHistoryLookup(){
 }
 
 function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
-function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}form.querySelector('.notice').classList.add('show')}
+function showDepositStatus(state){const box=document.getElementById('depositStatus');if(!box)return;box.classList.remove('hidden');['depositPending','depositSuccess','depositFailedCredit'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('depositDemoNote').classList.toggle('hidden',state!=='pending');const view={pending:'depositPending',success:'depositSuccess',failed:'depositFailedCredit'}[state];if(view)document.getElementById(view).classList.remove('hidden')}
+function followDeposit(){showDepositStatus('pending')}
+function closeDepositStatus(){document.getElementById('depositStatus').classList.add('hidden')}
+function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}if(type==='Dépôt'){showDepositStatus('pending');return}form.querySelector('.notice').classList.add('show')}
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
