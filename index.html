@@ -947,7 +947,7 @@ body.theme-night #withdraw .notice{
  <div id="depositFailedCredit" class="deposit-status-view hidden">
   <div class="status-symbol status-cross" aria-hidden="true">×</div>
   <h3>PAIEMENT CONFIRMÉ</h3><p>Votre paiement a été confirmé, mais votre ID-1XBET n'a pas été crédité.</p>
-  <button type="button" class="status-button" onclick="openPanel('support')">Contacter le support</button>
+  <button type="button" class="status-button" onclick="openSupportWhatsApp()">Contacter le support</button>
  </div>
  <div id="depositDemoNote" class="notice show">Maquette : aucun paiement réel n'a été lancé. La confirmation sera activée après connexion du service de paiement.</div>
 </div></form></section>
@@ -982,7 +982,7 @@ body.theme-night #withdraw .notice{
 </section>
 <button class="admin-entry" type="button" onclick="openPanel('adminLogin')"><span aria-hidden="true">♙</span> ADMINISTRATION</button>
 </main>
-<nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil"><span class="bottom-icon">⌂</span><span class="bottom-label">Accueil</span></button><button onclick="navHistory(this)" aria-label="Historique" title="Historique"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span class="bottom-label">Historique</span></button><button onclick="showNotice('Assistance','Le support client sera connecté ici.')" aria-label="Service support" title="Service support"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M3 13v4a2 2 0 0 0 2 2h2v-7H5a2 2 0 0 0-2 2Zm18 0v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2Z"/><path d="M16 19a4 4 0 0 1-4 2h-1"/></svg><span class="bottom-label">Support</span></button></nav>
+<nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil"><span class="bottom-icon">⌂</span><span class="bottom-label">Accueil</span></button><button onclick="navHistory(this)" aria-label="Historique" title="Historique"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span class="bottom-label">Historique</span></button><button onclick="openSupportWhatsApp()" aria-label="Service support" title="Service support"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M3 13v4a2 2 0 0 0 2 2h2v-7H5a2 2 0 0 0-2 2Zm18 0v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2Z"/><path d="M16 19a4 4 0 0 1-4 2h-1"/></svg><span class="bottom-label">Support</span></button></nav>
 <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
 <aside id="mainMenu" class="main-menu" aria-label="Menu principal">
  <div class="menu-heading"><strong>BET-RECHARGE</strong><button type="button" onclick="closeMenu()" aria-label="Fermer le menu">×</button></div>
@@ -991,7 +991,7 @@ body.theme-night #withdraw .notice{
   <button onclick="navigateMenu('deposit')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg></span>Effectuer un dépôt</button>
   <button onclick="navigateMenu('withdraw')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 21V8m-5 5 5-5 5 5M4 4h16"/></svg></span>Effectuer un retrait</button>
   <button onclick="navigateMenu('history')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>Historique des opérations</button>
-  <button onclick="navigateMenu('support')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM12 20h3"/></svg></span>Service client</button>
+  <button onclick="openSupportWhatsApp()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM12 20h3"/></svg></span>Service client</button>
   <button onclick="navigateMenu('about')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>À propos</button>
   <button class="menu-admin-item" onclick="openPanel('adminLogin');closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>ADMINISTRATION</button>
  </div>
@@ -1073,6 +1073,7 @@ function followDeposit(){showDepositStatus('pending')}
 function closeDepositStatus(){document.getElementById('depositStatus').classList.add('hidden')}
 function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}if(type==='Dépôt'){showDepositStatus('pending');return}form.querySelector('.notice').classList.add('show')}
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
+function openSupportWhatsApp(){window.open('https://wa.me/2290149674331','_blank','noopener')}
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function adminLoginPreview(e){e.preventDefault();alert('La connexion administrateur sera activée après configuration de l’authentification sécurisée.');}
