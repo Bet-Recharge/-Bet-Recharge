@@ -97,3 +97,6 @@ Avant toute nouvelle modification, relire index.html sur main et conserver les c
 
 - Ajustement complémentaire : encadrés d'information et messages de sécurité assombris en thème bleu nuit pour éviter le texte clair sur fond clair.
 - Commit complémentaire : 2392302a086f7830b58d91c7a2524cec1712d7d3.
+
+- Thème bleu nuit sur les formulaires Dépôt et Retrait : panneaux assombris, textes et libellés clairs, champs de saisie clairs à texte foncé, placeholders lisibles, boutons de retour et moyens de paiement avec couleurs contrastées, encadrés de statut adaptés.
+- Commit : 6256531290d9d2f46c0cf2a7585c1b5e0ea8bf4d.
