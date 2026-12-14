@@ -618,11 +618,70 @@ body.panel-open #adminLogin.admin-login-panel.active{
 }
 
 
-/* Contraste universel sur toutes les pages et tous les éléments textuels */
-body.theme-night .app,
-body.theme-night .app *{
+/* Lisibilité du thème bleu nuit : surfaces et textes assortis */
+body.theme-night .app{
+  color:#f1f5fc!important;
+}
+body.theme-night .app :is(p,span,label,small,strong,b,em,li,dt,dd,legend,h1,h2,h3,h4,h5,h6,.muted,.subtle,.hint,.help-text,.description,.field-label,.form-label,.notice,.empty-state){
   color:#f1f5fc!important;
   opacity:1!important;
+}
+/* Les cartes qui étaient claires passent elles aussi en fond sombre */
+body.theme-night .app :is(.address-card,.payment-methods-card,.history-lock-card,.history-security-note,.history-id-banner,.history-empty-state,.admin-login-card,.history-lock-icon){
+  background:#193454!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
+body.theme-night #history.panel,
+body.theme-night #adminLogin.panel,
+body.theme-night #adminLogin.admin-login-panel{
+  background:#102440!important;
+  color:#f1f5fc!important;
+}
+/* Tableaux présents ou ajoutés : en-têtes, cellules et lignes contrastés */
+body.theme-night .app table,
+body.theme-night .app thead,
+body.theme-night .app tbody,
+body.theme-night .app tr,
+body.theme-night .app th,
+body.theme-night .app td{
+  background:#193454!important;
+  color:#f1f5fc!important;
+  border-color:#456384!important;
+}
+body.theme-night .app th{
+  background:#25476f!important;
+  color:#fff!important;
+  font-weight:800!important;
+}
+body.theme-night .app tr:nth-child(even) td{
+  background:#203d5e!important;
+}
+/* Les champs restent clairs avec une écriture foncée */
+body.theme-night .app :is(input,select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border-color:#9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night .app :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#596a80!important;
+}
+/* Conserver le contraste propre aux boutons colorés */
+body.theme-night .app :is(.network-moov,.network-celtiis,.deposit,.withdraw,.primary,.status-button,.menu-admin-item,.admin-entry){
+  color:#fff!important;
+}
+body.theme-night .app .network-mtn,
+body.theme-night .app .network-mtn span{
+  color:#171717!important;
+}
+body.theme-night .app a:not(.menu-admin-item):not(.admin-entry){
+  color:#a9caff!important;
+}
+body.theme-night .app :is(.back-button,.theme-toggle,.head-icon){
+  color:#fff!important;
 }
 /* Contraste renforcé : tous les textes restent lisibles en thème bleu nuit */
 body.theme-night .app{
@@ -651,6 +710,73 @@ body.theme-night .app a:not(.menu-admin-item):not(.admin-entry){
 }
 body.theme-night .app :is(.notice,.alert,.info,.warning,.success,.error,.empty-state,.form-hint){
   text-shadow:none!important;
+}
+body.theme-night .app :is(.back-button,.theme-toggle,.head-icon){
+  color:#fff!important;
+}
+
+
+/* Lisibilité du thème bleu nuit : surfaces et textes assortis */
+body.theme-night .app{
+  color:#f1f5fc!important;
+}
+body.theme-night .app :is(p,span,label,small,strong,b,em,li,dt,dd,legend,h1,h2,h3,h4,h5,h6,.muted,.subtle,.hint,.help-text,.description,.field-label,.form-label,.notice,.empty-state){
+  color:#f1f5fc!important;
+  opacity:1!important;
+}
+/* Les cartes qui étaient claires passent elles aussi en fond sombre */
+body.theme-night .app :is(.address-card,.payment-methods-card,.history-lock-card,.history-security-note,.history-id-banner,.history-empty-state,.admin-login-card,.history-lock-icon){
+  background:#193454!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
+body.theme-night #history.panel,
+body.theme-night #adminLogin.panel,
+body.theme-night #adminLogin.admin-login-panel{
+  background:#102440!important;
+  color:#f1f5fc!important;
+}
+/* Tableaux présents ou ajoutés : en-têtes, cellules et lignes contrastés */
+body.theme-night .app table,
+body.theme-night .app thead,
+body.theme-night .app tbody,
+body.theme-night .app tr,
+body.theme-night .app th,
+body.theme-night .app td{
+  background:#193454!important;
+  color:#f1f5fc!important;
+  border-color:#456384!important;
+}
+body.theme-night .app th{
+  background:#25476f!important;
+  color:#fff!important;
+  font-weight:800!important;
+}
+body.theme-night .app tr:nth-child(even) td{
+  background:#203d5e!important;
+}
+/* Les champs restent clairs avec une écriture foncée */
+body.theme-night .app :is(input,select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border-color:#9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night .app :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#596a80!important;
+}
+/* Conserver le contraste propre aux boutons colorés */
+body.theme-night .app :is(.network-moov,.network-celtiis,.deposit,.withdraw,.primary,.status-button,.menu-admin-item,.admin-entry){
+  color:#fff!important;
+}
+body.theme-night .app .network-mtn,
+body.theme-night .app .network-mtn span{
+  color:#171717!important;
+}
+body.theme-night .app a:not(.menu-admin-item):not(.admin-entry){
+  color:#a9caff!important;
 }
 body.theme-night .app :is(.back-button,.theme-toggle,.head-icon){
   color:#fff!important;
