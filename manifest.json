@@ -1,0 +1,19 @@
+{
+  "name": "BET-RECHARGE",
+  "short_name": "BET-RECHARGE",
+  "description": "Dépôt et retrait Mobile Money BET-RECHARGE",
+  "start_url": "/-Bet-Recharge/",
+  "scope": "/-Bet-Recharge/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#102A53",
+  "icons": [
+    {
+      "src": "/-Bet-Recharge/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
