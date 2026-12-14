@@ -1038,6 +1038,28 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
  .how-step-content p{font-size:12px!important}
  .action-label{font-size:15px!important}
 }
+
+/* Opérateurs disponibles sur la page d'accueil */
+.operators-section{margin:28px 0 8px}
+.operators-title{margin:0 0 10px;padding:20px 22px;border-radius:22px;background:linear-gradient(105deg,#102a63,#168de2);color:#fff;font-size:clamp(22px,5.8vw,30px);font-weight:900;line-height:1.15}
+.operators-subtitle{margin:0 0 15px;color:#778294;font-size:clamp(15px,4vw,19px)}
+.operators-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.operator-card{aspect-ratio:1/1;min-width:0;border:5px solid #e0eafa;border-radius:25px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.operator-mtn{background:#ffca05}.operator-moov{background:#0870b5}.operator-celtiis{background:#1c3c70}
+.operator-logo{display:flex;align-items:center;justify-content:center;gap:7px;padding:6px;min-width:0}
+.mtn-symbol{display:grid;place-items:center;width:35px;height:43px;transform:rotate(18deg);background:#fff;border:3px solid #0871a9;border-radius:5px;color:#0871a9;font-size:9px;font-weight:900;box-shadow:4px 4px 0 #151515}
+.mtn-logo strong{font-size:clamp(12px,3.7vw,22px);line-height:1.05;color:#0871a9;font-weight:900}
+.moov-diamond{width:72%;aspect-ratio:1.35/1;transform:rotate(45deg);border-radius:12px;background:#f47720;display:flex;align-items:center;justify-content:center;color:#0870b5}
+.moov-diamond strong{transform:rotate(-45deg);font-size:clamp(13px,3.7vw,22px);line-height:1.05;text-align:center;color:#0870b5}
+.moov-diamond span{color:#fff;font-size:1.18em;font-style:italic}
+.moov-diamond i{display:none}
+.celtiis-logo{position:relative;width:72%;height:58%;border:2px solid #dbe8f6;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.celtiis-logo strong{font-size:clamp(15px,4vw,25px);font-weight:500;color:#fff;letter-spacing:-1px}
+.celtiis-logo i,.celtiis-logo b{position:absolute;width:18px;height:9px;border-top:5px solid #8bc63f;border-radius:50%}
+.celtiis-logo i{top:24%;right:18%}.celtiis-logo b{bottom:23%;left:18%;transform:rotate(180deg)}
+.operators-caption{margin:13px 0 0;color:#778294;font-size:clamp(13px,3.5vw,17px);line-height:1.35}
+@media(max-width:390px){.operators-grid{gap:7px}.operator-card{border-width:4px;border-radius:19px}.operators-title{padding:17px 16px}.mtn-logo{gap:4px}.mtn-symbol{width:28px;height:35px;font-size:7px}.mtn-logo strong{font-size:11px}.moov-diamond strong{font-size:12px}.celtiis-logo{width:78%;height:55%}.celtiis-logo strong{font-size:14px}}
+
 </style></head>
 <body>
 <div class="app" id="appView">
@@ -1062,10 +1084,6 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 </div>
 
 </section>
-<div class="actions">
-<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
-<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
-</div>
 <section class="how-operation" aria-labelledby="howOperationTitle">
   <h2 id="howOperationTitle" class="how-operation-title">Comment effectuer une opération ?</h2>
   <div class="how-operation-tabs" role="tablist" aria-label="Type d'opération">
@@ -1109,6 +1127,20 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
     </article>
   </div>
 </section>
+<section class="operators-section" aria-labelledby="operatorsTitle">
+  <h2 id="operatorsTitle" class="operators-title">Opérateurs disponibles</h2>
+  <p class="operators-subtitle">Disponible dans 8 pays d’Afrique.</p>
+  <div class="operators-grid">
+    <div class="operator-card operator-mtn" aria-label="MTN MoMo"><div class="operator-logo mtn-logo"><span class="mtn-symbol">CFA</span><strong>MTN<br>MoMo</strong></div></div>
+    <div class="operator-card operator-moov" aria-label="Moov Money"><div class="moov-diamond"><strong>MOOV<br><span>Money</span></strong><i>◢</i></div></div>
+    <div class="operator-card operator-celtiis" aria-label="Celtiis"><div class="celtiis-logo"><i></i><strong>celtiis</strong><b></b></div></div>
+  </div>
+  <p class="operators-caption">Mobile Money (MTN MoMo, Moov Money, Celtiis)</p>
+</section>
+<div class="actions">
+<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
+<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
+</div>
 <section id="history" class="panel menu-page">
 <div id="historyLookupPage">
  <div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>HISTORIQUE DES OPÉRATIONS</h2></div>
