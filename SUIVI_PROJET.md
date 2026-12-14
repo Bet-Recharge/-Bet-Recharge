@@ -55,12 +55,28 @@ Dernière mise à jour : 14 décembre 2026
 - Les opérations de paiement et les validations sensibles nécessitent un backend sécurisé et des callbacks vérifiés.
 - Tant qu'aucune API 1XBET ou intégration de paiement n'est connectée, la validation des opérations doit être considérée comme manuelle par un opérateur/admin.
 
-## Dernières modifications enregistrées
-- Le titre « Historique des opérations » a été rétabli en casse normale à la demande de l'utilisateur.
-- Il a ensuite été remis en majuscules : « HISTORIQUE DES OPÉRATIONS ».
-- Le CSS du titre historique a été ajusté pour utiliser box-sizing:border-box, une largeur maximale de 100 %, des marges intérieures réduites et une taille responsive (clamp(14px, 4.2vw, 21px)) afin d'éviter tout débordement du cadre.
-- Dernier commit connu pour cette modification : aa089e3bc5a3a3ceb2aaaaa5b483537e48d43b38.
-- Dernier contrôle GitHub Actions pour ce commit : aucun workflow push retourné; publication non confirmée au moment de la rédaction.
+## Pages et styles complémentaires
+- Page « À propos » : le titre doit être présenté dans un cadre bleu nuit (#102A53), avec texte blanc, gras et centré; le bouton « ← Retour » doit être placé en dessous, sur une ligne distincte.
+- Le cadre du titre « HISTORIQUE DES OPÉRATIONS » utilise également le bleu nuit (#102A53), avec texte blanc, gras et centré. La taille est responsive et le texte doit rester à l'intérieur du cadre.
+- Les titres des pages dépôt et retrait sont présentés dans des cadres colorés : vert pour le dépôt et rouge pour le retrait, avec texte blanc, gras et centré. « Retour » se place en dessous.
+- Les cadres extérieurs autour des moyens de paiement ont été retirés.
+- Le fond général des pages peut être gris clair selon les ajustements validés; conserver les choix de couleurs déjà présents dans le fichier et ne pas les remplacer sans demande.
+
+## Journal des modifications enregistrées
+- Navigation et présentation : libellé « Se connecter » à la place de « Connexion Administrateur », centrage et légère augmentation de sa taille; ajustements de position du nom BET-RECHARGE dans l'en-tête.
+- Menu : bouton ADMINISTRATION en bleu nuit avec texte blanc et gras; réduction des espacements verticaux entre les éléments du menu.
+- Pages dépôt/retrait : titres en majuscules, gras et centrés dans des cadres de couleur appropriée; bouton Retour sur une ligne séparée.
+- Formulaires : réduction demandée de la taille des champs et des interlignes.
+- Moyens de paiement : suppression du grand cadre extérieur qui entourait les options.
+- Pied de page : affichage demandé sur les pages concernées, avec exceptions pour connexion, dépôt, retrait et historique; suppression des espaces blancs superflus en bas.
+- Navigation : conservation de la page courante après actualisation.
+- Historique : titre « HISTORIQUE DES OPÉRATIONS » en majuscules, dans un cadre bleu nuit, avec taille de police responsive pour éviter le débordement; bouton Retour en dessous.
+- Page À propos : titre dans un carré bleu nuit, texte blanc, gras et centré; bouton Retour en dessous.
+- Le fichier SUIVI_PROJET.md sert de registre de continuité pour les demandes, décisions d'interface et limites techniques du projet. Le mettre à jour après chaque nouvelle série de modifications validées.
+
+## État de publication connu
+- Dernier commit de correction de la page À propos : 2a2bb66898c9c80ccae0f04c79e21be58e7f0522.
+- Lors du contrôle GitHub Actions du 14 décembre 2026, l'exécution « Deploy static content to Pages » (run 147) était encore « in_progress ». Le déploiement n'était donc pas encore confirmé comme terminé à ce moment-là.
 
 ## Consigne de continuité
 Avant toute nouvelle modification, relire index.html sur main et conserver les changements déjà validés. Modifier uniquement les éléments demandés. Après chaque commit, contrôler le résultat GitHub Actions et communiquer clairement si le déploiement est confirmé ou non.
