@@ -796,6 +796,76 @@ body.theme-night .app .history-id-banner{
   color:#f1f5fc!important;
 }
 
+
+/* Formulaires Dépôt et Retrait : lisibilité complète en thème bleu nuit */
+body.theme-night #deposit.panel,
+body.theme-night #withdraw.panel{
+  background:#193454!important;
+  color:#f1f5fc!important;
+  border:1px solid #456384!important;
+}
+body.theme-night #deposit :is(h2,p,label,.small,.subtle,strong,b,span),
+body.theme-night #withdraw :is(h2,p,label,.small,.subtle,strong,b,span){
+  color:#f1f5fc!important;
+  opacity:1!important;
+}
+body.theme-night #deposit .operation-panel-head h2{
+  background:#198754!important;
+  border-color:#146c43!important;
+  color:#fff!important;
+}
+body.theme-night #withdraw .operation-panel-head h2{
+  background:#dc3545!important;
+  border-color:#b02a37!important;
+  color:#fff!important;
+}
+body.theme-night #deposit .back-button,
+body.theme-night #withdraw .back-button{
+  background:#64b5f6!important;
+  color:#082b63!important;
+}
+body.theme-night #deposit :is(input:not([type="hidden"]),select,textarea),
+body.theme-night #withdraw :is(input:not([type="hidden"]),select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border:1px solid #9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night #deposit :is(input,select,textarea)::placeholder,
+body.theme-night #withdraw :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  -webkit-text-fill-color:#596a80!important;
+  opacity:1!important;
+}
+body.theme-night #deposit .network-mtn,
+body.theme-night #deposit .network-mtn span,
+body.theme-night #withdraw .network-mtn,
+body.theme-night #withdraw .network-mtn span{
+  color:#171717!important;
+}
+body.theme-night #deposit .network-moov,
+body.theme-night #deposit .network-moov span,
+body.theme-night #deposit .network-celtiis,
+body.theme-night #deposit .network-celtiis span,
+body.theme-night #withdraw .network-moov,
+body.theme-night #withdraw .network-moov span,
+body.theme-night #withdraw .network-celtiis,
+body.theme-night #withdraw .network-celtiis span{
+  color:#fff!important;
+}
+body.theme-night #deposit .notice,
+body.theme-night #withdraw .notice,
+body.theme-night #deposit .deposit-status-view{
+  background:#25476f!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
+body.theme-night #deposit .deposit-status-view :is(h3,p),
+body.theme-night #deposit .notice,
+body.theme-night #withdraw .notice{
+  color:#f1f5fc!important;
+}
+
 </style></head>
 <body>
 <div class="app" id="appView">
