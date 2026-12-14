@@ -87,3 +87,7 @@ Avant toute nouvelle modification, relire index.html sur main et conserver les c
 - Champs de formulaire en thème bleu nuit : fond clair, texte foncé et placeholders plus contrastés pour rester faciles à lire.
 - Liens en thème bleu nuit : couleur claire renforcée.
 - Commit de cette amélioration : 145bc045e287a7455354dc356ee46fa4ba77c6d8.
+
+
+- Renforcement supplémentaire du thème bleu nuit : contraste forcé sur tous les éléments de toutes les pages, y compris les textes portés par des éléments personnalisés; les champs de saisie et les liens gardent leurs règles de contraste dédiées.
+- Commit : f3feb28ba37cfe60af27eed5c6cc00aa2b29a2bb.
