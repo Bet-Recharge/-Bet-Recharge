@@ -80,3 +80,10 @@ Dernière mise à jour : 14 décembre 2026
 
 ## Consigne de continuité
 Avant toute nouvelle modification, relire index.html sur main et conserver les changements déjà validés. Modifier uniquement les éléments demandés. Après chaque commit, contrôler le résultat GitHub Actions et communiquer clairement si le déploiement est confirmé ou non.
+
+## Lisibilité du thème
+
+- Thème bleu nuit : renforcement global du contraste pour rendre les textes, libellés, descriptions, aides et messages lisibles; opacité forcée à 1 pour les textes ciblés.
+- Champs de formulaire en thème bleu nuit : fond clair, texte foncé et placeholders plus contrastés pour rester faciles à lire.
+- Liens en thème bleu nuit : couleur claire renforcée.
+- Commit de cette amélioration : 145bc045e287a7455354dc356ee46fa4ba77c6d8.
