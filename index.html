@@ -1060,21 +1060,7 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 .operators-caption{margin:13px 0 0;color:#778294;font-size:clamp(13px,3.5vw,17px);line-height:1.35}
 @media(max-width:390px){.operators-grid{gap:7px}.operator-card{border-width:4px;border-radius:19px}.operators-title{padding:17px 16px}.mtn-logo{gap:4px}.mtn-symbol{width:28px;height:35px;font-size:7px}.mtn-logo strong{font-size:11px}.moov-diamond strong{font-size:12px}.celtiis-logo{width:78%;height:55%}.celtiis-logo strong{font-size:14px}}
 
-</style><style>
-/* Agrandissement des textes de l'adresse de retrait */
-.address-title{font-size:clamp(19px,5vw,23px)!important;line-height:1.25!important}
-.address-info-item .address-detail b{font-size:clamp(15px,3.9vw,17px)!important}
-.address-info-item .address-detail span{font-size:clamp(18px,4.6vw,21px)!important;line-height:1.25!important}
-@media(max-width:390px){
- .address-info-item .address-detail span{font-size:17px!important}
- .address-info-item .address-detail b{font-size:14px!important}
-}
-</style>
-<style>
-/* Titre principal DÉPÔT & RETRAIT INSTANTANÉ en gras */
-.address-card > .label{font-weight:900!important}
-</style>
-</head>
+</style></head>
 <body>
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Bet-Recharge</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
@@ -1098,6 +1084,10 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 </div>
 
 </section>
+<div class="actions">
+<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
+<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
+</div>
 <section class="how-operation" aria-labelledby="howOperationTitle">
   <h2 id="howOperationTitle" class="how-operation-title">Comment effectuer une opération ?</h2>
   <div class="how-operation-tabs" role="tablist" aria-label="Type d'opération">
@@ -1151,10 +1141,6 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
   </div>
   <p class="operators-caption">Mobile Money (MTN MoMo, Moov Money, Celtiis)</p>
 </section>
-<div class="actions">
-<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
-<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
-</div>
 <section id="history" class="panel menu-page">
 <div id="historyLookupPage">
  <div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>HISTORIQUE DES OPÉRATIONS</h2></div>
