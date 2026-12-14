@@ -510,6 +510,28 @@ body.panel-open #adminLogin.admin-login-panel.active{
   box-sizing:border-box!important;
   margin-bottom:0!important;
 }
+
+/* Titres des pages Dépôt et Retrait sur la première ligne, Retour dessous */
+.operation-panel-head{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  margin-bottom:20px!important;
+  white-space:normal!important;
+}
+.operation-panel-head h2{
+  order:1!important;
+  width:100%!important;
+  font-size:clamp(21px,6vw,27px)!important;
+  font-weight:900!important;
+  text-transform:uppercase!important;
+  line-height:1.2!important;
+}
+.operation-panel-head .back-button{
+  order:2!important;
+  align-self:flex-start!important;
+}
 </style></head>
 <body>
 <div class="app" id="appView">
@@ -570,7 +592,7 @@ body.panel-open #adminLogin.admin-login-panel.active{
 <section id="support" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Service client</h2></div><p>Besoin d'aide concernant un dépôt ou un retrait ?</p><div class="notice show">Les coordonnées et le canal de contact du service client seront ajoutés ici.</div></section>
 <section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>BET-RECHARGE</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
 
-<section id="deposit" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Effectuer un dépôt</h2></div><form onsubmit="demoSubmit(event,'Dépôt',200)">
+<section id="deposit" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN DÉPÔT</h2><button type="button" class="back-button" onclick="closePanel()">← Retour</button></div><form onsubmit="demoSubmit(event,'Dépôt',200)">
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Montant (FCFA)</label><input type="number" min="200" max="2000000" placeholder="Ex : 1000" required><div class="small">Montant minimum : 200 F · Maximum : 2 000 000 F</div></div>
 <div class="field"><label>Pays</label><select required><option value="BJ" selected>Bénin</option><option value="TG">Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
@@ -595,7 +617,7 @@ body.panel-open #adminLogin.admin-login-panel.active{
  </div>
  <div id="depositDemoNote" class="notice show">Maquette : aucun paiement réel n'a été lancé. La confirmation sera activée après connexion du service de paiement.</div>
 </div></form></section>
-<section id="withdraw" class="panel"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Effectuer un retrait</h2></div><form onsubmit="demoSubmit(event,'Retrait',900)">
+<section id="withdraw" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN RETRAIT</h2><button type="button" class="back-button" onclick="closePanel()">← Retour</button></div><form onsubmit="demoSubmit(event,'Retrait',900)">
 <div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Code de retrait 1XBET</label><input placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
 <div class="field"><label>Montant (FCFA)</label><input type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
