@@ -91,3 +91,6 @@ Avant toute nouvelle modification, relire index.html sur main et conserver les c
 
 - Renforcement supplémentaire du thème bleu nuit : contraste forcé sur tous les éléments de toutes les pages, y compris les textes portés par des éléments personnalisés; les champs de saisie et les liens gardent leurs règles de contraste dédiées.
 - Commit : f3feb28ba37cfe60af27eed5c6cc00aa2b29a2bb.
+
+- Correction du thème bleu nuit : les cartes auparavant claires et les tableaux (en-têtes, cellules, lignes alternées) utilisent désormais des fonds sombres avec textes clairs; champs de saisie clairs à texte foncé; couleurs de texte des boutons MTN, Moov et Celtiis préservées.
+- Commit : 83f694729a7ee6f04b505a1c4e5ae80d294fb57a.
