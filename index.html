@@ -866,6 +866,114 @@ body.theme-night #withdraw .notice{
   color:#f1f5fc!important;
 }
 
+
+/* Bloc d'aide aux opérations — présentation fidèle aux captures fournies */
+.how-operation{
+  width:100%;
+  margin:24px 0 28px;
+  padding:22px 18px 24px;
+  border:1px solid #d6e6f8;
+  border-radius:30px;
+  background:linear-gradient(145deg,#f5f9ff 0%,#e5f0ff 100%);
+  box-shadow:0 8px 24px rgba(36,91,151,.07);
+  box-sizing:border-box;
+}
+.how-operation-title{
+  margin:0 0 20px;
+  padding:20px 24px;
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  border-radius:28px;
+  background:linear-gradient(105deg,#12346f 0%,#087de0 100%);
+  color:#fff;
+  font-size:clamp(21px,5vw,30px);
+  line-height:1.2;
+  font-weight:800;
+}
+.how-operation-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:10px;
+  margin-bottom:22px;
+  border:1px solid #c9ddf7;
+  border-radius:28px;
+  background:#dceaff;
+}
+.how-operation-tab{
+  min-height:86px;
+  border:0;
+  border-radius:22px;
+  background:transparent;
+  color:#5d7089;
+  font-size:clamp(21px,5vw,28px);
+  font-weight:800;
+  cursor:pointer;
+}
+.how-operation-tab.active{
+  background:#fff;
+  color:#245b9c;
+  box-shadow:0 5px 14px rgba(38,91,151,.12);
+}
+.how-operation-tab:focus-visible{outline:4px solid #8db7f5;outline-offset:2px}
+.how-operation-steps{display:grid;gap:14px}
+.how-step{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  min-height:116px;
+  padding:16px 18px;
+  border:1px solid #d5e3f2;
+  border-radius:27px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 3px 9px rgba(36,91,151,.045);
+  box-sizing:border-box;
+}
+.how-step-number{
+  flex:0 0 62px;
+  width:62px;height:62px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#32a5ff,#0750bf);
+  color:#fff;
+  font-size:27px;
+  font-weight:800;
+  box-shadow:0 5px 12px rgba(0,95,201,.2);
+}
+.how-step-content{min-width:0}
+.how-step-content h3{
+  margin:0 0 7px;
+  color:#102e59;
+  font-size:clamp(18px,4.3vw,24px);
+  line-height:1.22;
+  font-weight:800;
+}
+.how-step-content p{
+  margin:0;
+  color:#758397;
+  font-size:clamp(15px,3.7vw,19px);
+  line-height:1.42;
+}
+body.theme-night .how-operation{
+  background:#193454!important;border-color:#456384!important;
+}
+body.theme-night .how-operation-title{color:#fff!important}
+body.theme-night .how-operation-tabs{background:#25476f!important;border-color:#456384!important}
+body.theme-night .how-operation-tab{color:#e6effb!important}
+body.theme-night .how-operation-tab.active{background:#f7faff!important;color:#174b88!important}
+body.theme-night .how-step{background:#203f60!important;border-color:#547393!important}
+body.theme-night .how-step-content h3{color:#fff!important}
+body.theme-night .how-step-content p{color:#e0eaf6!important}
+@media(max-width:420px){
+ .how-operation{padding:15px 12px 17px;border-radius:24px}
+ .how-operation-title{padding:17px 18px;min-height:68px;border-radius:22px}
+ .how-operation-tabs{padding:7px;border-radius:22px;margin-bottom:16px}
+ .how-operation-tab{min-height:72px;border-radius:17px}
+ .how-operation-steps{gap:11px}
+ .how-step{gap:13px;min-height:105px;padding:14px 12px;border-radius:22px}
+ .how-step-number{flex-basis:54px;width:54px;height:54px;font-size:24px}
+}
 </style></head>
 <body>
 <div class="app" id="appView">
@@ -894,14 +1002,49 @@ body.theme-night #withdraw .notice{
 <button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
 <button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
 </div>
-<div class="section-title">Transactions récentes <span style="color:var(--blue);font-size:25px">↗</span></div>
-<div id="txList">
-<div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...347</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+100.00 F</div><div class="tx-date">12.12.2026 / 20:06:37</div></div></div>
-<div class="transaction"><div class="tx-icon out">⇧</div><div><div class="tx-ref">Nº ...575</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">-18 005.00 F</div><div class="tx-date">12.12.2026 / 20:04:45</div></div></div>
-<div class="transaction"><div class="tx-icon out">⇧</div><div><div class="tx-ref">Nº ...167</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">-1 224.20 F</div><div class="tx-date">12.12.2026 / 19:24:43</div></div></div>
-<div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...979</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+200.00 F</div><div class="tx-date">12.12.2026 / 19:19:26</div></div></div>
-<div class="transaction"><div class="tx-icon in">⇩</div><div><div class="tx-ref">Nº ...225</div><div class="tx-id">ID 1899840313</div></div><div class="tx-right"><div class="tx-amount">+100.00 F</div><div class="tx-date">12.12.2026 / 19:18:28</div></div></div>
-</div>
+<section class="how-operation" aria-labelledby="howOperationTitle">
+  <h2 id="howOperationTitle" class="how-operation-title">Comment effectuer une opération ?</h2>
+  <div class="how-operation-tabs" role="tablist" aria-label="Type d'opération">
+    <button type="button" id="howDepositTab" class="how-operation-tab active" role="tab" aria-selected="true" aria-controls="howDepositSteps" onclick="showOperationSteps('deposit')">Dépôt</button>
+    <button type="button" id="howWithdrawTab" class="how-operation-tab" role="tab" aria-selected="false" aria-controls="howWithdrawSteps" onclick="showOperationSteps('withdraw')">Retrait</button>
+  </div>
+  <div id="howDepositSteps" class="how-operation-steps" role="tabpanel" aria-labelledby="howDepositTab">
+    <article class="how-step">
+      <span class="how-step-number">1</span>
+      <div class="how-step-content"><h3>Renseigne ta demande</h3><p>Saisis ton identifiant 1XBET, le montant et ton numéro Mobile Money.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">2</span>
+      <div class="how-step-content"><h3>Choisis ton opérateur</h3><p>Sélectionne MTN MoMo, Moov Money ou Celtiis Cash.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">3</span>
+      <div class="how-step-content"><h3>Effectue le paiement</h3><p>Suis les instructions de paiement affichées, puis soumets ta demande.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">4</span>
+      <div class="how-step-content"><h3>Confirmation</h3><p>Après vérification, consulte le statut de ta demande.</p></div>
+    </article>
+  </div>
+  <div id="howWithdrawSteps" class="how-operation-steps hidden" role="tabpanel" aria-labelledby="howWithdrawTab">
+    <article class="how-step">
+      <span class="how-step-number">1</span>
+      <div class="how-step-content"><h3>Génère ton code de retrait</h3><p>Depuis ton compte 1XBET, crée le code de retrait.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">2</span>
+      <div class="how-step-content"><h3>Remplis ta demande</h3><p>Indique ton identifiant, le montant et ton numéro Mobile Money.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">3</span>
+      <div class="how-step-content"><h3>Transmets le code</h3><p>Saisis le code de retrait demandé, jamais ton mot de passe 1XBET.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">4</span>
+      <div class="how-step-content"><h3>Reçois ton paiement</h3><p>Après contrôle et validation de la demande, le paiement est effectué.</p></div>
+    </article>
+  </div>
+</section>
 <section id="history" class="panel menu-page">
 <div id="historyLookupPage">
  <div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>HISTORIQUE DES OPÉRATIONS</h2></div>
@@ -1067,6 +1210,17 @@ function backToHistoryLookup(){
  document.getElementById('historyLookupPage').classList.remove('hidden');
 }
 
+function showOperationSteps(type){
+ const deposit=type==='deposit';
+ const depositTab=document.getElementById('howDepositTab');
+ const withdrawTab=document.getElementById('howWithdrawTab');
+ document.getElementById('howDepositSteps').classList.toggle('hidden',!deposit);
+ document.getElementById('howWithdrawSteps').classList.toggle('hidden',deposit);
+ depositTab.classList.toggle('active',deposit);
+ withdrawTab.classList.toggle('active',!deposit);
+ depositTab.setAttribute('aria-selected',deposit?'true':'false');
+ withdrawTab.setAttribute('aria-selected',deposit?'false':'true');
+}
 function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
 let activeDeposit = null;
 function showDepositStatus(state,message){
