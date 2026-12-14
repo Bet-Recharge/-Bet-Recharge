@@ -452,33 +452,32 @@ header .head-icon:active{background:#edf3fa!important}
   text-align:center!important;
 }
 .main-menu .menu-heading strong{width:auto;text-align:left;transform:none;margin-right:auto}
-.main-menu .menu-heading button{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
 .main-menu .menu-heading button{
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
   background:#fff!important;
   color:#102A53!important;
 }
 .main-menu .menu-items>button.menu-admin-item{
   background:#102A53!important;
+  color:#fff!important;
+  font-size:15px!important;
+  font-weight:700!important;
   justify-content:center!important;
   position:relative!important;
-  font-size:16px!important;
-}
-.main-menu .menu-items>button.menu-admin-item .menu-icon{
-  position:absolute!important;
-  left:10px!important;
-}
-  color:#fff!important;
   border-top:0!important;
   border-radius:12px!important;
   padding:13px 10px!important;
 }
 .main-menu .menu-items>button.menu-admin-item .menu-icon{
+  position:absolute!important;
+  left:10px!important;
   color:#fff!important;
 }
 .main-menu .menu-items>button.menu-admin-item:hover,
-.main-menu .menu-items>button.menu-admin-item:active{
-  background:#1D416F!important;
-}
+.main-menu .menu-items>button.menu-admin-item:active{background:#1D416F!important}
 
 </style></head>
 <body>
@@ -607,7 +606,7 @@ header .head-icon:active{background:#edf3fa!important}
   <button onclick="navigateMenu('history')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>Historique des opérations</button>
   <button onclick="navigateMenu('support')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM12 20h3"/></svg></span>Service client</button>
   <button onclick="navigateMenu('about')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>À propos</button>
-  <button class="menu-admin-item" onclick="openPanel('adminLogin');closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>Connexion Administrateur</button>
+  <button class="menu-admin-item" onclick="openPanel('adminLogin');closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>ADMINISTRATION</button>
  </div>
 </aside>
 </div>
