@@ -546,6 +546,16 @@ body.panel-open #adminLogin.admin-login-panel.active{
 }
 
 /* Bouton d'installation de l'application web */
+.install-welcome{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,20,42,.62)}
+.install-welcome.show{display:flex}
+.install-welcome-card{width:min(100%,390px);padding:26px 22px;background:#fff;border-radius:20px;box-shadow:0 18px 55px rgba(0,0,0,.25);text-align:center;color:#20232b}
+.install-welcome-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:17px;background:#eaf2fc;color:#102A53;display:grid;place-items:center;font-size:29px}
+.install-welcome-card h2{margin:0 0 10px;font-size:21px;color:#102A53}
+.install-welcome-card p{margin:0 0 20px;font-size:14px;line-height:1.5;color:#626b79}
+.install-welcome-actions{display:flex;gap:10px}
+.install-welcome-actions button{flex:1;min-height:46px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
+.install-welcome-yes{border:0;background:#102A53;color:#fff}
+.install-welcome-later{border:1px solid #d7deea;background:#fff;color:#34445c}
 .install-app-entry{
  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
  margin:26px 0 10px;padding:14px 16px;border:1px solid #0d65bd;
@@ -1197,6 +1207,7 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
  </div>
 </aside>
 </div>
+<div class="install-welcome" id="installWelcome" role="dialog" aria-modal="true" aria-labelledby="installWelcomeTitle"><div class="install-welcome-card"><div class="install-welcome-icon" aria-hidden="true">📲</div><h2 id="installWelcomeTitle">Installer BET-RECHARGE ?</h2><p>Ajoutez l’application du site sur votre téléphone pour y accéder facilement depuis votre écran d’accueil.</p><div class="install-welcome-actions"><button type="button" class="install-welcome-yes" onclick="acceptSiteInstall()">Installer</button><button type="button" class="install-welcome-later" onclick="dismissSiteInstall()">Plus tard</button></div></div></div>
 <script>
 
 function toggleTheme(){
@@ -1367,6 +1378,11 @@ function openSupportWhatsApp(){window.open('https://wa.me/2290149674331','_blank
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 
+function isSiteAppInstalled(){return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;}
+function showSiteInstallWelcome(){if(isSiteAppInstalled() || sessionStorage.getItem("betrecharge-install-dismissed")==="1") return;const modal=document.getElementById("installWelcome");if(modal) modal.classList.add("show");}
+function dismissSiteInstall(){sessionStorage.setItem("betrecharge-install-dismissed","1");const modal=document.getElementById("installWelcome");if(modal) modal.classList.remove("show");}
+async function acceptSiteInstall(){dismissSiteInstall();await installSiteApp();}
+window.addEventListener("DOMContentLoaded",()=>setTimeout(showSiteInstallWelcome,900));
 let deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", event => {
  event.preventDefault();
