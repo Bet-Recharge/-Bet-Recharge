@@ -1150,6 +1150,7 @@ async function submitDeposit(e){
   button.disabled=false;button.textContent='Payer & recharger';
  }
 }
+function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}if(type==='Dépôt'){alert('Utilisez le formulaire de paiement connecté.');return}form.querySelector('.notice').classList.add('show')}
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
 function openSupportWhatsApp(){window.open('https://wa.me/2290149674331','_blank','noopener')}
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
