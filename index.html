@@ -617,6 +617,39 @@ body.panel-open #adminLogin.admin-login-panel.active{
   align-self:flex-start!important;
 }
 
+
+/* Contraste renforcé : tous les textes restent lisibles en thème bleu nuit */
+body.theme-night .app{
+  color:#f4f7ff!important;
+}
+body.theme-night .app :is(p,span,label,small,strong,b,em,li,dt,dd,legend,h1,h2,h3,h4,h5,h6,.muted,.subtle,.hint,.help-text,.description,.field-label,.form-label,.notice,.empty-state){
+  color:#f1f5fc!important;
+  opacity:1!important;
+}
+body.theme-night .app :is(input,select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border-color:#9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night .app :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#596a80!important;
+}
+body.theme-night .app :is(button,a,[role="button"]){
+  text-shadow:none!important;
+}
+body.theme-night .app a:not(.menu-admin-item):not(.admin-entry){
+  color:#a9caff!important;
+}
+body.theme-night .app :is(.notice,.alert,.info,.warning,.success,.error,.empty-state,.form-hint){
+  text-shadow:none!important;
+}
+body.theme-night .app :is(.back-button,.theme-toggle,.head-icon){
+  color:#fff!important;
+}
+
 </style></head>
 <body>
 <div class="app" id="appView">
