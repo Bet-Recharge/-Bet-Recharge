@@ -1048,6 +1048,16 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 /* Même taille de police pour les deux titres de l'encadré d'accueil */
 #homePage .address-card > .label,
 #homePage .address-card > .address-title{font-size:clamp(17px,4.8vw,21px)!important;}
+
+/* Opérateurs disponibles sur la page d'accueil */
+.available-operators{margin:18px 0 0;padding:0 8px 4px;text-align:center}
+.available-operators h2{margin:0 0 10px;color:#17345e;font-size:clamp(15px,4.2vw,19px);font-weight:800;text-align:center}
+.operator-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+.operator-logo{position:relative;min-width:0;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:900;box-shadow:0 3px 10px #1b31501a}
+.operator-mtn{background:#ffd52b;color:#07549b}.operator-mtn span{display:inline-block;background:#07549b;color:#ffdf38;border-radius:50%;padding:7px 10px;font-size:19px;font-style:italic}
+.operator-moov{background:#ff780c;color:#fff}.operator-moov span{font-size:22px;font-style:italic}.operator-moov i{position:absolute;right:18%;top:12px;width:13px;height:30px;border-right:4px solid #fff;border-radius:0 100% 100% 0;transform:rotate(-18deg)}
+.operator-celtiis{background:#07539a;color:#fff;font-style:italic}.operator-celtiis span{font-size:19px}.operator-celtiis i{position:absolute;top:12px;right:18%;width:15px;height:10px;border-top:3px solid #8bc63f;border-radius:70% 70% 0 0;transform:rotate(18deg)}
+@media(max-width:390px){.operator-logos{gap:7px}.operator-logo{height:52px;border-radius:12px}.operator-mtn span{font-size:16px;padding:6px 8px}.operator-moov span{font-size:19px}.operator-celtiis span{font-size:16px}}
 </style></head>
 <body>
 <div class="app" id="appView">
@@ -1076,6 +1086,14 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 <button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
 <button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
 </div>
+<section class="available-operators" aria-label="Opérateurs mobiles disponibles">
+  <h2>Opérateurs disponibles</h2>
+  <div class="operator-logos">
+    <div class="operator-logo operator-mtn" aria-label="MTN"><span>MTN</span></div>
+    <div class="operator-logo operator-moov" aria-label="MOOV"><span>moov</span><i aria-hidden="true"></i></div>
+    <div class="operator-logo operator-celtiis" aria-label="CELTIIS"><span>Celtiis</span><i aria-hidden="true"></i></div>
+  </div>
+</section>
 <section class="how-operation" aria-labelledby="howOperationTitle">
   <h2 id="howOperationTitle" class="how-operation-title">Comment effectuer une opération ?</h2>
   <div class="how-operation-tabs" role="tablist" aria-label="Type d'opération">
