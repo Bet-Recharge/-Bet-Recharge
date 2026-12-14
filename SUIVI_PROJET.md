@@ -94,3 +94,6 @@ Avant toute nouvelle modification, relire index.html sur main et conserver les c
 
 - Correction du thème bleu nuit : les cartes auparavant claires et les tableaux (en-têtes, cellules, lignes alternées) utilisent désormais des fonds sombres avec textes clairs; champs de saisie clairs à texte foncé; couleurs de texte des boutons MTN, Moov et Celtiis préservées.
 - Commit : 83f694729a7ee6f04b505a1c4e5ae80d294fb57a.
+
+- Ajustement complémentaire : encadrés d'information et messages de sécurité assombris en thème bleu nuit pour éviter le texte clair sur fond clair.
+- Commit complémentaire : 2392302a086f7830b58d91c7a2524cec1712d7d3.
