@@ -494,6 +494,22 @@ header .head-icon:active{background:#edf3fa!important}
   padding:0!important;
   margin:10px 0 2px!important;
 }
+
+/* Supprimer l'espace blanc inutile sous les pages Dépôt, Retrait et Connexion */
+body.panel-open .app{
+  min-height:100dvh!important;
+  padding-bottom:0!important;
+}
+body.panel-open #homePage{
+  padding-bottom:0!important;
+}
+body.panel-open #deposit.panel.active,
+body.panel-open #withdraw.panel.active,
+body.panel-open #adminLogin.admin-login-panel.active{
+  min-height:100dvh!important;
+  box-sizing:border-box!important;
+  margin-bottom:0!important;
+}
 </style></head>
 <body>
 <div class="app" id="appView">
