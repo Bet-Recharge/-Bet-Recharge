@@ -1532,6 +1532,38 @@ async function adminRetry105Credit(){
   button.disabled=false;button.textContent="Vérifier et relancer le crédit de 105 FCFA";
  }
 }
+async function adminWithdrawalAction(action,reference,transferReference){
+ const {data,error}=await ADMIN_SUPABASE.auth.getSession();
+ if(error)throw error;
+ const session=data?.session;
+ if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL||session.user?.app_metadata?.role!=="admin")throw new Error("Session administrateur invalide. Reconnectez-vous.");
+ const response=await fetch("https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/xbet-payout",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+  body:JSON.stringify({action,reference,transfer_reference:transferReference})
+ });
+ const body=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(body.message||body.error||"Action de retrait impossible.");
+ return body;
+}
+async function adminSendWithdrawalToCashdesk(reference){
+ if(!confirm("Envoyer maintenant la demande à l'API 1XBET pour retirer le montant vers la caisse opérationnelle ? Cette action peut déclencher un vrai mouvement d'argent. Ne confirme que si le retrait a été vérifié."))return;
+ try{
+  const result=await adminWithdrawalAction("send_to_cashdesk",reference);
+  alert(result.message||"Réponse reçue : "+(result.status||"inconnu"));
+  await adminLoadDashboard();
+ }catch(error){alert(error.message||"Erreur pendant le traitement du retrait.");}
+}
+async function adminConfirmManualMomoPaid(reference){
+ const transferReference=prompt("Après avoir effectué le transfert MoMo depuis ton compte, saisis la référence de transaction MoMo :");
+ if(!transferReference||transferReference.trim().length<4){alert("Confirmation annulée. La référence du transfert est obligatoire.");return;}
+ if(!confirm("Confirmer que le client a réellement reçu son paiement Mobile Money ? Cette action clôturera le retrait."))return;
+ try{
+  const result=await adminWithdrawalAction("mark_momo_paid",reference,transferReference.trim());
+  alert(result.message||"Paiement manuel enregistré.");
+  await adminLoadDashboard();
+ }catch(error){alert(error.message||"Impossible d'enregistrer le paiement.");}
+}
 async function adminLoadDashboard(){
  const errorBox=document.getElementById("adminDashboardError");
  const refresh=document.querySelector(".admin-refresh");
@@ -1547,10 +1579,10 @@ async function adminLoadDashboard(){
    ADMIN_SUPABASE.from("profiles").select("client_id,full_name,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("operations").select("operation_type,amount,currency,payment_method,reference,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_deposit_requests").select("payment_reference,player_id,amount_fcfa,confirmed_amount_fcfa,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
-   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,customer_name,status,momo_transfer_reference,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference,player_id,amount_fcfa,phone,network,status,credit_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_deposit_requests").select("id",{count:"exact",head:true}).in("status",["processing","review"]),
-   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("id",{count:"exact",head:true}).in("status",["pending","processing","verification_required","review","unknown"]),
+   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("id",{count:"exact",head:true}).in("status",["pending","processing","verification_required","review","unknown","xbet_validated"]),
    ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference",{count:"exact",head:true}).in("status",["pending","processing","unknown"])
   ]);
   const results=[clients,operations,deposits,withdrawals,payments,pendingDeposits,pendingWithdrawals,pendingPayments];
@@ -1587,10 +1619,16 @@ async function adminLoadDashboard(){
    {key:"reference",label:"Référence"},
    {key:"player_id",label:"ID XBET"},
    {key:"requested_amount_fcfa",label:"Montant demandé",render:v=>adminFormatAmount(v)},
-   {key:"phone",label:"Téléphone"},
+   {key:"phone",label:"Téléphone",render:(v,r)=>adminEscape(v)+"<br><small>"+adminEscape(r.customer_name||"")+"</small>",raw:true},
    {key:"network",label:"Réseau"},
    {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
-   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)},
+   {key:"reference",label:"Action",render:(v,r)=>{
+    if(r.status==="pending")return '<button type="button" class="admin-refresh" onclick="adminSendWithdrawalToCashdesk(\''+adminEscape(v)+'\')">Envoyer vers la caisse 1XBET</button>';
+    if(r.status==="xbet_validated")return '<button type="button" class="admin-refresh" onclick="adminConfirmManualMomoPaid(\''+adminEscape(v)+'\')">Confirmer paiement MoMo</button>';
+    if(r.status==="paid")return '<span>Payé · '+adminEscape(r.momo_transfer_reference||"référence enregistrée")+'</span>';
+    return '<span>—</span>';
+   },raw:true}
   ],"Aucune demande de retrait XBET.");
   adminRenderTable("adminPaymentTable",rows(payments),[
    {key:"reference",label:"Référence"},
