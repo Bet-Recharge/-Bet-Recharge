@@ -1164,6 +1164,16 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
   outline-offset:3px!important;
 }
 
+
+/* Bouton d'accès au support : même ligne que Retour */
+.operation-panel-head{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
+.operation-panel-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:12px!important}
+.operation-panel-actions .back-button{margin:0!important}
+.operation-panel-actions .support-shortcut{margin-left:auto!important}
+.support-shortcut{width:44px!important;height:44px!important;flex:0 0 44px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:12px!important;background:#0b3b68!important;color:#fff!important;box-shadow:0 3px 9px #102a5330!important;cursor:pointer!important}
+.support-shortcut svg{width:24px!important;height:24px!important;fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.support-shortcut:active{transform:scale(.96)!important}
+
 </style>
 </head>
 <body>
@@ -1269,7 +1279,7 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 <section id="support" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Service client</h2></div><p>Besoin d'aide concernant un dépôt ou un retrait ?</p><div class="notice show">Les coordonnées et le canal de contact du service client seront ajoutés ici.</div></section>
 <section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>BET-RECHARGE</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
 
-<section id="deposit" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN DÉPÔT</h2><button type="button" class="back-button" onclick="closePanel()">← Retour</button></div><form onsubmit="submitDeposit(event)">
+<section id="deposit" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN DÉPÔT</h2><div class="operation-panel-actions"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><button type="button" class="support-shortcut" onclick="openSupportWhatsApp()" aria-label="Contacter le service client" title="Contacter le service client"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="11" width="4" height="8" rx="2"/><rect x="17" y="11" width="4" height="8" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></button></div></div><form onsubmit="submitDeposit(event)">
 <div class="field"><label>ID-1XBET</label><input id="depositXbetId" inputmode="numeric" pattern="[0-9]{1,20}" placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Montant (FCFA)</label><input id="depositAmount" type="number" min="100" max="2000000" step="1" placeholder="Ex : 1000" required><div class="small">Montant minimum : 100 F · Maximum : 2 000 000 F</div></div>
 <div class="field"><label>Pays</label><select id="depositCountry" required><option value="BJ" selected>Bénin</option><option value="TG">Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
@@ -1294,7 +1304,7 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
  </div>
  <div id="depositDemoNote" class="notice show">Mode test FeexPay Sandbox : aucun argent réel ni crédit 1XBET réel ne sera effectué.</div>
 </div></form></section>
-<section id="withdraw" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN RETRAIT</h2><button type="button" class="back-button" onclick="closePanel()">← Retour</button></div><form id="withdrawForm" onsubmit="submitWithdrawal(event)">
+<section id="withdraw" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN RETRAIT</h2><div class="operation-panel-actions"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><button type="button" class="support-shortcut" onclick="openSupportWhatsApp()" aria-label="Contacter le service client" title="Contacter le service client"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="11" width="4" height="8" rx="2"/><rect x="17" y="11" width="4" height="8" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></button></div></div><form id="withdrawForm" onsubmit="submitWithdrawal(event)">
 <div class="field"><label for="wdPlayerId">ID-1XBET</label><input id="wdPlayerId" inputmode="numeric" autocomplete="off" placeholder="Ex : 123456789" required></div>
 <div class="field"><label for="wdCode">Code de retrait 1XBET</label><input id="wdCode" type="text" autocomplete="off" placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
 <div class="field"><label for="wdAmount">Montant (FCFA)</label><input id="wdAmount" type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
