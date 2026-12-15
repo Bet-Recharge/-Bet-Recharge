@@ -1578,6 +1578,7 @@ function renderPanelFromHistory(){
  document.body.classList.toggle('footer-visible',!!panel&&!['deposit','withdraw','history','adminLogin'].includes(id));
  if(panel)panel.scrollTop=0;
  else window.scrollTo({top:0,behavior:'smooth'});
+ if(panel&&panel.id==='withdraw')onWithdrawTurnstileLoaded();
 }
 function openPanel(id){
  const panel=document.getElementById(id);
@@ -1722,7 +1723,7 @@ async function submitDeposit(e){
 let withdrawTurnstileWidget = null;
 function onWithdrawTurnstileLoaded(){
  const container=document.getElementById('withdrawTurnstile');
- if(!container){document.addEventListener('DOMContentLoaded',onWithdrawTurnstileLoaded,{once:true});return;}
+ if(!container||!container.getClientRects().length)return;
  if(!window.turnstile||withdrawTurnstileWidget!==null)return;
  withdrawTurnstileWidget=window.turnstile.render(container,{
   sitekey:'0x4AAAAAAGwir-valazaKX4c',
