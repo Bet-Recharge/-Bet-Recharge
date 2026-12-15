@@ -1133,15 +1133,17 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 }
 
 
-/* Indicateur bien visible du moyen de paiement sélectionné */
+/* Indicateur de sélection : contour bleu nuit et halo de la couleur du réseau */
 .network[aria-pressed="true"]{
-  outline:4px solid #07549b!important;
+  outline:4px solid #082b50!important;
   outline-offset:3px!important;
-  box-shadow:0 0 0 5px #ffd52b!important;
   filter:none!important;
   position:relative!important;
   z-index:2!important;
 }
+.network-mtn[aria-pressed="true"]{box-shadow:0 0 0 5px #ffd52b!important}
+.network-moov[aria-pressed="true"]{box-shadow:0 0 0 5px #ff780c!important}
+.network-celtiis[aria-pressed="true"]{box-shadow:0 0 0 5px #07539a!important}
 </style>
 </head>
 <body>
