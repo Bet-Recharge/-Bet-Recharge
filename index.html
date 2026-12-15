@@ -1095,7 +1095,9 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 
 
 /* Navigation dédiée au tableau de bord administrateur */
-.admin-mobile-menu-button{display:none;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:0;border-radius:11px;background:#102a53;color:#fff;padding:13px 15px;margin:18px 0 12px;font-size:13px;font-weight:900;letter-spacing:.5px}
+.admin-mobile-menu-button{display:none;flex:none;width:48px;height:48px;align-items:center;justify-content:center;margin:12px 0 8px;background:#fff!important;color:#102A53!important;border:1px solid #d8e2ef!important;border-radius:14px!important;padding:0!important;cursor:pointer}
+.admin-mobile-menu-button svg{stroke:#102A53!important}
+.admin-menu-overlay{display:none}
 .admin-workspace{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
 .admin-sidebar{position:sticky;top:14px;min-width:0;background:#102a53;color:#fff;border-radius:16px;padding:17px 12px;min-height:440px;display:flex;flex-direction:column;box-shadow:0 8px 22px #102a531c}
 .admin-sidebar-brand{display:flex;flex-direction:column;gap:5px;padding:5px 8px 18px;border-bottom:1px solid #ffffff25}
@@ -1116,13 +1118,17 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 @media(max-width:700px){
  .admin-mobile-menu-button{display:flex}
  .admin-workspace{display:block;margin-top:0}
- .admin-sidebar{display:none;position:relative;top:auto;min-height:0;margin:0 0 13px;padding:13px;border-radius:13px}
- .admin-sidebar.mobile-open{display:flex}
- .admin-sidebar-brand{padding-bottom:12px}
- .admin-sidebar-label{padding-top:12px}
- .admin-sidebar-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .admin-sidebar-nav button{font-size:10px;min-height:46px;padding:8px}
- .admin-sidebar-footer{margin-top:12px;padding-top:12px}
+ .admin-sidebar{display:flex;position:fixed;z-index:41;top:0;bottom:0;left:0;width:min(270px,74vw);min-height:100vh;margin:0;padding:22px 16px;border-radius:0;background:#fff;color:#20232b;box-shadow:8px 0 30px #10182825;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto}
+ .admin-sidebar.mobile-open{transform:translateX(0)}
+ .admin-sidebar-brand{background:#102A53;color:#fff;margin:-22px -16px 0;padding:22px 22px 18px}
+ .admin-sidebar-brand span{color:#b8c8df}
+ .admin-sidebar-label{padding-top:18px;color:#7b8798}
+ .admin-sidebar-nav{display:flex;flex-direction:column}
+ .admin-sidebar-nav button{font-size:14px;min-height:43px;padding:10px;color:#20232b}
+ .admin-sidebar-nav button>span{color:#168a45}
+ .admin-sidebar-nav button.active{background:#eaf5ed;color:#102a53;box-shadow:none}
+ .admin-sidebar-footer{margin-top:auto;padding-top:16px;color:#64748b;border-color:#e2e8f0}
+ .admin-menu-overlay.open{display:block;position:fixed;inset:0;z-index:40;background:#10182880}
  .admin-workspace-content .admin-stats-grid{margin-top:0}
 }
 
@@ -1288,7 +1294,8 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
   <button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button>
  </div>
  <div id="adminDashboardError" class="notice" role="alert"></div>
- <button type="button" class="admin-mobile-menu-button" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()">☰ <span>MENU</span></button>
+ <button type="button" class="head-icon menu-trigger admin-mobile-menu-button" aria-label="Ouvrir le menu administrateur" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div id="adminMenuOverlay" class="admin-menu-overlay" onclick="adminToggleMenu(false)"></div>
  <div class="admin-workspace">
   <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu administrateur">
    <div class="admin-sidebar-brand"><strong>RECHARGE - EXPRESS</strong><span>ADMINISTRATION</span></div>
@@ -1415,11 +1422,14 @@ function adminRenderTable(targetId,rows,columns,emptyMessage){
  out+='</tbody></table>';
  target.innerHTML=out;
 }
-function adminToggleMenu(){
+function adminToggleMenu(force){
  const menu=document.getElementById("adminSidebar");
  const button=document.querySelector(".admin-mobile-menu-button");
- if(!menu||!button)return;
- const open=menu.classList.toggle("mobile-open");
+ const overlay=document.getElementById("adminMenuOverlay");
+ if(!menu||!button||!overlay)return;
+ const open=typeof force==="boolean"?force:!menu.classList.contains("mobile-open");
+ menu.classList.toggle("mobile-open",open);
+ overlay.classList.toggle("open",open);
  button.setAttribute("aria-expanded",String(open));
 }
 function adminShowSection(name,button){
@@ -1427,10 +1437,7 @@ function adminShowSection(name,button){
  const section=document.getElementById("adminSection"+name.charAt(0).toUpperCase()+name.slice(1));
  if(section)section.classList.remove("hidden");
  document.querySelectorAll(".admin-sidebar-nav button").forEach(el=>el.classList.toggle("active",el.dataset.adminSection===name));
- const menu=document.getElementById("adminSidebar");
- const toggle=document.querySelector(".admin-mobile-menu-button");
- if(menu)menu.classList.remove("mobile-open");
- if(toggle)toggle.setAttribute("aria-expanded","false");
+ adminToggleMenu(false);
 }
 async function adminLoadDashboard(){
  const errorBox=document.getElementById("adminDashboardError");
