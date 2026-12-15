@@ -100,3 +100,6 @@ Avant toute nouvelle modification, relire index.html sur main et conserver les c
 
 - Thème bleu nuit sur les formulaires Dépôt et Retrait : panneaux assombris, textes et libellés clairs, champs de saisie clairs à texte foncé, placeholders lisibles, boutons de retour et moyens de paiement avec couleurs contrastées, encadrés de statut adaptés.
 - Commit : 6256531290d9d2f46c0cf2a7585c1b5e0ea8bf4d.
+
+
+- Navigation Android : les ouvertures de pages ajoutent désormais une entrée à l'historique du navigateur; la touche Retour réaffiche la page précédente et l'événement `popstate` synchronise l'affichage des panneaux. Commit : 460f55029e83694673d0019996f8b0c7d0058f7f.
