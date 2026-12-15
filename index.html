@@ -1264,33 +1264,44 @@ function toggleTheme(){
 function openMenu(){document.getElementById('mainMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('open')}
 function closeMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('open')}
 function navigateMenu(page){closeMenu();if(page==='home'){closePanel();return}const ids={deposit:'deposit',withdraw:'withdraw',history:'history',support:'support',about:'about',login:'adminLogin'};openPanel(ids[page]||'homePage')}
+function renderPanelFromHistory(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ const panel=id&&document.getElementById(id);
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',!!panel&&p===panel));
+ document.body.classList.toggle('panel-open',!!panel);
+ document.body.classList.toggle('footer-visible',!!panel&&!['deposit','withdraw','history','adminLogin'].includes(id));
+ if(panel)panel.scrollTop=0;
+ else window.scrollTo({top:0,behavior:'smooth'});
+}
 function openPanel(id){
  const panel=document.getElementById(id);
  if(!panel||!panel.classList.contains('panel'))return;
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
- panel.classList.add('active');
- document.body.classList.add('panel-open');
- document.body.classList.toggle('footer-visible',!['deposit','withdraw','history','adminLogin'].includes(id));
- panel.scrollTop=0;
- if(location.hash!=='#'+id)history.replaceState(null,'',location.pathname+location.search+'#'+id);
+ closeMenu();
+ if(location.hash!=='#'+id){
+  history.pushState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
+ }else{
+  history.replaceState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
+ }
+ renderPanelFromHistory();
 }
 function closePanel(){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
- document.body.classList.remove('panel-open');
- document.body.classList.remove('footer-visible');
- history.replaceState(null,'',location.pathname+location.search);
- window.scrollTo({top:0,behavior:'smooth'});
+ if(history.state&&history.state.betRechargePanel){
+  history.back();
+  return;
+ }
+ history.pushState({betRechargePanel:null},'',location.pathname+location.search);
+ renderPanelFromHistory();
 }
 function restoreOpenPanel(){
  const id=decodeURIComponent(location.hash.slice(1));
  const panel=id&&document.getElementById(id);
- if(panel&&panel.classList.contains('panel')){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  panel.classList.add('active');
-  document.body.classList.add('panel-open');
-  document.body.classList.toggle('footer-visible',!['deposit','withdraw','history','adminLogin'].includes(id));
- }
+ history.replaceState({betRechargePanel:panel?id:null},'',location.href);
+ renderPanelFromHistory();
 }
+window.addEventListener('popstate',function(){
+ if(document.getElementById('mainMenu')?.classList.contains('open'))closeMenu();
+ renderPanelFromHistory();
+});
 restoreOpenPanel();
 
 function consultHistory(e){
