@@ -1059,6 +1059,40 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 .operator-celtiis{background:#07539a;color:#fff;font-style:italic}.operator-celtiis span{font-size:19px}.operator-celtiis i{position:absolute;top:12px;right:18%;width:15px;height:10px;border-top:3px solid #8bc63f;border-radius:70% 70% 0 0;transform:rotate(18deg)}
 .operators-country-note{display:block;margin:7px 0 0;padding:2px 0;font-size:10px;line-height:1.4;font-weight:700;color:#334b68;text-align:left}
 @media(max-width:390px){.operator-logos{gap:7px}.operator-logo{height:52px;border-radius:12px}.operator-mtn span{font-size:16px;padding:6px 8px}.operator-moov span{font-size:19px}.operator-celtiis span{font-size:16px}}
+
+/* Tableau de bord administrateur */
+#adminLogin .admin-login-card.admin-dashboard-mode{max-width:none;width:100%;text-align:left;padding:24px 18px}
+.admin-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 16px}
+.admin-dashboard-heading h3{font-size:22px;color:#17243a;margin:0 0 5px}
+.admin-dashboard-heading p{font-size:12px;line-height:1.4;color:#718096;margin:0}
+.admin-refresh{flex:none;border:0;border-radius:10px;background:#e5f1e8;color:#176b39;padding:11px 12px;font-weight:800;font-size:12px;cursor:pointer}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.admin-stat{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 12px;box-shadow:0 3px 12px #263b5908}
+.admin-stat span{display:block;color:#718096;font-size:11px;font-weight:700;line-height:1.3}
+.admin-stat strong{display:block;color:#17243a;font-size:25px;margin-top:6px;font-variant-numeric:tabular-nums}
+.admin-dashboard-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;margin:0 0 8px;scrollbar-width:thin}
+.admin-dashboard-tabs button{flex:none;border:1px solid #d8e0ea;border-radius:20px;background:#fff;color:#536176;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.admin-dashboard-tabs button.active{background:#102a53;border-color:#102a53;color:#fff}
+.admin-dashboard-section{display:block}
+.admin-data-card{background:#fff;border:1px solid #e2e7ef;border-radius:16px;padding:14px 12px;margin:0 0 14px;box-shadow:0 4px 14px #263b5908}
+.admin-data-card h4{font-size:15px;color:#17243a;margin:0 0 13px}
+.admin-table-wrap{width:100%;overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:580px;font-size:12px;text-align:left}
+.admin-table th{background:#f2f5f9;color:#536176;font-size:11px;font-weight:800;white-space:nowrap}
+.admin-table th,.admin-table td{padding:11px 9px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+.admin-table td{color:#344054;max-width:180px;overflow-wrap:anywhere}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-status{display:inline-block;border-radius:20px;padding:5px 8px;background:#edf1f6;color:#536176;font-size:10px;font-weight:800;white-space:nowrap}
+.admin-status.success,.admin-status.approved,.admin-status.confirmed,.admin-status.paid{background:#e0f5e5;color:#176b39}
+.admin-status.pending,.admin-status.processing,.admin-status.review,.admin-status.unknown,.admin-status.verification_required{background:#fff3d8;color:#855b08}
+.admin-status.failed,.admin-status.rejected,.admin-status.cancelled{background:#fde8e7;color:#a3312b}
+.admin-empty{padding:22px 12px;text-align:center;color:#7b8492;font-size:12px;line-height:1.5}
+.admin-loading{padding:14px;color:#7b8492;font-size:12px}
+.admin-readonly-note{font-size:11px;line-height:1.5;color:#687385;background:#f1f4f8;border-radius:10px;padding:11px;margin:12px 0}
+.admin-logout{margin-top:8px}
+@media(min-width:560px){.admin-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#adminLogin .admin-login-card.admin-dashboard-mode{padding:28px 24px}.admin-data-card{padding:18px}}
+@media(max-width:390px){.admin-dashboard-heading h3{font-size:19px}.admin-refresh{padding:10px;font-size:11px}.admin-stat{padding:11px 9px}.admin-stat strong{font-size:22px}}
+
 </style></head>
 <body>
 <div class="app" id="appView">
@@ -1216,9 +1250,46 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 </form>
 <div id="adminAuthenticated" class="hidden" style="text-align:left">
  <div class="notice show" style="background:#e0f5e5;border-color:#b9dfc5;color:#176b39">Connexion administrateur réussie.</div>
- <h3 style="color:#20232b;margin:20px 0 8px">Espace administrateur</h3>
- <p style="font-size:13px;line-height:1.5;color:#667085">Votre compte est authentifié. Les modules de gestion seront ajoutés ici lors de la prochaine étape.</p>
- <button type="button" class="primary" onclick="adminSignOut()">SE DÉCONNECTER</button>
+ <div class="admin-dashboard-heading">
+  <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de Recharge - Express</p></div>
+  <button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button>
+ </div>
+ <div id="adminDashboardError" class="notice" role="alert"></div>
+ <div class="admin-stats-grid">
+  <div class="admin-stat"><span>Clients</span><strong id="adminCountClients">—</strong></div>
+  <div class="admin-stat"><span>Opérations</span><strong id="adminCountOperations">—</strong></div>
+  <div class="admin-stat"><span>Dépôts en attente</span><strong id="adminCountDeposits">—</strong></div>
+  <div class="admin-stat"><span>Retraits en attente</span><strong id="adminCountWithdrawals">—</strong></div>
+  <div class="admin-stat"><span>Paiements en attente</span><strong id="adminCountPayments">—</strong></div>
+ </div>
+ <div class="admin-dashboard-tabs" role="tablist" aria-label="Rubriques administrateur">
+  <button type="button" class="active" onclick="adminShowSection('overview',this)">Vue générale</button>
+  <button type="button" onclick="adminShowSection('deposits',this)">Dépôts XBET</button>
+  <button type="button" onclick="adminShowSection('withdrawals',this)">Retraits XBET</button>
+  <button type="button" onclick="adminShowSection('payments',this)">Paiements</button>
+  <button type="button" onclick="adminShowSection('clients',this)">Clients</button>
+  <button type="button" onclick="adminShowSection('operations',this)">Opérations</button>
+ </div>
+ <section id="adminSectionOverview" class="admin-dashboard-section">
+  <div class="admin-data-card"><h4>Activités récentes</h4><div id="adminRecentActivity" class="admin-table-wrap"><p class="admin-loading">Chargement des données…</p></div></div>
+ </section>
+ <section id="adminSectionDeposits" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Demandes de dépôt XBET</h4><div id="adminDepositTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionWithdrawals" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Demandes de retrait XBET</h4><div id="adminWithdrawalTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionPayments" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Paiements FeexPay</h4><div id="adminPaymentTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionClients" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Liste des clients</h4><div id="adminClientTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionOperations" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Historique des opérations</h4><div id="adminOperationTable" class="admin-table-wrap"></div></div>
+ </section>
+ <p class="admin-readonly-note">Mode consultation : les paiements et les retraits ne peuvent pas être modifiés depuis ce tableau de bord.</p>
+ <button type="button" class="primary admin-logout" onclick="adminSignOut()">SE DÉCONNECTER</button>
 </div>
 <div id="adminPreviewNote" class="admin-preview-note">Connexion sécurisée par Supabase</div>
 <button type="button" class="admin-back" onclick="closePanel()">← Retour à l'accueil</button>
@@ -1259,15 +1330,155 @@ function showAdminAuthenticated(user){
  document.getElementById("adminLoginForm").classList.toggle("hidden",allowed);
  document.getElementById("adminAuthenticated").classList.toggle("hidden",!allowed);
  document.getElementById("adminPreviewNote").classList.toggle("hidden",allowed);
- if(allowed){document.getElementById("adminLoginError").classList.remove("show");document.getElementById("adminPassword").value="";}
+ document.querySelector("#adminLogin .admin-login-card").classList.toggle("admin-dashboard-mode",allowed);
+ if(allowed){
+  document.getElementById("adminLoginError").classList.remove("show");
+  document.getElementById("adminPassword").value="";
+  adminLoadDashboard();
+ }
+}
+function adminEscape(value){
+ return String(value??"").replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});
+}
+function adminFormatDate(value){
+ if(!value)return "—";
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?"—":d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+}
+function adminFormatAmount(value,currency){
+ if(value===null||value===undefined||value==="")return "—";
+ const n=Number(value);
+ return Number.isFinite(n)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(n)+" "+(currency||"FCFA"):"—";
+}
+function adminStatus(value){
+ const s=String(value||"inconnu").toLowerCase();
+ return '<span class="admin-status '+adminEscape(s)+'">'+adminEscape(String(value||"Inconnu").replace(/_/g," "))+'</span>';
+}
+function adminRenderTable(targetId,rows,columns,emptyMessage){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows||!rows.length){target.innerHTML='<div class="admin-empty">'+adminEscape(emptyMessage||"Aucune donnée enregistrée pour le moment.")+'</div>';return;}
+ let out='<table class="admin-table"><thead><tr>';
+ columns.forEach(c=>out+='<th>'+adminEscape(c.label)+'</th>');
+ out+='</tr></thead><tbody>';
+ rows.forEach(row=>{
+  out+='<tr>';
+  columns.forEach(c=>{
+   let value=c.render?c.render(row[c.key],row):(row[c.key]??"—");
+   out+='<td>'+(c.raw?value:adminEscape(value))+'</td>';
+  });
+  out+='</tr>';
+ });
+ out+='</tbody></table>';
+ target.innerHTML=out;
+}
+function adminShowSection(name,button){
+ document.querySelectorAll(".admin-dashboard-section").forEach(el=>el.classList.add("hidden"));
+ const section=document.getElementById("adminSection"+name.charAt(0).toUpperCase()+name.slice(1));
+ if(section)section.classList.remove("hidden");
+ document.querySelectorAll(".admin-dashboard-tabs button").forEach(el=>el.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+async function adminLoadDashboard(){
+ const errorBox=document.getElementById("adminDashboardError");
+ const refresh=document.querySelector(".admin-refresh");
+ if(errorBox){errorBox.classList.remove("show");errorBox.textContent="";}
+ if(refresh){refresh.disabled=true;refresh.textContent="Chargement…";}
+ try{
+  const {data:sessionData,error:sessionError}=await ADMIN_SUPABASE.auth.getSession();
+  if(sessionError)throw sessionError;
+  const session=sessionData?.session;
+  if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL)throw new Error("Votre session administrateur a expiré. Reconnectez-vous.");
+  if(session.user?.app_metadata?.role!=="admin")throw new Error("Le rôle administrateur n'est pas présent dans votre session. Déconnectez-vous puis reconnectez-vous pour actualiser vos droits.");
+  const [clients,operations,deposits,withdrawals,payments,pendingDeposits,pendingWithdrawals,pendingPayments]=await Promise.all([
+   ADMIN_SUPABASE.from("profiles").select("client_id,full_name,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("operations").select("operation_type,amount,currency,payment_method,reference,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_deposit_requests").select("payment_reference,player_id,amount_fcfa,confirmed_amount_fcfa,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference,player_id,amount_fcfa,phone,network,status,credit_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_deposit_requests").select("id",{count:"exact",head:true}).in("status",["processing","review"]),
+   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("id",{count:"exact",head:true}).in("status",["pending","processing","verification_required","review","unknown"]),
+   ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference",{count:"exact",head:true}).in("status",["pending","processing","unknown"])
+  ]);
+  const results=[clients,operations,deposits,withdrawals,payments,pendingDeposits,pendingWithdrawals,pendingPayments];
+  const failed=results.find(r=>r.error);
+  if(failed)throw failed.error;
+  const rows=r=>r.data||[];
+  document.getElementById("adminCountClients").textContent=String(clients.count??rows(clients).length);
+  document.getElementById("adminCountOperations").textContent=String(operations.count??rows(operations).length);
+  document.getElementById("adminCountDeposits").textContent=String(pendingDeposits.count??0);
+  document.getElementById("adminCountWithdrawals").textContent=String(pendingWithdrawals.count??0);
+  document.getElementById("adminCountPayments").textContent=String(pendingPayments.count??0);
+  adminRenderTable("adminClientTable",rows(clients),[
+   {key:"client_id",label:"ID client"},
+   {key:"full_name",label:"Nom"},
+   {key:"created_at",label:"Inscription",render:v=>adminFormatDate(v)}
+  ],"Aucun client enregistré.");
+  adminRenderTable("adminOperationTable",rows(operations),[
+   {key:"operation_type",label:"Type"},
+   {key:"amount",label:"Montant",render:(v,r)=>adminFormatAmount(v,r.currency)},
+   {key:"payment_method",label:"Moyen de paiement"},
+   {key:"reference",label:"Référence"},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucune opération enregistrée.");
+  adminRenderTable("adminDepositTable",rows(deposits),[
+   {key:"payment_reference",label:"Référence"},
+   {key:"player_id",label:"ID XBET"},
+   {key:"amount_fcfa",label:"Montant",render:v=>adminFormatAmount(v)},
+   {key:"confirmed_amount_fcfa",label:"Confirmé",render:v=>adminFormatAmount(v)},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucune demande de dépôt XBET.");
+  adminRenderTable("adminWithdrawalTable",rows(withdrawals),[
+   {key:"reference",label:"Référence"},
+   {key:"player_id",label:"ID XBET"},
+   {key:"requested_amount_fcfa",label:"Montant demandé",render:v=>adminFormatAmount(v)},
+   {key:"phone",label:"Téléphone"},
+   {key:"network",label:"Réseau"},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucune demande de retrait XBET.");
+  adminRenderTable("adminPaymentTable",rows(payments),[
+   {key:"reference",label:"Référence"},
+   {key:"player_id",label:"ID XBET"},
+   {key:"amount_fcfa",label:"Montant",render:v=>adminFormatAmount(v)},
+   {key:"phone",label:"Téléphone"},
+   {key:"network",label:"Réseau"},
+   {key:"status",label:"Paiement",render:v=>adminStatus(v),raw:true},
+   {key:"credit_status",label:"Crédit XBET"},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucun paiement FeexPay enregistré.");
+  const recent=[];
+  rows(operations).forEach(r=>recent.push({kind:r.operation_type==="depot"?"Opération dépôt":"Opération retrait",ref:r.reference,player:"—",amount:adminFormatAmount(r.amount,r.currency),status:r.status,created_at:r.created_at}));
+  rows(deposits).forEach(r=>recent.push({kind:"Dépôt XBET",ref:r.payment_reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
+  rows(withdrawals).forEach(r=>recent.push({kind:"Retrait XBET",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.requested_amount_fcfa),status:r.status,created_at:r.created_at}));
+  rows(payments).forEach(r=>recent.push({kind:"Paiement FeexPay",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
+  recent.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  adminRenderTable("adminRecentActivity",recent.slice(0,20),[
+   {key:"kind",label:"Activité"},
+   {key:"ref",label:"Référence"},
+   {key:"player",label:"ID client"},
+   {key:"amount",label:"Montant"},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucune activité enregistrée pour le moment.");
+ }catch(error){
+  if(errorBox){errorBox.textContent=error.message||"Impossible de charger les données administrateur.";errorBox.classList.add("show");}
+ }finally{
+  if(refresh){refresh.disabled=false;refresh.textContent="↻ Actualiser";}
+ }
 }
 async function initAdminAuth(){
  try{
   const {data,error}=await ADMIN_SUPABASE.auth.getUser();
   if(error)throw error;
   if(data?.user){
-   if(String(data.user.email||"").toLowerCase()===ADMIN_EMAIL)showAdminAuthenticated(data.user);
-   else await ADMIN_SUPABASE.auth.signOut();
+   if(String(data.user.email||"").toLowerCase()===ADMIN_EMAIL){
+    const refreshed=await ADMIN_SUPABASE.auth.refreshSession();
+    if(refreshed.error)throw refreshed.error;
+    showAdminAuthenticated(refreshed.data.user||data.user);
+   }else await ADMIN_SUPABASE.auth.signOut();
   }
  }catch(error){console.warn("Vérification de session administrateur:",error.message);}
 }
@@ -1505,9 +1716,9 @@ async function adminLoginPreview(e){
  try{
   const {data,error}=await ADMIN_SUPABASE.auth.signInWithPassword({email,password});
   if(error)throw error;
-  if(String(data.user?.email||"").toLowerCase()!==ADMIN_EMAIL){
+  if(String(data.user?.email||"").toLowerCase()!==ADMIN_EMAIL || data.user?.app_metadata?.role!=="admin"){
    await ADMIN_SUPABASE.auth.signOut();
-   throw new Error("Ce compte n’est pas autorisé à accéder à l’administration.");
+   throw new Error("Ce compte ne possède pas le rôle administrateur autorisé.");
   }
   showAdminAuthenticated(data.user);
  }catch(err){
