@@ -1828,9 +1828,24 @@ function openSupportWhatsApp(){window.open('https://wa.me/2290149674331','_blank
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 
-function isSiteAppInstalled(){return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;}
-function showSiteInstallWelcome(){if(isSiteAppInstalled() || sessionStorage.getItem("betrecharge-install-dismissed")==="1") return;const modal=document.getElementById("installWelcome");if(modal) modal.classList.add("show");}
-function dismissSiteInstall(){sessionStorage.setItem("betrecharge-install-dismissed","1");const modal=document.getElementById("installWelcome");if(modal) modal.classList.remove("show");}
+function isSiteAppInstalled(){
+ const displayModes=["standalone","fullscreen","minimal-ui","window-controls-overlay"];
+ const launchedAsInstalledApp=displayModes.some(mode=>{
+  try{return window.matchMedia("(display-mode: "+mode+")").matches;}catch(_e){return false;}
+ });
+ const androidAppLaunch=String(document.referrer||"").startsWith("android-app://");
+ return launchedAsInstalledApp || window.navigator.standalone===true || androidAppLaunch;
+}
+function showSiteInstallWelcome(){
+ if(isSiteAppInstalled() || localStorage.getItem("betrecharge-install-dismissed")==="1")return;
+ const modal=document.getElementById("installWelcome");
+ if(modal)modal.classList.add("show");
+}
+function dismissSiteInstall(){
+ try{localStorage.setItem("betrecharge-install-dismissed","1");}catch(_e){}
+ const modal=document.getElementById("installWelcome");
+ if(modal)modal.classList.remove("show");
+}
 async function acceptSiteInstall(){dismissSiteInstall();await installSiteApp();}
 window.addEventListener("DOMContentLoaded",()=>setTimeout(showSiteInstallWelcome,900));
 let deferredInstallPrompt = null;
@@ -1842,6 +1857,9 @@ window.addEventListener("beforeinstallprompt", event => {
 });
 window.addEventListener("appinstalled", () => {
  deferredInstallPrompt = null;
+ try{localStorage.setItem("betrecharge-install-dismissed","1");}catch(_e){}
+ const modal=document.getElementById("installWelcome");
+ if(modal)modal.classList.remove("show");
  const button = document.getElementById("installAppButton");
  if(button){button.textContent = "✓ APPLICATION INSTALLÉE";button.disabled = true;}
 });
