@@ -1393,7 +1393,7 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
   <div class="admin-data-card"><h4>Demandes de retrait XBET</h4><div id="adminWithdrawalTable" class="admin-table-wrap"></div></div>
  </section>
  <section id="adminSectionPayments" class="admin-dashboard-section hidden">
-  <div class="admin-data-card"><h4>Paiements FeexPay</h4><div id="adminPaymentTable" class="admin-table-wrap"></div></div>
+  <div class="admin-data-card"><h4>Paiements FeexPay</h4><p style="font-size:12px;color:#718096;line-height:1.5;margin:-4px 0 12px">Dossier exceptionnel : paiement de 105 FCFA à contrôler.</p><button type="button" id="adminRetry105Button" class="admin-refresh" style="display:block;width:100%;margin:0 0 12px" onclick="adminRetry105Credit()">Vérifier et relancer le crédit de 105 FCFA</button><div id="adminRetry105Result" class="notice" role="status"></div><div id="adminPaymentTable" class="admin-table-wrap"></div></div>
  </section>
  <section id="adminSectionClients" class="admin-dashboard-section hidden">
   <div class="admin-data-card"><h4>Liste des clients</h4><div id="adminClientTable" class="admin-table-wrap"></div></div>
@@ -1503,6 +1503,34 @@ function adminShowSection(name,button){
  if(section)section.classList.remove("hidden");
  document.querySelectorAll(".admin-sidebar-nav button").forEach(el=>el.classList.toggle("active",el.dataset.adminSection===name));
  adminToggleMenu(false);
+}
+async function adminRetry105Credit(){
+ const button=document.getElementById("adminRetry105Button");
+ const result=document.getElementById("adminRetry105Result");
+ if(!button||!result)return;
+ if(!confirm("Confirmer la vérification du paiement existant de 105 FCFA et, uniquement si les contrôles de sécurité sont validés, la tentative de crédit 1XBET ? Aucun nouveau paiement MTN ne sera demandé."))return;
+ button.disabled=true;button.textContent="Vérification en cours…";
+ result.classList.remove("show");result.textContent="";
+ try{
+  const {data,error}=await ADMIN_SUPABASE.auth.getSession();
+  if(error)throw error;
+  const session=data?.session;
+  if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL||session.user?.app_metadata?.role!=="admin")throw new Error("Session administrateur invalide. Reconnectez-vous.");
+  const response=await fetch("https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-admin-retry-credit",{
+   method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+   body:JSON.stringify({reference:"BR-02b0d0ca-9d1e-44b4-a8ce-c308a10ed399"})
+  });
+  const body=await response.json().catch(()=>({}));
+  if(!response.ok||!body.ok)throw new Error(body.message||body.error||"Vérification impossible. Consultez les journaux administrateur.");
+  result.textContent=body.message||"Résultat reçu. Actualisez le tableau pour voir le statut.";
+  result.classList.add("show");
+  await adminLoadDashboard();
+ }catch(error){
+  result.textContent=String(error?.message||error);
+  result.classList.add("show");
+ }finally{
+  button.disabled=false;button.textContent="Vérifier et relancer le crédit de 105 FCFA";
+ }
 }
 async function adminLoadDashboard(){
  const errorBox=document.getElementById("adminDashboardError");
