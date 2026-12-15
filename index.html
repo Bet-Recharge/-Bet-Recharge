@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102A53">
-<link rel="manifest" href="/-Bet-Recharge/manifest.json">
-<link rel="icon" href="/-Bet-Recharge/app-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/-Bet-Recharge/app-icon.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/app-icon.svg">
 <title>Bet-Recharge</title>
 <style>
 :root{--blue:#4d5fe8;--bg:#f3f4f7;--ink:#20232b;--muted:#777e8b;--green:#2d9d57;--red:#c94f4f}
@@ -1444,11 +1444,11 @@ async function installSiteApp(){
  }else if(isIos){
   alert("Pour installer BET-RECHARGE : appuie sur Partager dans Safari, puis sur « Sur l’écran d’accueil » et confirme.");
  }else{
-  alert("Pour installer BET-RECHARGE : ouvre le menu du navigateur, puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
+  alert("L’installation directe n’est pas disponible dans ce navigateur pour le moment. Ouvre BET-RECHARGE dans Chrome et vérifie que le site est à jour, puis réessaie. Sur iPhone, utilise le bouton Partager puis « Sur l’écran d’accueil ».");
  }
 }
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>navigator.serviceWorker.register("/-Bet-Recharge/sw.js").catch(()=>{}));
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 }
 function adminLoginPreview(e){e.preventDefault();alert('La connexion administrateur sera activée après configuration de l’authentification sécurisée.');}
 
