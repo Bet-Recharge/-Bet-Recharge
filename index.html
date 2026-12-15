@@ -1722,7 +1722,8 @@ async function submitDeposit(e){
 let withdrawTurnstileWidget = null;
 function onWithdrawTurnstileLoaded(){
  const container=document.getElementById('withdrawTurnstile');
- if(!container||!window.turnstile||withdrawTurnstileWidget!==null)return;
+ if(!container){document.addEventListener('DOMContentLoaded',onWithdrawTurnstileLoaded,{once:true});return;}
+ if(!window.turnstile||withdrawTurnstileWidget!==null)return;
  withdrawTurnstileWidget=window.turnstile.render(container,{
   sitekey:'0x4AAAAAAGwir-valazaKX4c',
   callback:function(token){document.getElementById('wdTurnstileToken').value=token;},
