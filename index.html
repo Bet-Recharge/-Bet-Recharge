@@ -1165,9 +1165,10 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 }
 
 
-/* Bouton d'accès au support : même ligne que Retour */
-.operation-panel-head{display:flex!important;flex-wrap:wrap!important;align-items:center!important}
-.operation-panel-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:12px!important}
+/* Titre en haut, puis Retour à gauche et Support à droite sur la ligne dessous */
+.operation-panel-head{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:12px!important}
+.operation-panel-head>h2{display:block!important;width:100%!important;margin:0!important}
+.operation-panel-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:12px!important}
 .operation-panel-actions .back-button{margin:0!important}
 .operation-panel-actions .support-shortcut{margin-left:auto!important}
 .support-shortcut{width:44px!important;height:44px!important;flex:0 0 44px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:12px!important;background:#0b3b68!important;color:#fff!important;box-shadow:0 3px 9px #102a5330!important;cursor:pointer!important}
