@@ -1465,3 +1465,37 @@ function adminLoginPreview(e){e.preventDefault();alert('La connexion administrat
 
 
 </script></body></html>
+
+/* Boutons Dépôt et Retrait : contenu plus visible et attractif */
+#homePage .actions .action{
+  border:2px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 7px 18px rgba(16,42,83,.24),inset 0 1px 0 rgba(255,255,255,.28)!important;
+}
+#homePage .actions .action.deposit{
+  background:linear-gradient(145deg,#20a957,#087638)!important;
+}
+#homePage .actions .action.withdraw{
+  background:linear-gradient(145deg,#f05b52,#bd302b)!important;
+}
+#homePage .actions .action .symbol{
+  font-size:38px!important;
+  font-weight:900!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.18)!important;
+}
+#homePage .actions .action .action-label{
+  font-size:clamp(18px,4.8vw,22px)!important;
+  font-weight:900!important;
+  letter-spacing:.7px!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.18)!important;
+}
+#homePage .actions .action .action-subtitle{
+  font-size:11px!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+@media(max-width:600px){
+  #homePage .actions .action .symbol{font-size:29px!important}
+  #homePage .actions .action .action-label{font-size:17px!important}
+  #homePage .actions .action .action-subtitle{font-size:10px!important}
+}
+
