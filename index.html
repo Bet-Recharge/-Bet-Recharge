@@ -1132,7 +1132,8 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
  .admin-workspace-content .admin-stats-grid{margin-top:0}
 }
 
-</style></head>
+</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onWithdrawTurnstileLoaded&render=explicit" async defer></script>
+</head>
 <body>
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
@@ -1261,14 +1262,15 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
  </div>
  <div id="depositDemoNote" class="notice show">Mode test FeexPay Sandbox : aucun argent réel ni crédit 1XBET réel ne sera effectué.</div>
 </div></form></section>
-<section id="withdraw" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN RETRAIT</h2><button type="button" class="back-button" onclick="closePanel()">← Retour</button></div><form onsubmit="demoSubmit(event,'Retrait',900)">
-<div class="field"><label>ID-1XBET</label><input placeholder="Ex : 123456789" required></div>
-<div class="field"><label>Code de retrait 1XBET</label><input placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
-<div class="field"><label>Montant (FCFA)</label><input type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
+<section id="withdraw" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN RETRAIT</h2><button type="button" class="back-button" onclick="closePanel()">← Retour</button></div><form id="withdrawForm" onsubmit="submitWithdrawal(event)">
+<div class="field"><label for="wdPlayerId">ID-1XBET</label><input id="wdPlayerId" inputmode="numeric" autocomplete="off" placeholder="Ex : 123456789" required></div>
+<div class="field"><label for="wdCode">Code de retrait 1XBET</label><input id="wdCode" type="password" autocomplete="off" placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
+<div class="field"><label for="wdAmount">Montant (FCFA)</label><input id="wdAmount" type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
 <div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" onclick="pick(this,'wdNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'wdNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'wdNet')"><span>Celtiis</span><i></i></button></div><input id="wdNet" type="hidden" required></div>
-<div class="field"><label>Numéro de téléphone</label><input type="tel" placeholder="Ex : 0197000009" required><div class="small">Vérifiez que ce numéro peut recevoir de l'argent sur le réseau choisi.</div></div>
-<div class="field"><label>Nom complet du bénéficiaire</label><input placeholder="Nom et prénom" required></div>
-<button class="primary">Retirer</button><div class="notice">Maquette : aucun retrait réel n'a été demandé. L'API autorisée sera connectée côté serveur.</div></form></section>
+<div class="field"><label for="wdPhone">Numéro de téléphone</label><input id="wdPhone" type="tel" inputmode="tel" placeholder="Ex : 0197000009" required><div class="small">Vérifiez que ce numéro peut recevoir de l'argent sur le réseau choisi.</div></div>
+<div class="field"><label for="wdName">Nom complet du bénéficiaire</label><input id="wdName" autocomplete="name" placeholder="Nom et prénom" required></div>
+<div class="field"><label>Vérification de sécurité</label><div id="withdrawTurnstile"></div><input id="wdTurnstileToken" type="hidden"><div class="small">Cette vérification protège le formulaire contre les robots.</div></div>
+<button class="primary" id="withdrawSubmit" type="submit">Retirer</button><div id="withdrawNotice" class="notice" role="status" aria-live="polite"></div></form></section>
 <section id="adminLogin" class="panel admin-login-panel">
 <div class="admin-login-card">
 <div class="admin-shield" aria-hidden="true">
@@ -1716,6 +1718,52 @@ async function submitDeposit(e){
  }finally{
   button.disabled=false;button.textContent='Payer & recharger';
  }
+}
+let withdrawTurnstileWidget = null;
+function onWithdrawTurnstileLoaded(){
+ const container=document.getElementById('withdrawTurnstile');
+ if(!container||!window.turnstile||withdrawTurnstileWidget!==null)return;
+ withdrawTurnstileWidget=window.turnstile.render(container,{
+  sitekey:'0x4AAAAAAGwir-valazaKX4c',
+  callback:function(token){document.getElementById('wdTurnstileToken').value=token;},
+  'expired-callback':function(){document.getElementById('wdTurnstileToken').value='';},
+  'error-callback':function(){document.getElementById('wdTurnstileToken').value='';}
+ });
+}
+async function submitWithdrawal(e){
+ e.preventDefault();
+ const form=e.currentTarget,button=document.getElementById('withdrawSubmit'),notice=document.getElementById('withdrawNotice');
+ const token=document.getElementById('wdTurnstileToken').value;
+ const network=document.getElementById('wdNet').value.trim().toLowerCase();
+ if(!network){notice.textContent='Veuillez choisir MTN, Moov ou Celtiis.';notice.classList.add('show');return;}
+ if(!token){notice.textContent='Veuillez terminer la vérification de sécurité.';notice.classList.add('show');return;}
+ const payload={
+  playerId:document.getElementById('wdPlayerId').value.trim(),
+  withdrawalCode:document.getElementById('wdCode').value.trim(),
+  amount:Number(document.getElementById('wdAmount').value),
+  network,
+  phone:document.getElementById('wdPhone').value.trim(),
+  customerName:document.getElementById('wdName').value.trim(),
+  turnstileToken:token
+ };
+ button.disabled=true;button.textContent='Envoi en cours…';notice.classList.remove('show');
+ try{
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/xbet-withdraw',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.ok!==true)throw new Error(result.error||'Impossible d’enregistrer la demande. Réessayez plus tard.');
+  notice.textContent='Demande enregistrée. Référence : '+result.reference+'. Le contrôle 1XBET et la validation du paiement restent à effectuer.';
+  notice.classList.add('show');form.reset();
+  document.getElementById('wdNet').value='';
+  if(window.turnstile&&withdrawTurnstileWidget!==null)window.turnstile.reset(withdrawTurnstileWidget);
+  document.getElementById('wdTurnstileToken').value='';
+ }catch(err){
+  notice.textContent=err.message||'Connexion impossible. Vérifiez votre réseau.';
+  notice.classList.add('show');
+  if(window.turnstile&&withdrawTurnstileWidget!==null)window.turnstile.reset(withdrawTurnstileWidget);
+  document.getElementById('wdTurnstileToken').value='';
+ }finally{button.disabled=false;button.textContent='Retirer';}
 }
 function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}if(type==='Dépôt'){alert('Utilisez le formulaire de paiement connecté.');return}form.querySelector('.notice').classList.add('show')}
 function showNotice(title,msg){alert(title+'\n\n'+msg)}
