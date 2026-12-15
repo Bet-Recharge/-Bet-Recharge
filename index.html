@@ -1093,6 +1093,39 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 @media(min-width:560px){.admin-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#adminLogin .admin-login-card.admin-dashboard-mode{padding:28px 24px}.admin-data-card{padding:18px}}
 @media(max-width:390px){.admin-dashboard-heading h3{font-size:19px}.admin-refresh{padding:10px;font-size:11px}.admin-stat{padding:11px 9px}.admin-stat strong{font-size:22px}}
 
+
+/* Navigation dédiée au tableau de bord administrateur */
+.admin-mobile-menu-button{display:none;width:100%;align-items:center;justify-content:flex-start;gap:10px;border:0;border-radius:11px;background:#102a53;color:#fff;padding:13px 15px;margin:18px 0 12px;font-size:13px;font-weight:900;letter-spacing:.5px}
+.admin-workspace{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+.admin-sidebar{position:sticky;top:14px;min-width:0;background:#102a53;color:#fff;border-radius:16px;padding:17px 12px;min-height:440px;display:flex;flex-direction:column;box-shadow:0 8px 22px #102a531c}
+.admin-sidebar-brand{display:flex;flex-direction:column;gap:5px;padding:5px 8px 18px;border-bottom:1px solid #ffffff25}
+.admin-sidebar-brand strong{font-size:13px;letter-spacing:.45px;line-height:1.4}
+.admin-sidebar-brand span{font-size:10px;letter-spacing:1.3px;color:#b8c8df;font-weight:800}
+.admin-sidebar-label{font-size:9px;letter-spacing:1.2px;color:#aebed5;font-weight:900;padding:18px 8px 9px}
+.admin-sidebar-nav{display:flex;flex-direction:column;gap:5px}
+.admin-sidebar-nav button{display:flex;align-items:center;gap:11px;width:100%;min-height:43px;border:0;border-radius:9px;padding:10px 9px;background:transparent;color:#dce6f3;text-align:left;font-size:11px;font-weight:750;line-height:1.3;cursor:pointer}
+.admin-sidebar-nav button>span{width:22px;flex:none;text-align:center;font-size:19px;line-height:1;color:#a9c2e3}
+.admin-sidebar-nav button:hover{background:#ffffff12}
+.admin-sidebar-nav button.active{background:#fff;color:#102a53;box-shadow:0 3px 10px #071a3533}
+.admin-sidebar-nav button.active>span{color:#168a45}
+.admin-sidebar-footer{display:flex;align-items:center;gap:8px;margin-top:auto;padding:18px 8px 5px;border-top:1px solid #ffffff25;color:#c5d4e8;font-size:10px;line-height:1.4}
+.admin-online-dot{width:8px;height:8px;border-radius:50%;background:#45d483;box-shadow:0 0 0 3px #45d48324;flex:none}
+.admin-workspace-content{min-width:0}
+.admin-workspace-content .admin-stats-grid{margin-top:0}
+.admin-workspace-content .admin-dashboard-section{min-width:0}
+@media(max-width:700px){
+ .admin-mobile-menu-button{display:flex}
+ .admin-workspace{display:block;margin-top:0}
+ .admin-sidebar{display:none;position:relative;top:auto;min-height:0;margin:0 0 13px;padding:13px;border-radius:13px}
+ .admin-sidebar.mobile-open{display:flex}
+ .admin-sidebar-brand{padding-bottom:12px}
+ .admin-sidebar-label{padding-top:12px}
+ .admin-sidebar-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-sidebar-nav button{font-size:10px;min-height:46px;padding:8px}
+ .admin-sidebar-footer{margin-top:12px;padding-top:12px}
+ .admin-workspace-content .admin-stats-grid{margin-top:0}
+}
+
 </style></head>
 <body>
 <div class="app" id="appView">
@@ -1255,22 +1288,30 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
   <button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button>
  </div>
  <div id="adminDashboardError" class="notice" role="alert"></div>
- <div class="admin-stats-grid">
-  <div class="admin-stat"><span>Clients</span><strong id="adminCountClients">—</strong></div>
-  <div class="admin-stat"><span>Opérations</span><strong id="adminCountOperations">—</strong></div>
-  <div class="admin-stat"><span>Dépôts en attente</span><strong id="adminCountDeposits">—</strong></div>
-  <div class="admin-stat"><span>Retraits en attente</span><strong id="adminCountWithdrawals">—</strong></div>
-  <div class="admin-stat"><span>Paiements en attente</span><strong id="adminCountPayments">—</strong></div>
- </div>
- <div class="admin-dashboard-tabs" role="tablist" aria-label="Rubriques administrateur">
-  <button type="button" class="active" onclick="adminShowSection('overview',this)">Vue générale</button>
-  <button type="button" onclick="adminShowSection('deposits',this)">Dépôts XBET</button>
-  <button type="button" onclick="adminShowSection('withdrawals',this)">Retraits XBET</button>
-  <button type="button" onclick="adminShowSection('payments',this)">Paiements</button>
-  <button type="button" onclick="adminShowSection('clients',this)">Clients</button>
-  <button type="button" onclick="adminShowSection('operations',this)">Opérations</button>
- </div>
- <section id="adminSectionOverview" class="admin-dashboard-section">
+ <button type="button" class="admin-mobile-menu-button" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()">☰ <span>MENU</span></button>
+ <div class="admin-workspace">
+  <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu administrateur">
+   <div class="admin-sidebar-brand"><strong>RECHARGE - EXPRESS</strong><span>ADMINISTRATION</span></div>
+   <div class="admin-sidebar-label">MENU PRINCIPAL</div>
+   <nav class="admin-sidebar-nav" aria-label="Navigation du tableau de bord">
+    <button type="button" class="active" data-admin-section="overview" onclick="adminShowSection('overview',this)"><span>▦</span> Vue générale</button>
+    <button type="button" data-admin-section="clients" onclick="adminShowSection('clients',this)"><span>♙</span> Gestion des clients</button>
+    <button type="button" data-admin-section="deposits" onclick="adminShowSection('deposits',this)"><span>↓</span> Gestion des dépôts</button>
+    <button type="button" data-admin-section="withdrawals" onclick="adminShowSection('withdrawals',this)"><span>↑</span> Gestion des retraits</button>
+    <button type="button" data-admin-section="payments" onclick="adminShowSection('payments',this)"><span>▣</span> Paiements FeexPay</button>
+    <button type="button" data-admin-section="operations" onclick="adminShowSection('operations',this)"><span>◷</span> Historique des opérations</button>
+   </nav>
+   <div class="admin-sidebar-footer"><span class="admin-online-dot"></span> Session administrateur active</div>
+  </aside>
+  <div class="admin-workspace-content">
+   <div class="admin-stats-grid">
+    <div class="admin-stat"><span>Clients</span><strong id="adminCountClients">—</strong></div>
+    <div class="admin-stat"><span>Opérations</span><strong id="adminCountOperations">—</strong></div>
+    <div class="admin-stat"><span>Dépôts en attente</span><strong id="adminCountDeposits">—</strong></div>
+    <div class="admin-stat"><span>Retraits en attente</span><strong id="adminCountWithdrawals">—</strong></div>
+    <div class="admin-stat"><span>Paiements en attente</span><strong id="adminCountPayments">—</strong></div>
+   </div>
+   <section id="adminSectionOverview" class="admin-dashboard-section">
   <div class="admin-data-card"><h4>Activités récentes</h4><div id="adminRecentActivity" class="admin-table-wrap"><p class="admin-loading">Chargement des données…</p></div></div>
  </section>
  <section id="adminSectionDeposits" class="admin-dashboard-section hidden">
@@ -1288,6 +1329,8 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
  <section id="adminSectionOperations" class="admin-dashboard-section hidden">
   <div class="admin-data-card"><h4>Historique des opérations</h4><div id="adminOperationTable" class="admin-table-wrap"></div></div>
  </section>
+  </div>
+ </div>
  <p class="admin-readonly-note">Mode consultation : les paiements et les retraits ne peuvent pas être modifiés depuis ce tableau de bord.</p>
  <button type="button" class="primary admin-logout" onclick="adminSignOut()">SE DÉCONNECTER</button>
 </div>
@@ -1372,12 +1415,22 @@ function adminRenderTable(targetId,rows,columns,emptyMessage){
  out+='</tbody></table>';
  target.innerHTML=out;
 }
+function adminToggleMenu(){
+ const menu=document.getElementById("adminSidebar");
+ const button=document.querySelector(".admin-mobile-menu-button");
+ if(!menu||!button)return;
+ const open=menu.classList.toggle("mobile-open");
+ button.setAttribute("aria-expanded",String(open));
+}
 function adminShowSection(name,button){
  document.querySelectorAll(".admin-dashboard-section").forEach(el=>el.classList.add("hidden"));
  const section=document.getElementById("adminSection"+name.charAt(0).toUpperCase()+name.slice(1));
  if(section)section.classList.remove("hidden");
- document.querySelectorAll(".admin-dashboard-tabs button").forEach(el=>el.classList.remove("active"));
- if(button)button.classList.add("active");
+ document.querySelectorAll(".admin-sidebar-nav button").forEach(el=>el.classList.toggle("active",el.dataset.adminSection===name));
+ const menu=document.getElementById("adminSidebar");
+ const toggle=document.querySelector(".admin-mobile-menu-button");
+ if(menu)menu.classList.remove("mobile-open");
+ if(toggle)toggle.setAttribute("aria-expanded","false");
 }
 async function adminLoadDashboard(){
  const errorBox=document.getElementById("adminDashboardError");
