@@ -1144,6 +1144,25 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 .network-mtn[aria-pressed="true"]{box-shadow:0 0 0 5px #ffd52b!important}
 .network-moov[aria-pressed="true"]{box-shadow:0 0 0 5px #ff780c!important}
 .network-celtiis[aria-pressed="true"]{box-shadow:0 0 0 5px #07539a!important}
+
+/* Supprimer le flash bleu de sélection tactile sur les opérateurs */
+.network,
+.network *{
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-touch-callout:none!important;
+  -webkit-user-select:none!important;
+  user-select:none!important;
+}
+.network{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  touch-action:manipulation!important;
+}
+.network:focus{outline:none!important}
+.network[aria-pressed="true"]:focus{
+  outline:4px solid #082b50!important;
+  outline-offset:3px!important;
+}
 </style>
 </head>
 <body>
