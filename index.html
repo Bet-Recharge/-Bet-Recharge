@@ -1208,12 +1208,19 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 <div class="admin-brand">BET-RECHARGE</div>
 <h2>Se connecter</h2>
 <div class="admin-subtitle">Accès réservé à l'administration</div>
-<form onsubmit="adminLoginPreview(event)">
-<div class="field"><label>Identifiant administrateur</label><input autocomplete="username" placeholder="Entrer votre identifiant" required></div>
-<div class="field"><label>Mot de passe</label><input type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required></div>
-<button class="primary" type="submit">SE CONNECTER</button>
+<form id="adminLoginForm" onsubmit="adminLoginPreview(event)">
+<div class="field"><label>Adresse e-mail administrateur</label><input id="adminEmail" type="email" autocomplete="username" value="betrecharge.admin@gmail.com" required></div>
+<div class="field"><label>Mot de passe</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required></div>
+<button class="primary" id="adminLoginSubmit" type="submit">SE CONNECTER</button>
+<div id="adminLoginError" class="notice" role="alert"></div>
 </form>
-<div class="admin-preview-note">Aperçu du design uniquement</div>
+<div id="adminAuthenticated" class="hidden" style="text-align:left">
+ <div class="notice show" style="background:#e0f5e5;border-color:#b9dfc5;color:#176b39">Connexion administrateur réussie.</div>
+ <h3 style="color:#20232b;margin:20px 0 8px">Espace administrateur</h3>
+ <p style="font-size:13px;line-height:1.5;color:#667085">Votre compte est authentifié. Les modules de gestion seront ajoutés ici lors de la prochaine étape.</p>
+ <button type="button" class="primary" onclick="adminSignOut()">SE DÉCONNECTER</button>
+</div>
+<div id="adminPreviewNote" class="admin-preview-note">Connexion sécurisée par Supabase</div>
 <button type="button" class="admin-back" onclick="closePanel()">← Retour à l'accueil</button>
 </div>
 </section>
@@ -1238,7 +1245,33 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 </aside>
 </div>
 <div class="install-welcome" id="installWelcome" role="dialog" aria-modal="true" aria-labelledby="installWelcomeTitle"><div class="install-welcome-card"><div class="install-welcome-icon" aria-hidden="true">📲</div><h2 id="installWelcomeTitle">Installer BET-RECHARGE ?</h2><p>Ajoutez l’application du site sur votre téléphone pour y accéder facilement depuis votre écran d’accueil.</p><div class="install-welcome-actions"><button type="button" class="install-welcome-yes" onclick="acceptSiteInstall()">Installer</button><button type="button" class="install-welcome-later" onclick="dismissSiteInstall()">Plus tard</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
+
+const ADMIN_EMAIL = "betrecharge.admin@gmail.com";
+const ADMIN_SUPABASE = window.supabase.createClient(
+ "https://ajbjdzikgeeazhehmfde.supabase.co",
+ "sb_publishable_T2TrhyFpFy2Hf7QsaAbglg_hPXMiKHR",
+ { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+);
+function showAdminAuthenticated(user){
+ const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL;
+ document.getElementById("adminLoginForm").classList.toggle("hidden",allowed);
+ document.getElementById("adminAuthenticated").classList.toggle("hidden",!allowed);
+ document.getElementById("adminPreviewNote").classList.toggle("hidden",allowed);
+ if(allowed){document.getElementById("adminLoginError").classList.remove("show");document.getElementById("adminPassword").value="";}
+}
+async function initAdminAuth(){
+ try{
+  const {data,error}=await ADMIN_SUPABASE.auth.getUser();
+  if(error)throw error;
+  if(data?.user){
+   if(String(data.user.email||"").toLowerCase()===ADMIN_EMAIL)showAdminAuthenticated(data.user);
+   else await ADMIN_SUPABASE.auth.signOut();
+  }
+ }catch(error){console.warn("Vérification de session administrateur:",error.message);}
+}
+initAdminAuth();
 
 function toggleTheme(){
  const night=document.body.classList.toggle('theme-night');
@@ -1461,7 +1494,34 @@ async function installSiteApp(){
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 }
-function adminLoginPreview(e){e.preventDefault();alert('La connexion administrateur sera activée après configuration de l’authentification sécurisée.');}
+async function adminLoginPreview(e){
+ e.preventDefault();
+ const form=e.currentTarget,button=document.getElementById("adminLoginSubmit"),errorBox=document.getElementById("adminLoginError");
+ const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+ const password=document.getElementById("adminPassword").value;
+ errorBox.classList.remove("show");errorBox.textContent="";
+ if(email!==ADMIN_EMAIL){errorBox.textContent="Cette adresse e-mail n’est pas autorisée pour l’administration.";errorBox.classList.add("show");return;}
+ button.disabled=true;button.textContent="CONNEXION…";
+ try{
+  const {data,error}=await ADMIN_SUPABASE.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(String(data.user?.email||"").toLowerCase()!==ADMIN_EMAIL){
+   await ADMIN_SUPABASE.auth.signOut();
+   throw new Error("Ce compte n’est pas autorisé à accéder à l’administration.");
+  }
+  showAdminAuthenticated(data.user);
+ }catch(err){
+  errorBox.textContent=err.message==="Invalid login credentials"?"Adresse e-mail ou mot de passe incorrect.":(err.message||"Connexion impossible. Réessayez.");
+  errorBox.classList.add("show");
+ }finally{button.disabled=false;button.textContent="SE CONNECTER";}
+}
+async function adminSignOut(){
+ const {error}=await ADMIN_SUPABASE.auth.signOut();
+ if(error){alert("La déconnexion n’a pas abouti. Réessayez.");return;}
+ document.getElementById("adminLoginForm").reset();
+ document.getElementById("adminEmail").value=ADMIN_EMAIL;
+ showAdminAuthenticated(null);
+}
 
 
 </script></body></html>
