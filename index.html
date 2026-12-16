@@ -1885,6 +1885,19 @@ async function followDeposit(){
 function closeDepositStatus(){
  const failedTitle=document.getElementById('depositFailedTitle')?.textContent?.trim();
  document.getElementById('depositStatus').classList.add('hidden');
+ if(activeDeposit){
+  const pending=activeDeposit;
+  activeDeposit=null;
+  if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+  depositStartedAt=0;
+  depositTimeoutShown=false;
+  const form=document.getElementById('depositXbetId')?.form;
+  if(form)form.reset();
+  document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  document.getElementById('depNet').value='MTN';
+  setTimeout(()=>pollDetachedDeposit(pending.reference,pending.token),5000);
+  return;
+ }
  if(failedTitle==='PAIEMENT NON CONFIRMÉ'){
   const form=document.getElementById('depositXbetId')?.form;
   if(form)form.reset();
@@ -1948,11 +1961,13 @@ async function checkDepositStatus(reference,token,manual=false){
    return;
   }
   if(result.status==='not_found'||result.status==='rejected'){
-   document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
-   document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
-   showDepositStatus('failed');
-   activeDeposit=null;
-   if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+   if(activeDeposit&&activeDeposit.reference===reference){
+    document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
+    document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
+    showDepositStatus('failed');
+    activeDeposit=null;
+    if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+   }
    return;
   }
  }catch(_e){
