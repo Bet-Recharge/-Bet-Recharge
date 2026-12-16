@@ -1866,6 +1866,8 @@ function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>
 let activeDeposit = null;
 let depositPollTimer = null;
 let depositPollBusy = false;
+let depositStartedAt = 0;
+let depositTimedOut = false;
 function showDepositStatus(state){
  const box=document.getElementById('depositStatus');if(!box)return;
  box.classList.remove('hidden');
@@ -1909,7 +1911,7 @@ async function checkDepositStatus(reference,token,manual=false){
    if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
    return;
   }
-  if(result.status==='rejected'){
+  if(result.status==='not_found'||result.status==='rejected'){
    document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
    document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
    showDepositStatus('failed');
