@@ -1882,8 +1882,41 @@ async function followDeposit(){
  await checkDepositStatus(activeDeposit.reference,activeDeposit.token,true);
 }
 function closeDepositStatus(){
- // Fermer uniquement la fenêtre : le suivi serveur continue jusqu'au statut final.
+ const failedTitle=document.getElementById('depositFailedTitle')?.textContent?.trim();
  document.getElementById('depositStatus').classList.add('hidden');
+ if(failedTitle==='PAIEMENT NON CONFIRMÉ'){
+  const form=document.getElementById('depositXbetId')?.form;
+  if(form)form.reset();
+  document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  document.getElementById('depNet').value='MTN';
+ }
+}
+async function pollDetachedDeposit(reference,token){
+ try{
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-feexpay-payment',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({action:'verify',reference,token})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(result.status==='approved'){
+   const form=document.getElementById('depositXbetId')?.form;
+   const formEmpty=!!form&&![...new FormData(form).values()].some(value=>String(value).trim());
+   const modalHidden=document.getElementById('depositStatus')?.classList.contains('hidden');
+   if(!activeDeposit&&formEmpty&&modalHidden){
+    if(result.credit_status==='success'){
+     document.getElementById('depositSuccessText').textContent='Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.';
+     showDepositStatus('success');
+    }else{
+     document.getElementById('depositFailedTitle').textContent='VÉRIFICATION NÉCESSAIRE';
+     document.getElementById('depositFailedText').textContent='Votre paiement a été reçu, mais le crédit 1XBET n’est pas encore confirmé. Ne recommencez pas le dépôt. Contactez notre support.';
+     showDepositStatus('failed');
+    }
+   }
+   return;
+  }
+  if(result.status==='not_found'||result.status==='rejected')return;
+ }catch(_e){}
+ setTimeout(()=>pollDetachedDeposit(reference,token),5000);
 }
 async function checkDepositStatus(reference,token,manual=false){
  if(depositPollBusy)return;
@@ -1928,13 +1961,19 @@ async function checkDepositStatus(reference,token,manual=false){
   if(manual&&follow)follow.disabled=false;
  }
  if(activeDeposit){
-  // Après 30 secondes sans confirmation, informer le client sans créer d'alerte admin.
-  // Le suivi reste actif et le dépôt reste verrouillé pour éviter un doublon si le statut arrive en retard.
+  // À 30 secondes, libérer le formulaire pour une nouvelle demande.
+  // L'ancienne transaction continue d'être vérifiée en arrière-plan afin de créditer
+  // le client si FeeXPay confirme le paiement avec retard.
   if(!depositTimeoutShown && depositStartedAt && Date.now()-depositStartedAt>=30000){
    depositTimeoutShown=true;
    document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
    document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
    showDepositStatus('failed');
+   activeDeposit=null;
+   depositStartedAt=0;
+   if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+   setTimeout(()=>pollDetachedDeposit(reference,token),5000);
+   return;
   }
   depositPollTimer=setTimeout(()=>checkDepositStatus(reference,token),5000);
  }
