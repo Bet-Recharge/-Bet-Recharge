@@ -1918,9 +1918,6 @@ async function checkDepositStatus(reference,token,manual=false){
    document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
    showDepositStatus('failed');
    activeDeposit=null;
-   const depositForm=document.getElementById('depositXbetId')?.form;if(depositForm)depositForm.reset();
-   document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
-   document.getElementById('depNet').value='MTN';
    if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
    return;
   }
