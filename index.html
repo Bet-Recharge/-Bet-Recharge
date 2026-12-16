@@ -1197,8 +1197,9 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 }
 
 /* Fenêtre de suivi des dépôts : aucun message technique du prestataire */
-.deposit-status{margin:18px 0 4px;padding:0;border:0;background:transparent}
-.deposit-status-view{padding:26px 20px 24px;border:1px solid #cfe0f5;border-radius:22px;background:#f4f9ff;text-align:center;box-shadow:0 10px 28px rgba(25,75,135,.10)}
+.deposit-status{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;margin:0;padding:20px;background:rgba(9,22,40,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.deposit-status.hidden{display:none!important}
+.deposit-status-view{position:relative;width:min(100%,420px);max-height:min(82dvh,580px);overflow-y:auto;padding:58px 20px 24px;border:1px solid #cfe0f5;border-radius:22px;background:#f4f9ff;text-align:center;box-shadow:0 18px 55px rgba(8,25,48,.28)}
 .deposit-status-view h3{margin:13px 0 9px;font-size:19px;font-weight:900;letter-spacing:.35px;color:#17477d}
 .deposit-status-view p{margin:0 auto 20px;max-width:390px;font-size:14px;line-height:1.55;color:#52657d}
 .status-symbol{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900}
@@ -1211,10 +1212,10 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 #depositSuccess.deposit-status-view h3{color:#168044}
 #depositSuccess .status-button{background:#168a45;box-shadow:0 5px 13px rgba(22,138,69,.18)}
 #depositFailedCredit.deposit-status-view{background:#fff8f3;border-color:#f2d3c1}
-/* Bouton X pour fermer la fenêtre de vérification du dépôt */
-#depositFailedCredit.deposit-status-view{position:relative;padding-top:54px!important}
-#depositFailedCredit .deposit-status-close{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:#f1e2da;color:#7a3925;font-size:27px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 7px rgba(0,0,0,.12)}
-#depositFailedCredit .deposit-status-close:focus-visible{outline:3px solid #5aa9f5;outline-offset:2px}
+/* Bouton X commun à toutes les fenêtres de statut */
+.deposit-status-close{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:#e8eef6;color:#29415f;font-size:27px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.deposit-status-close:focus-visible{outline:3px solid #5aa9f5;outline-offset:2px}
+#depositFailedCredit .deposit-status-close{background:#f1e2da;color:#7a3925}
 @keyframes depositSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.status-loading{animation:none;border-top-color:#55a8f5}}
 
@@ -1369,11 +1370,13 @@ body.panel-open #withdraw.panel.active form{
 <button class="primary" type="submit">Payer &amp; recharger</button>
 <div id="depositStatus" class="deposit-status hidden" aria-live="polite">
  <div id="depositPending" class="deposit-status-view hidden">
+  <button type="button" class="deposit-status-close" onclick="closeDepositStatus()" aria-label="Fermer la fenêtre">×</button>
   <div class="status-symbol status-loading" aria-hidden="true"></div>
-  <h3>PAIEMENT EN COURS</h3><p>Veuillez confirmer le paiement sur votre téléphone. La confirmation sera affichée automatiquement.</p>
-  <button id="depositFollowButton" type="button" class="status-button" onclick="followDeposit()">Suivi du paiement</button>
+  <h3>PAIEMENT ENCOURS</h3><p>Veuillez confirmer le paiement sur l'écran de votre téléphone.</p>
+  <button id="depositFollowButton" type="button" class="status-button" onclick="followDeposit()">Suivi</button>
  </div>
  <div id="depositSuccess" class="deposit-status-view hidden">
+  <button type="button" class="deposit-status-close" onclick="closeDepositStatus()" aria-label="Fermer la fenêtre">×</button>
   <div class="status-symbol status-check" aria-hidden="true">✓</div>
   <h3>PAIEMENT CONFIRMÉ</h3><p id="depositSuccessText">Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.</p>
   <button type="button" class="status-button" onclick="closeDepositStatus()">Fermer</button>
@@ -1875,7 +1878,7 @@ async function followDeposit(){
  await checkDepositStatus(activeDeposit.reference,activeDeposit.token);
 }
 function closeDepositStatus(){
- if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+ // Fermer uniquement la fenêtre : le suivi serveur continue jusqu'au statut final.
  document.getElementById('depositStatus').classList.add('hidden');
 }
 async function checkDepositStatus(reference,token){
