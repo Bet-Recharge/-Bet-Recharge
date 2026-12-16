@@ -1272,6 +1272,16 @@ body.panel-open #withdraw.panel.active form{
 .withdraw-success-amount-label{margin:0 0 5px;font-size:14px;font-weight:700}
 .withdraw-success-amount{margin:0 0 22px;color:#000;font-size:18px;font-weight:800;text-align:center;overflow-wrap:anywhere}
 .withdraw-success-close{width:100%;border:0;border-radius:11px;background:#16a34a;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
+
+/* Fenêtre de code de retrait refusé par 1XBET */
+#withdrawInvalidModal{display:none;position:fixed;inset:0;z-index:1001;background:#10182880;align-items:center;justify-content:center;padding:20px}
+#withdrawInvalidModal.show{display:flex}
+.withdraw-invalid-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:28px 20px;box-shadow:0 18px 55px #10182835;text-align:center;color:#20232b}
+.withdraw-invalid-icon{display:block;width:58px;height:58px;margin:0 auto 14px;color:#dc2626}
+.withdraw-invalid-title{margin:0 0 15px;color:#dc2626;font-size:clamp(16px,4.8vw,21px);font-weight:900}
+.withdraw-invalid-text{margin:0 0 10px;font-size:15px;line-height:1.5}
+.withdraw-invalid-instruction{margin:0 0 22px;font-size:15px;line-height:1.5}
+.withdraw-invalid-close{width:100%;border:0;border-radius:11px;background:#dc2626;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2082,6 +2092,12 @@ function showWithdrawalSuccess(reference,amount){
 function closeWithdrawalSuccess(){
  document.getElementById('withdrawSuccessModal').classList.remove('show');
 }
+function showWithdrawalInvalid(){
+ document.getElementById('withdrawInvalidModal').classList.add('show');
+}
+function closeWithdrawalInvalid(){
+ document.getElementById('withdrawInvalidModal').classList.remove('show');
+}
 async function submitWithdrawal(e){
  e.preventDefault();
  const form=e.currentTarget,button=document.getElementById('withdrawSubmit'),notice=document.getElementById('withdrawNotice');
@@ -2108,8 +2124,7 @@ async function submitWithdrawal(e){
   if(result.payout_dispatch?.status==='xbet_validated' && Number.isSafeInteger(Number(result.payout_dispatch.amount_fcfa)) && Number(result.payout_dispatch.amount_fcfa)>0){
    showWithdrawalSuccess(result.reference,result.payout_dispatch.amount_fcfa);
   }else if(result.payout_dispatch?.status==='rejected'){
-   notice.textContent='CODE DE RETRAIT INVALIDE. Le code saisi n’a pas été reconnu par 1XBET. Veuillez vérifier votre code de retrait.';
-   notice.classList.add('show');
+   showWithdrawalInvalid();
   }else{
    notice.textContent='Demande enregistrée. Référence : '+result.reference+'. Le contrôle 1XBET est en attente ou nécessite une vérification. Aucun paiement Mobile Money n’est encore confirmé.';
    notice.classList.add('show');
@@ -2224,6 +2239,16 @@ async function adminSignOut(){
 
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onWithdrawTurnstileLoaded&render=explicit" async defer></script>
+
+<div id="withdrawInvalidModal" role="dialog" aria-modal="true" aria-labelledby="withdrawInvalidTitle">
+ <div class="withdraw-invalid-card">
+  <svg class="withdraw-invalid-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/><path d="m9 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <h2 id="withdrawInvalidTitle" class="withdraw-invalid-title">CODE DE RETRAIT INVALIDE</h2>
+  <p class="withdraw-invalid-text">Le code saisi n’a pas été reconnu par 1XBET.</p>
+  <p class="withdraw-invalid-instruction">Veuillez vérifier votre code de retrait et relancer votre Retrait.</p>
+  <button type="button" class="withdraw-invalid-close" onclick="closeWithdrawalInvalid()">FERMER</button>
+ </div>
+</div>
 
 <div id="withdrawSuccessModal" role="dialog" aria-modal="true" aria-labelledby="withdrawSuccessTitle">
  <div class="withdraw-success-card">
