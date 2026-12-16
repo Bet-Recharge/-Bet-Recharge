@@ -1716,9 +1716,39 @@ function toggleTheme(){
 function openMenu(){document.getElementById('mainMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('open')}
 function closeMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('open')}
 function navigateMenu(page){closeMenu();if(page==='home'){closePanel();return}const ids={deposit:'deposit',withdraw:'withdraw',history:'history',support:'support',about:'about',login:'adminLogin'};openPanel(ids[page]||'homePage')}
+function clearPanelInputs(id){
+ if(id==='deposit'){
+  const form=document.getElementById('depositXbetId')?.form;if(form)form.reset();
+  document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  const network=document.getElementById('depNet');if(network)network.value='MTN';
+ }
+ if(id==='withdraw'){
+  const form=document.getElementById('withdrawForm');if(form)form.reset();
+  const network=document.getElementById('wdNet');if(network)network.value='MTN';
+  document.querySelectorAll('#withdraw .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  const token=document.getElementById('wdTurnstileToken');if(token)token.value='';
+  if(window.turnstile&&withdrawTurnstileWidget!==null)window.turnstile.reset(withdrawTurnstileWidget);
+ }
+ if(id==='history'){
+  const input=document.getElementById('historyIdInput');if(input)input.value='';
+  const requested=document.getElementById('historyRequestedId');if(requested)requested.textContent='';
+  document.getElementById('historyResultsPage')?.classList.add('hidden');
+  document.getElementById('historyLookupPage')?.classList.remove('hidden');
+ }
+ if(id==='adminLogin'){
+  const form=document.getElementById('adminLoginForm');if(form)form.reset();
+  const email=document.getElementById('adminEmail');if(email)email.value=ADMIN_EMAIL;
+  const password=document.getElementById('adminPassword');if(password)password.value='';
+  const error=document.getElementById('adminLoginError');if(error){error.textContent='';error.classList.remove('show');}
+ }
+}
+let lastRenderedPanelId=null;
 function renderPanelFromHistory(){
  const id=decodeURIComponent(location.hash.slice(1));
  const panel=id&&document.getElementById(id);
+ const nextPanelId=panel?panel.id:null;
+ if(lastRenderedPanelId&&lastRenderedPanelId!==nextPanelId)clearPanelInputs(lastRenderedPanelId);
+ lastRenderedPanelId=nextPanelId;
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',!!panel&&p===panel));
  document.body.classList.toggle('panel-open',!!panel);
  document.body.classList.toggle('footer-visible',!!panel&&!['deposit','withdraw','history','adminLogin'].includes(id));
@@ -1765,11 +1795,14 @@ function consultHistory(e){
  document.getElementById('historyRequestedId').textContent=id;
  document.getElementById('historyLookupPage').classList.add('hidden');
  document.getElementById('historyResultsPage').classList.remove('hidden');
+ input.value='';
  document.getElementById('historyResultsPage').scrollIntoView({block:'start'});
 }
 function backToHistoryLookup(){
  document.getElementById('historyResultsPage').classList.add('hidden');
  document.getElementById('historyLookupPage').classList.remove('hidden');
+ document.getElementById('historyRequestedId').textContent='';
+ document.getElementById('historyIdInput').value='';
 }
 
 function showOperationSteps(type){
@@ -1822,6 +1855,9 @@ async function checkDepositStatus(reference,token){
     showDepositStatus('failed');
    }
    activeDeposit=null;
+   const depositForm=document.getElementById('depositXbetId')?.form;if(depositForm)depositForm.reset();
+   document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+   document.getElementById('depNet').value='MTN';
    if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
    return;
   }
@@ -1829,6 +1865,9 @@ async function checkDepositStatus(reference,token){
    document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Si vous avez été débité, ne recommencez pas et contactez notre support.';
    showDepositStatus('failed');
    activeDeposit=null;
+   const depositForm=document.getElementById('depositXbetId')?.form;if(depositForm)depositForm.reset();
+   document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+   document.getElementById('depNet').value='MTN';
    if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
    return;
   }
@@ -2004,6 +2043,7 @@ async function adminLoginPreview(e){
  const form=e.currentTarget,button=document.getElementById("adminLoginSubmit"),errorBox=document.getElementById("adminLoginError");
  const email=document.getElementById("adminEmail").value.trim().toLowerCase();
  const password=document.getElementById("adminPassword").value;
+ document.getElementById("adminPassword").value="";
  errorBox.classList.remove("show");errorBox.textContent="";
  if(email!==ADMIN_EMAIL){errorBox.textContent="Cette adresse e-mail n’est pas autorisée pour l’administration.";errorBox.classList.add("show");return;}
  button.disabled=true;button.textContent="CONNEXION…";
