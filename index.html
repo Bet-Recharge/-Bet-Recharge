@@ -1867,6 +1867,8 @@ function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>
 let activeDeposit = null;
 let depositPollTimer = null;
 let depositPollBusy = false;
+let depositStartedAt = 0;
+let depositTimeoutShown = false;
 function showDepositStatus(state){
  const box=document.getElementById('depositStatus');if(!box)return;
  box.classList.remove('hidden');
@@ -1928,8 +1930,14 @@ async function checkDepositStatus(reference,token,manual=false){
   if(manual&&follow)follow.disabled=false;
  }
  if(activeDeposit){
-  // Garder « PAIEMENT EN COURS » après 30 secondes tant que FeeXPay n'a pas donné de statut final.
-  // Le suivi continue automatiquement toutes les 5 secondes.
+  // Après 30 secondes sans confirmation, informer le client sans créer d'alerte admin.
+  // Le suivi reste actif et le dépôt reste verrouillé pour éviter un doublon si le statut arrive en retard.
+  if(!depositTimeoutShown && depositStartedAt && Date.now()-depositStartedAt>=30000){
+   depositTimeoutShown=true;
+   document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
+   document.getElementById('depositFailedText').textContent='FeeXPay n’a pas confirmé votre paiement. Si vous avez été débité, contactez notre support.';
+   showDepositStatus('failed');
+  }
   depositPollTimer=setTimeout(()=>checkDepositStatus(reference,token),5000);
  }
 }
@@ -1966,6 +1974,8 @@ async function submitDeposit(e){
    return;
   }
   activeDeposit={reference:result.reference,token:result.token};
+  depositStartedAt=Date.now();
+  depositTimeoutShown=false;
   await checkDepositStatus(result.reference,result.token);
  }catch(_e){
   document.getElementById('depositFailedText').textContent='Connexion momentanément indisponible. Si vous avez été débité, ne recommencez pas le dépôt et contactez notre support.';
