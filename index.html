@@ -2107,7 +2107,7 @@ async function submitWithdrawal(e){
   if(!response.ok||result.ok!==true)throw new Error(result.error||'Impossible d’enregistrer la demande. Réessayez plus tard.');
   if(result.payout_dispatch?.status==='xbet_validated' && Number.isSafeInteger(Number(result.payout_dispatch.amount_fcfa)) && Number(result.payout_dispatch.amount_fcfa)>0){
    showWithdrawalSuccess(result.reference,result.payout_dispatch.amount_fcfa);
-  }else if(result.payout_dispatch?.status==='rejected' && result.payout_dispatch.error_code==='WITHDRAWAL_CODE_NOT_FOUND'){
+  }else if(result.payout_dispatch?.status==='rejected'){
    notice.textContent='CODE DE RETRAIT INVALIDE. Le code saisi n’a pas été reconnu par 1XBET. Veuillez vérifier votre code de retrait.';
    notice.classList.add('show');
   }else{
