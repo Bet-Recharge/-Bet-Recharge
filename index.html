@@ -1909,7 +1909,7 @@ async function pollDetachedDeposit(reference,token){
      showDepositStatus('success');
     }else{
      document.getElementById('depositFailedTitle').textContent='VÉRIFICATION NÉCESSAIRE';
-     document.getElementById('depositFailedText').textContent='Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
+     document.getElementById('depositFailedText').textContent='Votre paiement est confirmé, mais ID-1XBET est invalide et n’a pas été crédité.\nContactez notre support.';
      showDepositStatus('failed');
     }
    }
@@ -1937,7 +1937,7 @@ async function checkDepositStatus(reference,token,manual=false){
     showDepositStatus('success');
    }else{
     document.getElementById('depositFailedTitle').textContent='VÉRIFICATION NÉCESSAIRE';
-    document.getElementById('depositFailedText').textContent='Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
+    document.getElementById('depositFailedText').textContent='Votre paiement est confirmé, mais ID-1XBET est invalide et n’a pas été crédité.\nContactez notre support.';
     showDepositStatus('failed');
    }
    activeDeposit=null;
