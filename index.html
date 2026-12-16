@@ -1259,6 +1259,19 @@ body.panel-open #withdraw.panel.active form{
   }
 }
 
+
+/* Fenêtre de confirmation du retrait validé par 1XBET */
+#withdrawSuccessModal{display:none;position:fixed;inset:0;z-index:1000;background:#10182880;align-items:center;justify-content:center;padding:20px}
+#withdrawSuccessModal.show{display:flex}
+.withdraw-success-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:25px 20px;box-shadow:0 18px 55px #10182835;text-align:center;color:#20232b}
+.withdraw-success-icon{display:block;width:54px;height:54px;margin:0 auto 10px;color:#16a34a}
+.withdraw-success-title{margin:0 0 15px;color:#16a34a;font-size:21px;font-weight:800}
+.withdraw-success-code{margin:0 0 8px;font-size:clamp(11px,3.5vw,14px);font-weight:800;white-space:nowrap}
+.withdraw-success-progress{margin:0 0 20px;color:#888;font-size:9px;font-weight:400}
+.withdraw-success-reference{margin:0 0 18px;text-align:left;font-size:13px;overflow-wrap:anywhere;line-height:1.5}
+.withdraw-success-amount-label{margin:0 0 5px;font-size:14px;font-weight:700}
+.withdraw-success-amount{margin:0 0 22px;color:#000;font-size:18px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.withdraw-success-close{width:100%;border:0;border-radius:11px;background:#16a34a;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2060,6 +2073,15 @@ function onWithdrawTurnstileLoaded(){
   }
  });
 }
+function showWithdrawalSuccess(reference,amount){
+ const modal=document.getElementById('withdrawSuccessModal');
+ document.getElementById('withdrawSuccessReference').textContent=reference;
+ document.getElementById('withdrawSuccessAmount').textContent=Number(amount).toLocaleString('fr-FR')+' FCFA';
+ modal.classList.add('show');
+}
+function closeWithdrawalSuccess(){
+ document.getElementById('withdrawSuccessModal').classList.remove('show');
+}
 async function submitWithdrawal(e){
  e.preventDefault();
  const form=e.currentTarget,button=document.getElementById('withdrawSubmit'),notice=document.getElementById('withdrawNotice');
@@ -2083,8 +2105,13 @@ async function submitWithdrawal(e){
   });
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.ok!==true)throw new Error(result.error||'Impossible d’enregistrer la demande. Réessayez plus tard.');
-  notice.textContent='Demande enregistrée. Référence : '+result.reference+'. Le contrôle 1XBET et la validation du paiement restent à effectuer.';
-  notice.classList.add('show');form.reset();
+  if(result.payout_dispatch?.status==='xbet_validated' && Number.isSafeInteger(Number(result.payout_dispatch.amount_fcfa)) && Number(result.payout_dispatch.amount_fcfa)>0){
+   showWithdrawalSuccess(result.reference,result.payout_dispatch.amount_fcfa);
+  }else{
+   notice.textContent='Demande enregistrée. Référence : '+result.reference+'. Le contrôle 1XBET est en attente ou nécessite une vérification. Aucun paiement Mobile Money n’est encore confirmé.';
+   notice.classList.add('show');
+  }
+  form.reset();
   document.getElementById('wdNet').value='';
   if(window.turnstile&&withdrawTurnstileWidget!==null)window.turnstile.reset(withdrawTurnstileWidget);
   document.getElementById('wdTurnstileToken').value='';
@@ -2194,4 +2221,18 @@ async function adminSignOut(){
 
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onWithdrawTurnstileLoaded&render=explicit" async defer></script>
+
+<div id="withdrawSuccessModal" role="dialog" aria-modal="true" aria-labelledby="withdrawSuccessTitle">
+ <div class="withdraw-success-card">
+  <svg class="withdraw-success-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/><path d="m7.5 12.2 3 3 6.2-6.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 id="withdrawSuccessTitle" class="withdraw-success-title">Retrait validé</h2>
+  <p class="withdraw-success-code">CODE-1XBET VALIDÉ AVEC SUCCÈS.</p>
+  <p class="withdraw-success-progress">Paiement Mobile Money en cours</p>
+  <p class="withdraw-success-reference"><strong>Référence :</strong><br><span id="withdrawSuccessReference"></span></p>
+  <p class="withdraw-success-amount-label">Montant :</p>
+  <p id="withdrawSuccessAmount" class="withdraw-success-amount"></p>
+  <button type="button" class="withdraw-success-close" onclick="closeWithdrawalSuccess()">FERMER</button>
+ </div>
+</div>
+
 </body></html>
