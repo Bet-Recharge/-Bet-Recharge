@@ -1935,7 +1935,7 @@ async function checkDepositStatus(reference,token,manual=false){
   if(!depositTimeoutShown && depositStartedAt && Date.now()-depositStartedAt>=30000){
    depositTimeoutShown=true;
    document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
-   document.getElementById('depositFailedText').textContent='FeeXPay n’a pas confirmé votre paiement. Si vous avez été débité, contactez notre support.';
+   document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
    showDepositStatus('failed');
   }
   depositPollTimer=setTimeout(()=>checkDepositStatus(reference,token),5000);
