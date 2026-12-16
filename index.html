@@ -1381,8 +1381,8 @@ body.panel-open #withdraw.panel.active form{
  <div id="depositFailedCredit" class="deposit-status-view hidden">
   <button type="button" class="deposit-status-close" onclick="closeDepositStatus()" aria-label="Fermer la fenêtre">×</button>
   <div class="status-symbol status-cross" aria-hidden="true">!</div>
-  <h3>VÉRIFICATION NÉCESSAIRE</h3><p id="depositFailedText">Le paiement est reçu, mais le crédit 1XBET n'est pas encore confirmé. Ne recommencez pas le dépôt.</p>
-  <button type="button" class="status-button" onclick="openSupportWhatsApp()">Contacter le support</button>
+  <h3 id="depositFailedTitle">PAIEMENT NON CONFIRMÉ</h3><p id="depositFailedText">Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.</p>
+  <button type="button" class="status-button" onclick="closeDepositStatus()">Fermer</button>
  </div>
 </div></form></section>
 <section id="withdraw" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN RETRAIT</h2><div class="operation-panel-actions"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><button type="button" class="support-shortcut" onclick="openSupportWhatsApp()" aria-label="Contacter le service client" title="Contacter le service client"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="11" width="4" height="8" rx="2"/><rect x="17" y="11" width="4" height="8" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></button></div></div><form id="withdrawForm" onsubmit="submitWithdrawal(event)">
@@ -1894,6 +1894,7 @@ async function checkDepositStatus(reference,token){
     document.getElementById('depositSuccessText').textContent='Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.';
     showDepositStatus('success');
    }else{
+    document.getElementById('depositFailedTitle').textContent='VÉRIFICATION NÉCESSAIRE';
     document.getElementById('depositFailedText').textContent='Votre paiement a été reçu, mais le crédit 1XBET n’est pas encore confirmé. Ne recommencez pas le dépôt. Contactez notre support.';
     showDepositStatus('failed');
    }
@@ -1905,7 +1906,8 @@ async function checkDepositStatus(reference,token){
    return;
   }
   if(result.status==='rejected'){
-   document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Si vous avez été débité, ne recommencez pas et contactez notre support.';
+   document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
+   document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
    showDepositStatus('failed');
    activeDeposit=null;
    const depositForm=document.getElementById('depositXbetId')?.form;if(depositForm)depositForm.reset();
