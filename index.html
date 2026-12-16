@@ -1921,8 +1921,8 @@ async function pollDetachedDeposit(reference,token){
      document.getElementById('depositSuccessText').textContent='Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.';
      showDepositStatus('success');
     }else{
-     document.getElementById('depositFailedTitle').textContent='VÉRIFICATION NÉCESSAIRE';
-     document.getElementById('depositFailedText').textContent='Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
+     document.getElementById('depositFailedTitle').textContent=result.credit_reason==='invalid_player_id'?'ID-1XBET INVALIDE':'VÉRIFICATION NÉCESSAIRE';
+     document.getElementById('depositFailedText').textContent=result.credit_reason==='invalid_player_id'?'Votre paiement a bien été confirmé, mais le crédit n’a pas pu être effectué car l’ID-1XBET renseigné est incorrect ou invalide.\n\nContacter notre support.':'Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
      showDepositStatus('failed');
     }
    }
@@ -1949,8 +1949,8 @@ async function checkDepositStatus(reference,token,manual=false){
     document.getElementById('depositSuccessText').textContent='Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.';
     showDepositStatus('success');
    }else{
-    document.getElementById('depositFailedTitle').textContent='VÉRIFICATION NÉCESSAIRE';
-    document.getElementById('depositFailedText').textContent='Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
+    document.getElementById('depositFailedTitle').textContent=result.credit_reason==='invalid_player_id'?'ID-1XBET INVALIDE':'VÉRIFICATION NÉCESSAIRE';
+    document.getElementById('depositFailedText').textContent=result.credit_reason==='invalid_player_id'?'Votre paiement a bien été confirmé, mais le crédit n’a pas pu être effectué car l’ID-1XBET renseigné est incorrect ou invalide.\n\nContacter notre support.':'Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
     showDepositStatus('failed');
    }
    activeDeposit=null;
