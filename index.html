@@ -1213,6 +1213,44 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 #depositFailedCredit.deposit-status-view{background:#fff8f3;border-color:#f2d3c1}
 @keyframes depositSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.status-loading{animation:none;border-top-color:#55a8f5}}
+
+/* Correctif final : les formulaires Dépôt et Retrait s'ouvrent en plein écran,
+   indépendamment de leur position dans le contenu de la page d'accueil. */
+body.panel-open #deposit.panel.active,
+body.panel-open #withdraw.panel.active{
+  display:block!important;
+  position:fixed!important;
+  inset:0 auto 0 50%!important;
+  transform:translateX(-50%)!important;
+  width:min(720px,100%)!important;
+  max-width:720px!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  border-radius:0!important;
+  z-index:50!important;
+  box-shadow:0 0 0 100vmax #f5f6f8!important;
+}
+body.panel-open #deposit.panel.active form,
+body.panel-open #withdraw.panel.active form{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+}
+@media(max-width:600px){
+  body.panel-open #deposit.panel.active,
+  body.panel-open #withdraw.panel.active{
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+}
+
 </style>
 </head>
 <body>
