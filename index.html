@@ -1658,7 +1658,7 @@ async function adminLoadDashboard(){
    ADMIN_SUPABASE.from("profiles").select("client_id,full_name,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("operations").select("operation_type,amount,currency,payment_method,reference,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_deposit_requests").select("payment_reference,player_id,amount_fcfa,confirmed_amount_fcfa,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
-   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,customer_name,status,momo_transfer_reference,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,customer_name,status,momo_transfer_reference,created_at",{count:"exact"}).neq("status","rejected").order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference,player_id,amount_fcfa,phone,network,status,credit_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_deposit_requests").select("id",{count:"exact",head:true}).in("status",["processing","review"]),
    ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("id",{count:"exact",head:true}).in("status",["pending","processing","verification_required","review","unknown","xbet_validated"]),
@@ -2107,6 +2107,9 @@ async function submitWithdrawal(e){
   if(!response.ok||result.ok!==true)throw new Error(result.error||'Impossible d’enregistrer la demande. Réessayez plus tard.');
   if(result.payout_dispatch?.status==='xbet_validated' && Number.isSafeInteger(Number(result.payout_dispatch.amount_fcfa)) && Number(result.payout_dispatch.amount_fcfa)>0){
    showWithdrawalSuccess(result.reference,result.payout_dispatch.amount_fcfa);
+  }else if(result.payout_dispatch?.status==='rejected' && result.payout_dispatch.error_code==='WITHDRAWAL_CODE_NOT_FOUND'){
+   notice.textContent='CODE DE RETRAIT INVALIDE. Le code saisi n’a pas été reconnu par 1XBET. Veuillez vérifier votre code de retrait.';
+   notice.classList.add('show');
   }else{
    notice.textContent='Demande enregistrée. Référence : '+result.reference+'. Le contrôle 1XBET est en attente ou nécessite une vérification. Aucun paiement Mobile Money n’est encore confirmé.';
    notice.classList.add('show');
