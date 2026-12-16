@@ -1943,6 +1943,14 @@ async function submitDeposit(e){
    body:JSON.stringify({action:'initiate',amount_fcfa:amount,xbet_id:xbetId,phone,network,idempotency_key:crypto.randomUUID()})
   });
   const result=await response.json().catch(()=>({}));
+  if(result.status==='rejected'){
+   document.getElementById('depositFailedText').textContent='FeeXPay confirme que le paiement n’a pas été effectué. Aucun crédit 1XBET ne sera lancé. Si votre compte a tout de même été débité, contactez notre support.';
+   showDepositStatus('failed');
+   const depositForm=document.getElementById('depositXbetId')?.form;if(depositForm)depositForm.reset();
+   document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+   document.getElementById('depNet').value='MTN';
+   return;
+  }
   if(!response.ok||!result.reference||!result.token){
    document.getElementById('depositFailedText').textContent='Impossible de démarrer le paiement pour le moment. Si vous avez reçu une demande sur votre téléphone ou été débité, contactez le support avant toute nouvelle tentative.';
    showDepositStatus('failed');
