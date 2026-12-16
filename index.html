@@ -1211,6 +1211,10 @@ body.theme-night .how-step-content p{color:#e0eaf6!important}
 #depositSuccess.deposit-status-view h3{color:#168044}
 #depositSuccess .status-button{background:#168a45;box-shadow:0 5px 13px rgba(22,138,69,.18)}
 #depositFailedCredit.deposit-status-view{background:#fff8f3;border-color:#f2d3c1}
+/* Bouton X pour fermer la fenêtre de vérification du dépôt */
+#depositFailedCredit.deposit-status-view{position:relative;padding-top:54px!important}
+#depositFailedCredit .deposit-status-close{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:#f1e2da;color:#7a3925;font-size:27px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 7px rgba(0,0,0,.12)}
+#depositFailedCredit .deposit-status-close:focus-visible{outline:3px solid #5aa9f5;outline-offset:2px}
 @keyframes depositSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.status-loading{animation:none;border-top-color:#55a8f5}}
 
@@ -1375,6 +1379,7 @@ body.panel-open #withdraw.panel.active form{
   <button type="button" class="status-button" onclick="closeDepositStatus()">Fermer</button>
  </div>
  <div id="depositFailedCredit" class="deposit-status-view hidden">
+  <button type="button" class="deposit-status-close" onclick="closeDepositStatus()" aria-label="Fermer la fenêtre">×</button>
   <div class="status-symbol status-cross" aria-hidden="true">!</div>
   <h3>VÉRIFICATION NÉCESSAIRE</h3><p id="depositFailedText">Le paiement est reçu, mais le crédit 1XBET n'est pas encore confirmé. Ne recommencez pas le dépôt.</p>
   <button type="button" class="status-button" onclick="openSupportWhatsApp()">Contacter le support</button>
