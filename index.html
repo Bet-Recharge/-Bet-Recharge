@@ -551,6 +551,10 @@ body.panel-open #adminLogin.admin-login-panel.active{
   align-self:flex-start!important;
 }
 
+/* Les fonctions d'installation web ne doivent pas apparaître dans l'APK Capacitor */
+html.capacitor-native .install-welcome,
+html.capacitor-native #installAppButton{display:none!important}
+
 /* Bouton d'installation de l'application web */
 .install-welcome{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,20,42,.62)}
 .install-welcome.show{display:flex}
@@ -2146,7 +2150,18 @@ function openSupportWhatsApp(){window.open('https://wa.me/2290149674331','_blank
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 
+function isCapacitorNativeApp(){
+ try{
+  return !!(window.Capacitor &&
+   typeof window.Capacitor.isNativePlatform === "function" &&
+   window.Capacitor.isNativePlatform());
+ }catch(_e){return false;}
+}
+if(isCapacitorNativeApp()){
+ document.documentElement.classList.add("capacitor-native");
+}
 function isSiteAppInstalled(){
+ if(isCapacitorNativeApp())return true;
  const displayModes=["standalone","fullscreen","minimal-ui","window-controls-overlay"];
  const launchedAsInstalledApp=displayModes.some(mode=>{
   try{return window.matchMedia("(display-mode: "+mode+")").matches;}catch(_e){return false;}
@@ -2165,7 +2180,10 @@ function dismissSiteInstall(){
  if(modal)modal.classList.remove("show");
 }
 async function acceptSiteInstall(){dismissSiteInstall();await installSiteApp();}
-window.addEventListener("DOMContentLoaded",()=>setTimeout(showSiteInstallWelcome,900));
+window.addEventListener("DOMContentLoaded",()=>{
+ if(isCapacitorNativeApp())return;
+ setTimeout(showSiteInstallWelcome,900);
+});
 let deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", event => {
  event.preventDefault();
