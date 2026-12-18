@@ -1851,7 +1851,6 @@ function clearPanelInputs(id){
  }
  if(id==='adminLogin'){
   const form=document.getElementById('adminLoginForm');if(form)form.reset();
-  const email=document.getElementById('adminEmail');if(email)email.value=ADMIN_EMAIL;
   const password=document.getElementById('adminPassword');if(password)password.value='';
   const error=document.getElementById('adminLoginError');if(error){error.textContent='';error.classList.remove('show');}
  }
