@@ -1317,6 +1317,13 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
 .panel input:focus,.panel select:focus,.panel textarea:focus{outline:none;border-color:#4d78bd;box-shadow:0 0 0 3px #4d78bd20}
 @media(prefers-reduced-motion:reduce){button,[role="button"],a,.main-menu,.panel input,.panel select,.panel textarea{transition:none!important}}
 
+
+.password-input-wrap{position:relative;width:100%}
+.password-input-wrap input{width:100%;padding-right:58px!important;box-sizing:border-box}
+.password-visibility-toggle{position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#687386!important;box-shadow:none!important;cursor:pointer!important;z-index:2!important;touch-action:manipulation}
+.password-visibility-toggle svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.password-visibility-toggle:active{transform:translateY(-50%) scale(.92)!important;background:#e8edf4!important}
+.password-visibility-toggle:focus-visible{outline:2px solid #315b91!important;outline-offset:2px!important}
 </style>
 </head>
 <body>
@@ -1472,7 +1479,7 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
 <div class="admin-subtitle">Accès réservé à l'administration</div>
 <form id="adminLoginForm" onsubmit="adminLoginPreview(event)">
 <div class="field"><label>Adresse e-mail administrateur</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Entrer votre adresse e-mail" required></div>
-<div class="field"><label>Mot de passe</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required></div>
+<div class="field"><label for="adminPassword">Mot de passe</label><div class="password-input-wrap"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required><button class="password-visibility-toggle" type="button" onclick="toggleAdminPasswordVisibility()" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
 <button class="primary" id="adminLoginSubmit" type="submit">SE CONNECTER</button>
 <div id="adminLoginError" class="notice" role="alert"></div>
 </form>
@@ -2293,6 +2300,18 @@ async function adminLoginPreview(e){
   errorBox.textContent=err.message==="Invalid login credentials"?"Adresse e-mail ou mot de passe incorrect.":(err.message||"Connexion impossible. Réessayez.");
   errorBox.classList.add("show");
  }finally{button.disabled=false;button.textContent="SE CONNECTER";}
+}
+
+function toggleAdminPasswordVisibility(){
+ const input=document.getElementById("adminPassword");
+ const button=document.querySelector(".password-visibility-toggle");
+ if(!input||!button)return;
+ const visible=input.type==="password";
+ input.type=visible?"text":"password";
+ button.setAttribute("aria-pressed",String(visible));
+ button.setAttribute("aria-label",visible?"Masquer le mot de passe":"Afficher le mot de passe");
+ button.title=visible?"Masquer le mot de passe":"Afficher le mot de passe";
+ button.innerHTML=visible?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.3 0 2.5-.3 3.6-.8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 }
 async function adminSignOut(){
  const {error}=await ADMIN_SUPABASE.auth.signOut();
