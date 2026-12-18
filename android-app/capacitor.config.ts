@@ -4,6 +4,13 @@ const config: CapacitorConfig = {
   appId: "com.betrecharge.app",
   appName: "BET-RECHARGE",
   webDir: "www",
+  // Conserve l'origine HTTPS officielle pendant les tests natifs :
+  // Supabase et Cloudflare Turnstile dépendent de l'origine web autorisée.
+  // L'interface s'ouvre dans la WebView de l'APK, pas dans Chrome.
+  server: {
+    url: "https://bet-recharge-smoky.vercel.app",
+    cleartext: false
+  },
   android: {
     allowMixedContent: false
   }
