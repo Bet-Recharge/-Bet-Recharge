@@ -1861,6 +1861,23 @@ window.addEventListener('popstate',function(){
  if(document.getElementById('mainMenu')?.classList.contains('open'))closeMenu();
  renderPanelFromHistory();
 });
+// Gestion du bouton Retour matériel dans l'APK Capacitor.
+// Le plugin natif intercepte Retour et laisse l'historique web gérer les écrans.
+(async function installAndroidBackNavigation(){
+ try{
+  if(!window.Capacitor || typeof window.Capacitor.isNativePlatform!=="function" || !window.Capacitor.isNativePlatform())return;
+  const { App } = await import("https://esm.sh/@capacitor/app@7.0.0");
+  await App.addListener("backButton",function(){
+   const menu=document.getElementById('mainMenu');
+   if(menu?.classList.contains('open')){closeMenu();return;}
+   const panelId=decodeURIComponent(location.hash.slice(1));
+   const panel=panelId&&document.getElementById(panelId);
+   if(panel&&panel.classList.contains('panel')){history.back();return;}
+   if(history.state&&history.state.betRechargePanel){history.back();return;}
+   // À l'accueil, conserver le comportement Android normal (quitter l'application).
+  });
+ }catch(error){console.warn("Gestion du bouton Retour Android indisponible.",error);}
+})();
 restoreOpenPanel();
 
 function consultHistory(e){
