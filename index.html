@@ -1286,6 +1286,52 @@ body.panel-open #withdraw.panel.active form{
 .withdraw-invalid-text{margin:0 0 10px;font-size:15px;line-height:1.5}
 .withdraw-invalid-instruction{margin:0 0 22px;font-size:15px;line-height:1.5}
 .withdraw-invalid-close{width:100%;border:0;border-radius:11px;background:#dc2626;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
+
+/* BET-RECHARGE — retour tactile cohérent et interactions mobiles */
+html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
+button,[role="button"],a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{
+ -webkit-appearance:none;
+ appearance:none;
+ transition:transform .12s ease,filter .12s ease,box-shadow .12s ease,background-color .12s ease,border-color .12s ease,opacity .12s ease;
+}
+button:not(:disabled):active,[role="button"]:active,a:active{
+ transform:translateY(1px) scale(.985);
+ filter:brightness(.94);
+}
+button:focus-visible,[role="button"]:focus-visible,a:focus-visible{
+ outline:3px solid #6ba8ff;
+ outline-offset:3px;
+}
+button:disabled{
+ cursor:wait;
+ opacity:.72;
+ filter:saturate(.75);
+}
+.primary:not(:disabled),.action:not(:disabled),.network:not(:disabled),
+.back-button:not(:disabled),.bottom button:not(:disabled),.menu-items>button:not(:disabled){
+ will-change:transform;
+}
+.primary:not(:disabled):active,.action:not(:disabled):active{
+ box-shadow:0 2px 7px #102a5326;
+}
+.network[aria-pressed="true"]{
+ box-shadow:0 0 0 2px #102a53,0 5px 14px #102a5326;
+}
+.panel input,.panel select,.panel textarea{
+ transition:border-color .14s ease,box-shadow .14s ease;
+}
+.panel input:focus,.panel select:focus,.panel textarea:focus{
+ outline:none;
+ border-color:#4d78bd;
+ box-shadow:0 0 0 3px #4d78bd20;
+}
+@media(prefers-reduced-motion:reduce){
+ button,[role="button"],a,.main-menu,.panel input,.panel select,.panel textarea{
+  transition:none!important;
+ }
+}
+
 </style>
 </head>
 <body>
