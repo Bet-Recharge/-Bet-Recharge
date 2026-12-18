@@ -1,25 +1,32 @@
 # Application Android BET-RECHARGE
 
-Projet mobile séparé du site web existant. La structure utilise Capacitor pour ouvrir l'interface Bet-Recharge dans une application Android installable, sans barre d'adresse ni onglets de navigateur.
+Projet mobile séparé du site web existant. Capacitor affiche Bet-Recharge dans une WebView intégrée à l'application : le client n'a pas besoin d'ouvrir Chrome et ne voit pas sa barre d'adresse.
 
 ## Identifiants
 - Nom : `BET-RECHARGE`
 - Identifiant Android : `com.betrecharge.app`
-- Dossier des ressources embarquées : `www/`
+- Ressources web embarquées : `www/`
+- Origine web actuellement configurée : `https://bet-recharge-smoky.vercel.app`
+
+## Pourquoi l'application conserve l'origine web HTTPS
+Le site utilise Supabase et Cloudflare Turnstile. Pour éviter de casser les contrôles d'origine, l'APK charge actuellement le site HTTPS officiel dans sa WebView. Les fichiers `index.html`, `manifest.json`, `app-icon.svg` et `sw.js` sont aussi copiés dans `www/` comme ressources du projet, mais le paramètre `server.url` fait que la version de test dépend d'une connexion Internet et charge le site publié. Ne pas retirer ce paramètre avant d'avoir testé les autorisations CORS Supabase et le domaine Turnstile avec une origine locale Capacitor.
 
 ## État de préparation
-- [x] Structure mobile isolée dans `android-app/`.
+- [x] Projet mobile séparé dans `android-app/`.
 - [x] Dépendances Capacitor déclarées.
-- [x] Configuration Capacitor créée.
-- [ ] Copier et vérifier l'ensemble des ressources web nécessaires dans `www/`.
-- [ ] Installer les dépendances et générer le projet natif avec `npx cap add android`.
-- [ ] Configurer l'icône, l'écran de lancement et les autorisations strictement nécessaires.
-- [ ] Construire et tester un APK debug sur Android.
+- [x] Identifiant Android `com.betrecharge.app`.
+- [x] Configuration Capacitor et origine HTTPS Bet-Recharge.
+- [x] Copie des ressources web actuelles dans `www/`.
+- [ ] Installer les dépendances Node.js.
+- [ ] Générer le projet Android natif avec `npx cap add android`.
+- [ ] Configurer l'icône Android, l'écran de lancement et les liens externes.
+- [ ] Construire et tester un APK debug sur un téléphone Android.
+- [ ] Tester connexion, dépôt et demande de retrait sans effectuer de transaction réelle.
 - [ ] Créer une clé de signature de publication, la conserver hors du dépôt, puis générer l'APK release signé.
-- [ ] Tester installation, mises à jour et parcours dépôt/retrait sans transaction réelle.
+- [ ] Vérifier les mises à jour signées avec la même clé avant distribution aux clients.
 
 ## Préparer le projet
-Depuis ce dossier :
+Depuis ce dossier, avec Node.js et Android Studio / Android SDK installés :
 
 ```bash
 npm install
@@ -34,10 +41,11 @@ Après chaque mise à jour des ressources web :
 npx cap sync android
 ```
 
-## Sécurité de publication
-- Ne jamais mettre de secrets Supabase, clés privées ou identifiants de signature dans Git.
-- Ne pas activer de paiement réel pour tester l'APK.
-- Les mises à jour doivent être signées avec la même clé de publication que la première version.
-- La version distribuée doit embarquer les ressources web : pas de dépendance à une page de navigateur externe pour démarrer.
+## Sécurité
+- Ne jamais mettre de secrets Supabase, clés privées ou identifiants de signature dans Git ou dans l'APK.
+- Ne pas effectuer de paiement réel pour tester l'APK.
+- Ne pas désactiver Turnstile ni les contrôles de sécurité.
+- La clé de signature de publication doit rester privée et être sauvegardée en lieu sûr.
+- Les mises à jour Android doivent être signées avec la même clé que la première version.
 
-**Important :** cette branche prépare la configuration et le dossier mobile. Elle ne contient pas encore un APK compilé ou signé.
+**Important :** cette branche contient la structure et les ressources web. Le projet Android natif n'est pas encore généré, et aucun APK n'a encore été compilé, testé ou signé.
