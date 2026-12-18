@@ -1,0 +1,2266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script>
+  if (location.hostname === "bet-recharge.github.io") {
+    location.replace("https://bet-recharge-smoky.vercel.app" + location.pathname + location.search + location.hash);
+  }
+</script>
+<link rel="canonical" href="https://bet-recharge-smoky.vercel.app/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102A53">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/app-icon.svg">
+<title>Recharge - Express</title>
+<style>
+:root{--blue:#4d5fe8;--bg:#f3f4f7;--ink:#20232b;--muted:#777e8b;--green:#2d9d57;--red:#c94f4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.app{max-width:720px;margin:auto;min-height:100vh;background:#f5f6f8;padding-bottom:86px}
+header{height:100px;background:#e8eaf0;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.head-icon{width:54px;height:54px;border-radius:17px;background:white;display:grid;place-items:center;color:#707784;font-size:24px}
+.brand{font-size:27px;font-weight:800;letter-spacing:.2px}
+main{padding:28px 30px}
+.balance{background:white;border-radius:24px;padding:28px 30px;box-shadow:0 4px 20px #202b4808}
+.label{font-size:16px;color:#666e7c;margin-bottom:16px;font-weight:700}
+.address-card{background:#fff;border:1px solid #e1e6ed;border-radius:16px;padding:16px;margin:0 0 4px;box-shadow:0 3px 12px #202b4808}
+.address-card{padding:14px;border:1px solid #cbd8e9;border-radius:24px;box-shadow:0 8px 22px #243b5b18;overflow:hidden}
+.address-main-title{display:flex;align-items:center;justify-content:center;gap:15px;min-height:76px;padding:12px 16px;background:#102b55;color:#fff;border-radius:18px;font-size:clamp(15px,4.4vw,23px);font-weight:900;text-align:center;line-height:1.2}
+.exchange-mark{font-size:34px;line-height:1;flex:none}
+.address-content{display:flex;align-items:center;gap:12px;padding:20px 8px 8px}
+.address-map-mark{font-size:clamp(42px,13vw,68px);line-height:1;flex:none}
+.address-details{flex:1;min-width:0}
+.address-title{display:inline-block;background:#102b55;color:#fff;padding:10px 14px;border-radius:14px;font-size:clamp(13px,3.8vw,19px);font-weight:900;margin:0 0 12px}
+.address-line{gap:8px;margin:12px 0;font-size:14px}
+.address-icon{color:#102b55;font-size:24px;width:25px;font-weight:900}
+.address-detail{gap:3px}.address-detail b{font-size:12px;color:#102b55}.address-detail span{font-size:15px;font-weight:800;color:#102b55}
+.payment-methods-card{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;align-items:center;gap:10px;margin:16px 0 2px;padding:16px 12px;background:#edf2f8;border:1px solid #cbd8e9;border-radius:24px;box-shadow:0 7px 20px #243b5b18}
+.payment-brand{display:flex;align-items:center;justify-content:center;min-height:66px;border-radius:16px;font-size:clamp(17px,4.8vw,25px);font-weight:900;letter-spacing:-.5px}
+.payment-mtn{background:#ffda24;color:#07549b;font-style:italic}.payment-moov{background:#f47716;color:#fff;font-style:italic}.payment-celtiis{background:#0870b8;color:#fff;font-style:italic}
+.payment-separator{height:62px;background:#8da4c2}
+@media(max-width:390px){.address-content{gap:7px;padding-left:2px;padding-right:2px}.payment-methods-card{gap:6px;padding:12px 8px}.payment-brand{min-height:58px;font-size:16px}}
+.address-card .label{font-size:16px;color:#000;font-weight:900;text-align:center;width:100%;margin:0 0 13px;text-shadow:none}
+.address-divider{height:1px;background:#e5e7eb;margin:0 0 13px}
+.address-title{font-size:13px;font-weight:700;margin-bottom:10px;text-align:left;line-height:1.25;color:#000}
+.address-line{display:flex;align-items:center;gap:10px;font-size:13px;margin:8px 0;text-align:left;line-height:1.25;color:#000}.address-icon{color:#2563eb;font-size:20px;width:20px;text-align:center;flex:none}.address-detail{display:flex;flex-direction:column;gap:2px}.address-detail b{font-size:11px;letter-spacing:.4px;color:#000}.address-detail span{font-size:14px;font-weight:700;color:#000}
+.progress{height:14px;background:#f1f2f5;border-radius:20px;margin-top:24px;overflow:hidden}.progress span{display:block;width:82%;height:100%;background:var(--blue);border-radius:20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.action{height:126px;border:0;border-radius:18px;font-size:20px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 5px 14px #202b481c;transition:transform .15s ease,filter .15s ease}
+.action:active{transform:scale(.97);filter:brightness(.95)}
+.action .symbol{font-size:34px;line-height:1;display:block;margin-bottom:2px;color:#fff}.action-label{font-size:20px;letter-spacing:.5px;color:#fff}.action-subtitle{font-size:11px;font-weight:500;color:#fff;opacity:.95}.deposit{background:#168a45;color:#fff}.withdraw{background:#d94b43;color:#fff}
+.section-title{font-size:25px;font-weight:750;margin:42px 0 18px;display:flex;align-items:center;justify-content:space-between}
+.transaction{background:white;border-radius:22px;margin:0 0 16px;padding:19px 22px;display:grid;grid-template-columns:64px 1fr auto;gap:15px;align-items:center}
+.tx-icon{width:64px;height:64px;border-radius:17px;display:grid;place-items:center;font-size:30px}
+.tx-icon.in{background:#e0f5e5;color:var(--green)}.tx-icon.out{background:#fae8e6;color:var(--red)}
+.tx-ref{font-size:20px;font-weight:700;margin-bottom:10px}.tx-id,.tx-date{font-size:16px;color:#747b89;white-space:nowrap}
+.tx-right{text-align:right}.tx-amount{font-size:21px;font-weight:750;margin-bottom:10px;white-space:nowrap}.positive{color:#20232b}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(720px,100%);height:76px;background:#102A53;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #102A53;z-index:5}
+.bottom button{border:0;background:none;color:#aeb3bd;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:76px;height:100%;padding:5px 8px}.bottom button.active{color:var(--blue)}.bottom-icon{font-size:27px;line-height:26px}.bottom button svg{display:block}.bottom-label{display:block!important;visibility:visible!important;opacity:1!important;font-size:12px!important;font-weight:700!important;line-height:15px!important;white-space:nowrap!important;color:inherit!important;height:auto!important;overflow:visible!important}.bottom button{overflow:visible!important}.bottom{height:82px!important;overflow:visible!important;background:#102A53!important;border-top-color:#102A53!important}.bottom button,.bottom button.active{color:#fff!important}
+.panel{display:none;background:#fff;border-radius:22px;padding:24px;margin-top:20px;box-shadow:0 4px 20px #202b4808}
+#deposit.panel{background:#e8f6ed;border:1px solid #b9dfc5}
+#deposit .primary{background:#168a45}
+#withdraw.panel{background:#fdeceb;border:1px solid #efc1bd}
+#withdraw .primary{background:#d94b43}
+.panel.active{display:block;position:fixed;inset:0;z-index:20;max-width:720px;width:100%;height:100dvh;margin:0 auto;padding:24px 20px 40px;border-radius:0;overflow-y:auto;box-shadow:0 0 0 100vmax #f5f6f8}
+.panel h2{margin:0;font-size:22px}
+.panel-head{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin-bottom:20px;white-space:nowrap}
+.panel-head h2{white-space:nowrap;font-size:clamp(17px,5vw,22px)}
+.back-button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:10px;background:#64b5f6;color:#082b63;padding:10px 12px;font-weight:700;font-size:15px;cursor:pointer}
+body.panel-open .bottom{display:none}
+body.panel-open.footer-visible .bottom{display:flex!important;z-index:30!important}
+body.panel-open.footer-visible .panel.active{padding-bottom:110px!important}
+@media(min-width:721px){.panel.active{left:50%;transform:translateX(-50%)}}
+.field{margin:15px 0}.field label{display:block;font-weight:700;margin-bottom:8px;font-size:15px}
+input,select{width:100%;height:49px;border:1px solid #dfe2e9;border-radius:11px;padding:0 13px;font-size:16px;background:white}
+.small{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.networks{display:flex;gap:9px;flex-wrap:wrap}.network{border:2px solid transparent;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;color:#20232b}.network-mtn{background:#ffdf00;color:#171717}.network-moov{background:#f58220;color:#fff}.network-celtiis{background:#64b5f6;color:#082b63}.network[aria-pressed=true]{outline:3px solid #20232b;outline-offset:2px;filter:brightness(.92)}
+.primary{width:100%;border:0;border-radius:12px;background:var(--blue);color:white;font-size:17px;font-weight:800;padding:16px;margin-top:17px;cursor:pointer}
+.notice{display:none;background:#fff8e7;border:1px solid #f1dfac;color:#715a20;padding:12px;border-radius:10px;margin-top:13px;font-size:13px;line-height:1.45}.notice.show{display:block}
+.hidden{display:none!important}.subtle{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:18px 4px}
+@media(max-width:500px){header{height:90px;padding:0 18px}.brand{font-size:23px}main{padding:20px 16px}.balance{padding:23px}.section-title{font-size:22px}.transaction{padding:15px 13px;grid-template-columns:52px 1fr auto;gap:10px}.tx-icon{width:52px;height:52px}.tx-ref{font-size:17px}.tx-id,.tx-date{font-size:12px}.tx-amount{font-size:17px}.address-title{font-size:13px}}
+
+.menu-trigger{border:0;cursor:pointer}
+.menu-overlay{display:none;position:fixed;inset:0;background:#10182880;z-index:29}
+.menu-overlay.open{display:block}
+.main-menu{position:fixed;z-index:30;top:0;bottom:0;left:0;width:min(270px,74vw);background:#fff;box-shadow:8px 0 30px #10182825;transform:translateX(-105%);transition:transform .22s ease;padding:22px 16px;overflow-y:auto}
+.main-menu.open{transform:translateX(0)}
+.menu-heading{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 20px;border-bottom:1px solid #edf0f3;font-size:18px;letter-spacing:.6px}
+.menu-heading button{border:0;background:#f1f3f5;border-radius:10px;width:36px;height:36px;font-size:25px;color:#596273;cursor:pointer}
+.menu-items{display:flex;flex:1;flex-direction:column;gap:5px;padding-top:15px}.main-menu{display:flex;flex-direction:column}.menu-admin-item{margin-top:auto!important;border-top:1px solid #edf0f3!important;border-radius:0!important;padding-top:18px!important}
+.menu-items>button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 10px;border:0;border-radius:12px;background:transparent;color:#20232b;text-align:left;font-size:15px;font-weight:700;cursor:pointer}
+.menu-items>button:active,.menu-items>button:hover{background:#eaf5ed}
+.menu-icon{width:25px;height:25px;display:grid;place-items:center;color:#168a45;flex:none}
+.menu-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-page>p{line-height:1.55}
+/* Affichage robuste des rubriques Dépôt et Retrait */
+body.panel-open header,body.panel-open .bottom{display:none}
+body.panel-open #homePage > :not(.panel){display:none!important}
+body.panel-open #homePage{padding-top:18px}
+body.panel-open .panel.active{display:block;position:relative;inset:auto;left:auto;top:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:none;height:auto;min-height:calc(100vh - 36px);margin:0;border-radius:20px;overflow:visible;box-shadow:0 4px 20px #202b4808}
+
+.admin-entry{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:26px 0 10px;padding:13px;border:1px solid #d9dee7;border-radius:12px;background:#fff;color:#667085;font-size:13px;font-weight:700;cursor:pointer}
+.admin-entry:active{background:#f4f6f9}
+#adminLogin.panel{background:#f1f5f9;border:1px solid #d8e0ea}
+#adminLogin .primary{background:#263b59}
+.admin-caption{text-align:center;color:#667085;font-size:13px;margin:-8px 0 22px}
+
+#adminLogin.admin-login-panel{background:#E5E7EB;border:0;padding:26px 18px;display:none}
+#adminLogin.admin-login-panel.active{display:flex;align-items:center;justify-content:center}
+.admin-login-card{width:100%;max-width:430px;margin:auto;background:#EAF5ED;border:1px solid #dceee1;border-radius:24px;padding:30px 24px;box-shadow:0 12px 35px #263b5912;text-align:center}
+.admin-shield{width:58px;height:58px;border-radius:18px;background:#ddf0e2;color:#168a45;display:grid;place-items:center;font-size:29px;margin:0 auto 14px}
+.admin-brand{font-size:19px;font-weight:900;letter-spacing:1.1px;color:#20232b}
+.admin-login-card h2{display:block;width:100%;font-size:clamp(13px,4.5vw,23px);white-space:nowrap;letter-spacing:-.45px;margin:12px 0 7px;color:#20232b}
+.admin-subtitle{font-size:13px;color:#7b8492;margin-bottom:25px}
+.admin-login-card form{text-align:left}
+.admin-login-card .field{margin:16px 0}
+.admin-login-card .field label{font-size:14px}
+.admin-login-card input{height:50px;background:#fff}
+.admin-login-card .primary{background:#168a45;margin-top:10px;height:51px}
+.admin-preview-note{font-size:12px;color:#8a929e;margin-top:17px}
+.admin-back{border:0;border-radius:10px;background:#64b5f6;color:#082b63;font-size:13px;font-weight:700;padding:10px 14px;margin-top:13px;cursor:pointer}
+
+/* Écrans de consultation de l'historique */
+.history-lock-card{max-width:480px;margin:24px auto;background:#fff;border:1px solid #e2e7ef;border-radius:20px;padding:25px 20px;box-shadow:0 8px 25px #202b480d;text-align:center}
+.history-lock-icon{width:66px;height:66px;margin:0 auto 15px;border-radius:20px;background:#eef2f8;display:grid;place-items:center;font-size:30px}
+.history-lock-card h3{font-size:20px;margin:0 0 10px;color:#20232b}
+.history-lock-card>p{font-size:14px;line-height:1.5;color:#687385;margin:0 0 22px}
+.history-lock-card form{text-align:left}
+.history-lock-card .primary{margin-top:8px}
+.history-security-note{font-size:12px;line-height:1.5;color:#758094;background:#f5f7fa;border-radius:10px;padding:11px;margin-top:17px;text-align:left}
+.history-id-banner{padding:14px;background:#eef2f8;border-radius:12px;font-size:14px;margin:8px 0 18px;overflow-wrap:anywhere}
+.history-empty-state{background:#fff;border:1px solid #e3e7ed;border-radius:16px;padding:28px 18px;text-align:center;color:#687385;line-height:1.5}
+.history-empty-state strong{display:block;color:#252b36;font-size:17px;margin:10px 0}
+.history-empty-state p{font-size:13px;margin:6px 0 0}
+.history-empty-icon{font-size:34px}
+/* Fond de la page Historique identique à celui de la connexion administrateur */
+#history.panel{background:#E5E7EB;border:0}
+#history .panel-head h2{font-size:18px;color:#17243a}
+#history .history-lock-card{background:#D6E8FF;border:1px solid #dce0e8;box-shadow:0 8px 25px #263b5912}
+#history .history-lock-icon{background:#e8edf4;color:#263b59}
+#history .history-lock-card h3{color:#20232b;font-size:clamp(12px,4vw,15px);white-space:nowrap;letter-spacing:-.35px}
+#history .history-lock-card>p{color:#687385;font-size:12px}
+#history .history-lock-card .field label{color:#20232b}
+#history .history-lock-card input{background:#fff;color:#20232b}
+#history .history-lock-card .primary{background:#263b59;color:#fff}
+#history .history-security-note{background:#eef2f7;color:#667085}
+#history .history-security-note{text-align:center}
+#history .history-id-banner{background:#eef2f7;color:#263b59}
+#history .history-empty-state{background:#fff;color:#687385}
+
+/* Ajustements fidèles à l'illustration, avec adaptation mobile */
+.address-card{background:#fff!important;border:2px solid #cbd8e9!important;border-radius:28px!important;padding:12px!important;box-shadow:0 8px 20px #243b5b20!important;margin-bottom:0!important}
+.address-main-title{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;min-height:86px!important;padding:14px 18px!important;background:#102a53!important;color:#fff!important;border-radius:22px!important;font-size:clamp(15px,4.3vw,27px)!important;font-weight:900!important;line-height:1.15!important;text-align:left!important}
+.exchange-mark{width:54px!important;height:54px!important;flex:0 0 54px!important;border-right:3px solid #fff;padding-right:12px;box-sizing:content-box}
+.address-content{display:flex!important;align-items:center!important;gap:14px!important;padding:20px 8px 10px!important}
+.address-map-mark{width:clamp(86px,27vw,150px)!important;height:auto!important;flex:0 0 clamp(86px,27vw,150px)!important;font-size:initial!important}
+.address-details{flex:1!important;min-width:0!important}
+.address-title{display:block!important;width:max-content!important;max-width:100%!important;background:#102a53!important;color:#fff!important;border-radius:17px!important;padding:10px 14px!important;margin:0 0 16px!important;font-size:clamp(12px,3.4vw,20px)!important;font-weight:900!important;line-height:1.15!important;text-align:center!important}
+.address-line{display:flex!important;align-items:center!important;gap:10px!important;margin:13px 0!important;font-size:14px!important;color:#102a53!important;line-height:1.2!important}
+.address-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;color:#102a53!important;font-size:initial!important}
+.address-detail{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+.address-detail b{font-size:clamp(11px,3vw,16px)!important;color:#102a53!important;font-weight:800!important}
+.address-detail span{font-size:clamp(13px,3.6vw,19px)!important;color:#102a53!important;font-weight:800!important;overflow-wrap:anywhere}
+.payment-methods-card{display:grid!important;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr) 2px minmax(0,1fr)!important;align-items:center!important;gap:clamp(6px,2vw,14px)!important;margin:18px 0 2px!important;padding:18px 14px!important;background:#edf2f8!important;border:2px solid #cbd8e9!important;border-radius:28px!important;box-shadow:0 7px 20px #243b5b20!important}
+.payment-brand{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:70px!important;border-radius:20px!important;font-size:clamp(15px,4.5vw,27px)!important;font-weight:900!important;letter-spacing:-.6px!important;overflow:hidden!important}
+.payment-mtn{background:#ffd52b!important;color:#ffd52b!important}.payment-mtn span{background:#07549b;color:#ffdf38;border-radius:50%;padding:8px 12px;font-style:italic}
+.payment-moov{background:#ff780c!important;color:#fff!important}.payment-moov span{font-size:clamp(18px,5vw,29px)!important;font-style:italic}
+.payment-moov i{position:absolute;right:8px;top:12px;width:24px;height:42px;border-right:5px solid #fff;border-radius:0 100% 100% 0;transform:rotate(-12deg)}
+.payment-celtiis{background:#07539a!important;color:#fff!important;font-style:italic}
+.payment-celtiis i{position:absolute;top:9px;right:23%;width:20px;height:13px;border-top:4px solid #8bc63f;border-radius:50%}
+.payment-separator{height:68px!important;background:#8da4c2!important}
+@media(max-width:390px){
+ .address-card{padding:9px!important;border-radius:22px!important}
+ .address-main-title{gap:10px!important;min-height:72px!important;padding:11px!important;font-size:14px!important}
+ .exchange-mark{width:40px!important;height:40px!important;flex-basis:40px!important;padding-right:8px}
+ .address-content{gap:8px!important;padding:17px 3px 8px!important}
+ .address-map-mark{width:78px!important;flex-basis:78px!important}
+ .address-title{font-size:11px!important;padding:9px 8px!important}
+ .address-line{gap:6px!important;margin:11px 0!important}
+ .address-icon{width:26px!important;height:26px!important;flex-basis:26px!important}
+ .address-detail b{font-size:10px!important}.address-detail span{font-size:12px!important}
+ .payment-methods-card{padding:12px 8px!important;gap:5px!important}
+ .payment-brand{min-height:55px!important;border-radius:14px!important;font-size:15px!important}
+ .payment-mtn span{padding:6px 8px!important}.payment-moov span{font-size:17px!important}
+ .payment-separator{height:52px!important}
+}
+
+
+/* Finition : titre sur une seule ligne et cartes plus compactes */
+.address-card{padding:10px!important;border-radius:23px!important}
+.address-main-title{min-height:64px!important;padding:10px 12px!important;gap:9px!important;flex-wrap:nowrap!important;white-space:nowrap!important;font-size:clamp(12px,3.7vw,20px)!important;letter-spacing:-.35px!important}
+.address-main-title>span:last-child{white-space:nowrap!important;min-width:0!important}
+.exchange-mark{width:39px!important;height:39px!important;flex:0 0 39px!important;padding-right:8px!important;border-right-width:2px!important}
+.address-content{gap:9px!important;padding:14px 5px 6px!important}
+.address-map-mark{width:clamp(66px,21vw,112px)!important;flex:0 0 clamp(66px,21vw,112px)!important}
+.address-title{padding:8px 10px!important;margin-bottom:10px!important;border-radius:13px!important;font-size:clamp(11px,3vw,16px)!important}
+.address-line{gap:7px!important;margin:9px 0!important;line-height:1.15!important}
+.address-icon{width:27px!important;height:27px!important;flex-basis:27px!important}
+.address-detail{gap:2px!important}
+.address-detail b{font-size:clamp(10px,2.6vw,13px)!important}
+.address-detail span{font-size:clamp(12px,3.1vw,16px)!important;line-height:1.15!important}
+.payment-methods-card{margin-top:13px!important;padding:13px 10px!important;border-radius:23px!important}
+.payment-brand{min-height:58px!important;border-radius:15px!important}
+.payment-separator{height:54px!important}
+@media(max-width:390px){
+ .address-main-title{font-size:11.5px!important;gap:7px!important;padding:9px 8px!important}
+ .exchange-mark{width:34px!important;height:34px!important;flex-basis:34px!important;padding-right:6px!important}
+ .address-map-mark{width:62px!important;flex-basis:62px!important}
+ .address-content{gap:7px!important;padding:12px 2px 5px!important}
+ .address-title{font-size:10px!important;padding:7px 7px!important}
+ .address-icon{width:23px!important;height:23px!important;flex-basis:23px!important}
+ .address-detail b{font-size:9px!important}
+ .address-detail span{font-size:11px!important}
+}
+
+
+/* Moyens de paiement : présentation commune dans Dépôt et Retrait */
+.networks{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;gap:clamp(6px,2vw,14px)!important;margin:10px 0 2px!important;padding:13px 10px!important;background:#edf2f8!important;border:2px solid #cbd8e9!important;border-radius:23px!important;box-shadow:0 7px 20px #243b5b20!important}
+.network{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:58px!important;padding:8px 4px!important;border:0!important;border-radius:15px!important;font-size:clamp(14px,4vw,22px)!important;font-weight:900!important;letter-spacing:-.5px!important;overflow:hidden!important;cursor:pointer!important}
+.network-mtn{background:#ffd52b!important;color:#ffd52b!important}.network-mtn span{display:inline-block;background:#07549b;color:#ffdf38;border-radius:50%;padding:7px 9px;font-style:italic}
+.network-moov{background:#ff780c!important;color:#fff!important}.network-moov span{font-size:clamp(16px,4.4vw,24px)!important;font-style:italic}.network-moov i{position:absolute;right:5px;top:9px;width:15px;height:31px;border-right:4px solid #fff;border-radius:0 100% 100% 0;transform:rotate(-12deg)}
+.network-celtiis{background:#07539a!important;color:#fff!important;font-style:italic}.network-celtiis i{position:absolute;top:7px;right:19%;width:15px;height:10px;border-top:3px solid #8bc63f;border-radius:50%}
+.network[aria-pressed=true]{outline:3px solid #20232b!important;outline-offset:2px!important;filter:brightness(.92)!important}
+@media(max-width:390px){.networks{gap:5px!important;padding:10px 7px!important}.network{min-height:52px!important;border-radius:13px!important;font-size:14px!important}.network-mtn span{padding:6px 7px!important}.network-moov span{font-size:16px!important}.network-moov i{right:4px;top:8px;width:12px;height:27px}.network-celtiis i{top:6px}}
+
+/* Correction des flèches des logos MOOV et CELTIIS */
+.network-moov{padding-right:14px!important}
+.network-moov i{right:8px!important;top:11px!important;width:15px!important;height:27px!important;border-right:4px solid #fff!important;border-radius:0 100% 100% 0!important;transform:rotate(-18deg)!important}
+.network-moov i:after{content:"";position:absolute;right:-5px;top:-2px;width:9px;height:9px;border-top:4px solid #fff;border-right:4px solid #fff;transform:rotate(0deg)}
+.network-celtiis{padding-right:14px!important}
+.network-celtiis i{top:10px!important;right:13%!important;width:17px!important;height:11px!important;border-top:3px solid #8bc63f!important;border-radius:70% 70% 0 0!important;transform:rotate(18deg)!important}
+.network-celtiis i:after{content:"";position:absolute;right:-2px;top:-6px;width:8px;height:8px;border-top:3px solid #8bc63f;border-right:3px solid #8bc63f;transform:rotate(22deg)}
+@media(max-width:390px){
+.network-moov i{right:6px!important;top:10px!important;width:12px!important;height:23px!important}
+.network-moov i:after{right:-5px;top:-2px;width:8px;height:8px}
+.network-celtiis i{right:11%!important;top:9px!important;width:14px!important}
+}
+
+/* Rapprocher les flèches des noms des réseaux */
+.network-moov{gap:3px!important;padding-right:4px!important}
+.network-moov span{flex:0 0 auto!important}
+.network-moov i{position:relative!important;right:auto!important;top:auto!important;display:inline-block!important;flex:0 0 12px!important;width:12px!important;height:24px!important;margin:0 0 0 1px!important;border-right:3px solid #fff!important;border-radius:0 100% 100% 0!important;transform:rotate(-28deg)!important}
+.network-moov i:after{right:-4px!important;top:-1px!important;width:7px!important;height:7px!important;border-top:3px solid #fff!important;border-right:3px solid #fff!important}
+.network-celtiis{gap:3px!important;padding-right:4px!important}
+.network-celtiis span{flex:0 0 auto!important}
+.network-celtiis i{position:relative!important;right:auto!important;top:auto!important;display:inline-block!important;flex:0 0 13px!important;width:13px!important;height:9px!important;margin:0 0 0 1px!important;border-top:3px solid #8bc63f!important;border-radius:70% 70% 0 0!important;transform:rotate(18deg)!important}
+.network-celtiis i:after{right:-2px!important;top:-5px!important;width:7px!important;height:7px!important;border-top:3px solid #8bc63f!important;border-right:3px solid #8bc63f!important}
+@media(max-width:390px){
+.network-moov i{width:10px!important;flex-basis:10px!important;height:21px!important}
+.network-celtiis i{width:11px!important;flex-basis:11px!important}
+}
+
+/* Rapprocher les flèches des noms MOOV et CELTIIS */
+.network-moov,.network-celtiis{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important}
+.network-moov span{position:relative!important;z-index:1!important}
+.network-moov i{position:relative!important;right:auto!important;top:auto!important;flex:0 0 12px!important;width:12px!important;height:25px!important;margin-left:-3px!important;transform:rotate(-18deg)!important}
+.network-moov i:after{right:-5px!important;top:-2px!important}
+.network-celtiis i{position:relative!important;right:auto!important;top:auto!important;flex:0 0 14px!important;width:14px!important;height:10px!important;margin-left:-3px!important;transform:rotate(18deg)!important}
+.network-celtiis i:after{right:-2px!important;top:-6px!important}
+@media(max-width:390px){
+.network-moov i{right:auto!important;top:auto!important;width:11px!important;height:22px!important;margin-left:-3px!important}
+.network-celtiis i{right:auto!important;top:auto!important;width:12px!important;height:9px!important;margin-left:-3px!important}
+}
+
+/* Ajustement esthétique final des flèches */
+.network-moov i{
+  margin-left:-4px!important;
+  width:11px!important;
+  flex-basis:11px!important;
+  height:22px!important;
+  border-right:3px solid #fff!important;
+  border-bottom:3px solid #fff!important;
+  border-radius:0 85% 28% 0!important;
+  transform:rotate(-16deg)!important;
+}
+.network-moov i:after{
+  right:-4px!important;
+  top:-2px!important;
+  transform:rotate(0deg)!important;
+}
+.network-celtiis i{
+  margin-left:-4px!important;
+  transform:translateY(-3px) rotate(18deg)!important;
+}
+.network-celtiis i:after{
+  top:-5px!important;
+}
+@media(max-width:390px){
+  .network-moov i{margin-left:-4px!important;width:10px!important;flex-basis:10px!important;height:20px!important}
+  .network-celtiis i{margin-left:-4px!important;transform:translateY(-3px) rotate(18deg)!important}
+}
+
+
+/* Retour de la flèche MOOV à sa forme d'origine */
+.network-moov{gap:0!important;padding-right:4px!important}
+.network-moov span{flex:initial!important;position:static!important}
+.network-moov i{
+  position:absolute!important;
+  right:5px!important;
+  top:9px!important;
+  display:block!important;
+  flex:none!important;
+  width:15px!important;
+  height:31px!important;
+  margin:0!important;
+  border:0!important;
+  border-right:4px solid #fff!important;
+  border-radius:0 100% 100% 0!important;
+  transform:rotate(-12deg)!important;
+}
+.network-moov i:after{content:none!important;display:none!important}
+@media(max-width:390px){
+  .network-moov i{right:4px!important;top:8px!important;width:12px!important;height:27px!important}
+}
+
+/* MOOV : parenthèse ) rapprochée du nom et légèrement inclinée vers le haut */
+.network-moov{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding-right:4px!important}
+.network-moov span{position:relative!important;z-index:1!important;flex:0 0 auto!important}
+.network-moov i{
+  position:relative!important;
+  right:auto!important;
+  top:auto!important;
+  display:inline-block!important;
+  flex:0 0 11px!important;
+  width:11px!important;
+  height:23px!important;
+  margin:0 0 0 -2px!important;
+  border:0!important;
+  border-right:3px solid #fff!important;
+  border-radius:0 100% 100% 0!important;
+  transform:rotate(-13deg)!important;
+}
+.network-moov i:after{content:none!important;display:none!important}
+@media(max-width:390px){
+  .network-moov i{flex-basis:10px!important;width:10px!important;height:21px!important;margin-left:-2px!important}
+}
+
+/* Sélecteur de thème clair / bleu nuit */
+.theme-toggle{border:0;cursor:pointer;transition:background .2s ease,color .2s ease}
+body.theme-night{--bg:#0b1930;--ink:#edf3ff;--muted:#b5c3d8;background:#0b1930;color:#edf3ff}
+body.theme-night .app{background:#102440}
+body.theme-night header{background:#18365d;color:#fff}
+body.theme-night .head-icon{background:#25476f;color:#fff}
+body.theme-night .balance,
+body.theme-night .transaction,
+body.theme-night .panel:not(#deposit):not(#withdraw),
+body.theme-night .bottom{background:#193454;color:#edf3ff;border-color:#2c4b70}
+body.theme-night .section-title,
+body.theme-night .tx-ref,
+body.theme-night .tx-amount{color:#edf3ff}
+body.theme-night .tx-id,body.theme-night .tx-date{color:#bdcbe0}
+body.theme-night .tx-icon.in{background:#214d43;color:#8ce0aa}
+body.theme-night .tx-icon.out{background:#563b48;color:#ffaaa4}
+body.theme-night .bottom button{color:#a9bad2}
+body.theme-night .bottom button.active{color:#9bbcff}
+body.theme-night .main-menu{background:#142d4b;color:#edf3ff}
+body.theme-night .menu-heading{border-color:#34506f}
+body.theme-night .menu-heading button{background:#294665;color:#fff}
+body.theme-night .menu-items>button{color:#edf3ff}
+body.theme-night .menu-items>button:active,body.theme-night .menu-items>button:hover{background:#25476a}
+body.theme-night .menu-admin-item{border-color:#34506f!important}
+body.theme-night .admin-entry{background:#193454;border-color:#34506f;color:#d8e5f7}
+body.theme-night .subtle{color:#b5c3d8}
+body.theme-night .panel.active{box-shadow:0 0 0 100vmax #0b1930}
+
+/* Ville et rue présentées côte à côte, dans deux colonnes séparées */
+.address-info-grid{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:center;gap:12px;margin:8px 0 2px}
+.address-info-item{display:flex;align-items:center;gap:8px;min-width:0}
+.address-info-item .address-icon{width:20px;flex:none}
+.address-info-item .address-detail{min-width:0}
+.address-info-item .address-detail span{overflow-wrap:anywhere}
+.address-info-separator{width:1px;height:38px;background:#e1e6ed}
+@media(max-width:390px){.address-info-grid{gap:7px}.address-info-item{gap:5px}.address-info-item .address-icon{width:18px}.address-info-item .address-icon svg{width:18px;height:18px}.address-info-item .address-detail span{font-size:12px}}
+
+/* Centrer les deux blocs ville et rue dans leurs colonnes */
+.address-info-grid{justify-items:center}
+.address-info-item{justify-content:center;text-align:center}
+.address-info-item .address-detail{align-items:center;text-align:center}
+
+/* Titre ADRESSE DE RETRAIT centré et légèrement agrandi */
+.address-title{display:block!important;width:max-content!important;max-width:100%!important;margin:0 auto 12px!important;text-align:center!important;font-size:clamp(22px,5.6vw,25px)!important}
+/* Icônes de localisation en rouge pour VILLE et RUE */
+.address-info-item .address-icon{color:#e53935!important}
+
+/* Fond bleu nuit pour le titre DÉPÔT & RETRAIT INSTANTANÉ */
+.address-card > .label{
+  display:block!important;
+  width:100%!important;
+  background:#102a53!important;
+  color:#fff!important;
+  border-radius:16px!important;
+  padding:15px 10px!important;
+  margin:0 0 13px!important;
+  text-align:center!important;
+}
+
+
+/* Espacement des mots dans ADRESSE DE RETRAIT */
+.address-card .address-title{word-spacing:6px!important;letter-spacing:.2px!important}
+
+
+/* Valeurs de la ville et de la rue en noir */
+.address-info-item .address-detail > span:last-child{color:#000!important}
+
+/* Grand carré bleu ciel clair, petits carrés bleu nuit */
+.address-card{background:#D9E8FA!important}
+.address-card > .label,
+.address-card .address-title{background:#102A53!important;color:#fff!important}
+
+/* Lignes de séparation blanches et simples dans la carte */
+.address-divider,.address-info-separator{background:#fff!important;box-shadow:none!important;border:0!important}
+/* Fond bleu nuit du bloc extérieur contenant la carte d'adresse */
+.balance{background:#102A53!important}
+
+/* Barre d'en-tête bleu nuit avec texte et icônes blancs */
+header{background:#102A53!important;color:#fff!important}
+header .brand{color:#fff!important}
+header .head-icon{background:transparent!important;color:#fff!important}
+header .head-icon svg{stroke:#fff!important}
+
+/* Boutons de la barre de titre : style élégant assorti au bleu nuit */
+header .head-icon{
+  width:52px!important;
+  height:52px!important;
+  border-radius:15px!important;
+  background:#1D416F!important;
+  color:#fff!important;
+  border:1px solid #52739B!important;
+  box-shadow:0 3px 9px #071A33A8!important;
+  display:grid!important;
+  place-items:center!important;
+  transition:transform .16s ease,background .16s ease,box-shadow .16s ease!important;
+}
+header .head-icon svg{stroke:#fff!important}
+header .head-icon:active{
+  transform:scale(.94)!important;
+  background:#294F7D!important;
+  box-shadow:0 1px 4px #071A3380!important;
+}
+@media(max-width:500px){
+  header .head-icon{width:48px!important;height:48px!important;border-radius:14px!important}
+}
+
+/* Boutons menu et thème blancs sur la barre bleu nuit */
+header .head-icon{
+  background:#fff!important;
+  color:#102A53!important;
+  border:1px solid #d8e2ef!important;
+  box-shadow:0 3px 9px #071A3340!important;
+}
+header .head-icon svg{stroke:#102A53!important}
+header .head-icon:active{background:#edf3fa!important}
+
+/* En-tête et pied du menu latéral en bleu nuit */
+.main-menu .menu-heading{
+  background:#102A53!important;
+  color:#fff!important;
+  margin:-22px -16px 0!important;
+  padding:20px 22px!important;
+  border-bottom:0!important;
+  position:relative!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.main-menu .menu-heading strong{width:auto;text-align:left;transform:none;margin-right:auto}
+.main-menu .menu-heading button{
+  position:absolute;
+  right:16px;
+  top:50%;
+  transform:translateY(-50%);
+  background:#fff!important;
+  color:#102A53!important;
+}
+.main-menu .menu-items>button.menu-admin-item{
+  background:#102A53!important;
+  color:#fff!important;
+  font-size:15px!important;
+  font-weight:700!important;
+  justify-content:center!important;
+  position:relative!important;
+  border-top:0!important;
+  border-radius:12px!important;
+  padding:13px 10px!important;
+}
+.main-menu .menu-items>button.menu-admin-item .menu-icon{
+  position:absolute!important;
+  left:10px!important;
+  color:#fff!important;
+}
+.main-menu .menu-items>button.menu-admin-item:hover,
+.main-menu .menu-items>button.menu-admin-item:active{background:#1D416F!important}
+
+
+/* Espacement réduit entre les rubriques du menu */
+.main-menu .menu-items{gap:2px!important}
+.main-menu .menu-items>button:not(.menu-admin-item){padding-top:9px!important;padding-bottom:9px!important}
+
+/* Suppression du cadre extérieur autour des moyens de paiement */
+#deposit .networks,
+#withdraw .networks{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:10px 0 2px!important;
+}
+
+/* Supprimer l'espace blanc inutile sous les pages Dépôt, Retrait et Connexion */
+body.panel-open .app{
+  min-height:100dvh!important;
+  padding-bottom:0!important;
+}
+body.panel-open #homePage{
+  padding-bottom:0!important;
+}
+body.panel-open #deposit.panel.active,
+body.panel-open #withdraw.panel.active,
+body.panel-open #adminLogin.admin-login-panel.active{
+  min-height:100dvh!important;
+  box-sizing:border-box!important;
+  margin-bottom:0!important;
+}
+
+/* Titres des pages Dépôt et Retrait sur la première ligne, Retour dessous */
+.operation-panel-head{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  margin-bottom:20px!important;
+  white-space:normal!important;
+}
+.operation-panel-head h2{
+  order:1!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:14px 12px!important;
+  color:#fff!important;
+  border:1px solid #2D5B91!important;
+  border-radius:12px!important;
+  text-align:center!important;
+  font-size:clamp(21px,6vw,27px)!important;
+  font-weight:900!important;
+  text-transform:uppercase!important;
+  line-height:1.2!important;
+}
+#deposit .operation-panel-head h2{background:#198754!important;border-color:#146c43!important}
+#withdraw .operation-panel-head h2{background:#dc3545!important;border-color:#b02a37!important}
+.operation-panel-head .back-button{
+  order:2!important;
+  align-self:flex-start!important;
+}
+
+/* Bouton d'installation de l'application web */
+.install-welcome{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,20,42,.62)}
+.install-welcome.show{display:flex}
+.install-welcome-card{width:min(100%,390px);padding:26px 22px;background:#fff;border-radius:20px;box-shadow:0 18px 55px rgba(0,0,0,.25);text-align:center;color:#20232b}
+.install-welcome-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:17px;background:#eaf2fc;color:#102A53;display:grid;place-items:center;font-size:29px}
+.install-welcome-card h2{margin:0 0 10px;font-size:21px;color:#102A53}
+.install-welcome-card p{margin:0 0 20px;font-size:14px;line-height:1.5;color:#626b79}
+.install-welcome-actions{display:flex;gap:10px}
+.install-welcome-actions button{flex:1;min-height:46px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer}
+.install-welcome-yes{border:0;background:#102A53;color:#fff}
+.install-welcome-later{border:1px solid #d7deea;background:#fff;color:#34445c}
+.install-app-entry{
+ display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+ margin:26px 0 10px;padding:14px 16px;border:1px solid #102A53;
+ border-radius:14px;background:#102A53;
+ color:#fff;font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;
+ box-shadow:0 5px 14px rgba(16,42,83,.16);
+}
+.install-app-entry:active{transform:scale(.99);filter:brightness(.96)}
+.install-app-entry svg{flex:0 0 auto}
+/* En-tête de la page Historique des opérations */
+#historyLookupPage > .panel-head,
+#historyResultsPage > .panel-head{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  margin-bottom:20px!important;
+  white-space:normal!important;
+}
+#historyLookupPage > .panel-head h2,
+#historyResultsPage > .panel-head h2{
+  order:1!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:12px 8px!important;
+  border-radius:12px!important;
+  background:#102A53!important;
+  color:#fff!important;
+  font-size:clamp(14px,4.2vw,21px)!important;
+  font-weight:900!important;
+  text-align:center!important;
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+#historyLookupPage > .panel-head .back-button,
+#historyResultsPage > .panel-head .back-button{
+  order:2!important;
+  align-self:flex-start!important;
+}
+
+
+/* En-tête de la page À propos */
+#about > .panel-head{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  margin-bottom:20px!important;
+  white-space:normal!important;
+}
+#about > .panel-head h2{
+  order:1!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:12px 10px!important;
+  border-radius:12px!important;
+  background:#102A53!important;
+  color:#fff!important;
+  font-size:clamp(18px,5vw,23px)!important;
+  font-weight:900!important;
+  text-align:center!important;
+  line-height:1.2!important;
+  overflow-wrap:anywhere!important;
+}
+#about > .panel-head .back-button{
+  order:2!important;
+  align-self:flex-start!important;
+}
+
+
+/* Lisibilité du thème bleu nuit : surfaces et textes assortis */
+body.theme-night .app{
+  color:#f1f5fc!important;
+}
+body.theme-night .app :is(p,span,label,small,strong,b,em,li,dt,dd,legend,h1,h2,h3,h4,h5,h6,.muted,.subtle,.hint,.help-text,.description,.field-label,.form-label,.notice,.empty-state){
+  color:#f1f5fc!important;
+  opacity:1!important;
+}
+/* Les cartes qui étaient claires passent elles aussi en fond sombre */
+body.theme-night .app :is(.address-card,.payment-methods-card,.history-lock-card,.history-security-note,.history-id-banner,.history-empty-state,.admin-login-card,.history-lock-icon){
+  background:#193454!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
+body.theme-night #history.panel,
+body.theme-night #adminLogin.panel,
+body.theme-night #adminLogin.admin-login-panel{
+  background:#102440!important;
+  color:#f1f5fc!important;
+}
+/* Tableaux présents ou ajoutés : en-têtes, cellules et lignes contrastés */
+body.theme-night .app table,
+body.theme-night .app thead,
+body.theme-night .app tbody,
+body.theme-night .app tr,
+body.theme-night .app th,
+body.theme-night .app td{
+  background:#193454!important;
+  color:#f1f5fc!important;
+  border-color:#456384!important;
+}
+body.theme-night .app th{
+  background:#25476f!important;
+  color:#fff!important;
+  font-weight:800!important;
+}
+body.theme-night .app tr:nth-child(even) td{
+  background:#203d5e!important;
+}
+/* Les champs restent clairs avec une écriture foncée */
+body.theme-night .app :is(input,select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border-color:#9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night .app :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#596a80!important;
+}
+/* Conserver le contraste propre aux boutons colorés */
+body.theme-night .app :is(.network-moov,.network-celtiis,.deposit,.withdraw,.primary,.status-button,.menu-admin-item,.admin-entry){
+  color:#fff!important;
+}
+body.theme-night .app .network-mtn,
+body.theme-night .app .network-mtn span{
+  color:#171717!important;
+}
+body.theme-night .app a:not(.menu-admin-item):not(.admin-entry){
+  color:#a9caff!important;
+}
+body.theme-night .app :is(.back-button,.theme-toggle,.head-icon){
+  color:#fff!important;
+}
+/* Contraste renforcé : tous les textes restent lisibles en thème bleu nuit */
+body.theme-night .app{
+  color:#f4f7ff!important;
+}
+body.theme-night .app :is(p,span,label,small,strong,b,em,li,dt,dd,legend,h1,h2,h3,h4,h5,h6,.muted,.subtle,.hint,.help-text,.description,.field-label,.form-label,.notice,.empty-state){
+  color:#f1f5fc!important;
+  opacity:1!important;
+}
+body.theme-night .app :is(input,select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border-color:#9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night .app :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#596a80!important;
+}
+body.theme-night .app :is(button,a,[role="button"]){
+  text-shadow:none!important;
+}
+body.theme-night .app a:not(.menu-admin-item):not(.admin-entry){
+  color:#a9caff!important;
+}
+body.theme-night .app :is(.notice,.alert,.info,.warning,.success,.error,.empty-state,.form-hint){
+  text-shadow:none!important;
+}
+body.theme-night .app :is(.back-button,.theme-toggle,.head-icon){
+  color:#fff!important;
+}
+
+
+/* Lisibilité du thème bleu nuit : surfaces et textes assortis */
+body.theme-night .app{
+  color:#f1f5fc!important;
+}
+body.theme-night .app :is(p,span,label,small,strong,b,em,li,dt,dd,legend,h1,h2,h3,h4,h5,h6,.muted,.subtle,.hint,.help-text,.description,.field-label,.form-label,.notice,.empty-state){
+  color:#f1f5fc!important;
+  opacity:1!important;
+}
+/* Les cartes qui étaient claires passent elles aussi en fond sombre */
+body.theme-night .app :is(.address-card,.payment-methods-card,.history-lock-card,.history-security-note,.history-id-banner,.history-empty-state,.admin-login-card,.history-lock-icon){
+  background:#193454!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
+body.theme-night #history.panel,
+body.theme-night #adminLogin.panel,
+body.theme-night #adminLogin.admin-login-panel{
+  background:#102440!important;
+  color:#f1f5fc!important;
+}
+/* Tableaux présents ou ajoutés : en-têtes, cellules et lignes contrastés */
+body.theme-night .app table,
+body.theme-night .app thead,
+body.theme-night .app tbody,
+body.theme-night .app tr,
+body.theme-night .app th,
+body.theme-night .app td{
+  background:#193454!important;
+  color:#f1f5fc!important;
+  border-color:#456384!important;
+}
+body.theme-night .app th{
+  background:#25476f!important;
+  color:#fff!important;
+  font-weight:800!important;
+}
+body.theme-night .app tr:nth-child(even) td{
+  background:#203d5e!important;
+}
+/* Les champs restent clairs avec une écriture foncée */
+body.theme-night .app :is(input,select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border-color:#9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night .app :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#596a80!important;
+}
+/* Conserver le contraste propre aux boutons colorés */
+body.theme-night .app :is(.network-moov,.network-celtiis,.deposit,.withdraw,.primary,.status-button,.menu-admin-item,.admin-entry){
+  color:#fff!important;
+}
+body.theme-night .app .network-mtn,
+body.theme-night .app .network-mtn span{
+  color:#171717!important;
+}
+body.theme-night .app a:not(.menu-admin-item):not(.admin-entry){
+  color:#a9caff!important;
+}
+body.theme-night .app :is(.back-button,.theme-toggle,.head-icon){
+  color:#fff!important;
+}
+
+
+body.theme-night .app .notice{
+  background:#25476f!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
+body.theme-night .app .history-empty-state strong,
+body.theme-night .app .history-lock-card h3,
+body.theme-night .app .history-lock-card>p,
+body.theme-night .app .history-security-note,
+body.theme-night .app .history-id-banner{
+  color:#f1f5fc!important;
+}
+
+
+/* Formulaires Dépôt et Retrait : lisibilité complète en thème bleu nuit */
+body.theme-night #deposit.panel,
+body.theme-night #withdraw.panel{
+  background:#193454!important;
+  color:#f1f5fc!important;
+  border:1px solid #456384!important;
+}
+body.theme-night #deposit :is(h2,p,label,.small,.subtle,strong,b,span),
+body.theme-night #withdraw :is(h2,p,label,.small,.subtle,strong,b,span){
+  color:#f1f5fc!important;
+  opacity:1!important;
+}
+body.theme-night #deposit .operation-panel-head h2{
+  background:#198754!important;
+  border-color:#146c43!important;
+  color:#fff!important;
+}
+body.theme-night #withdraw .operation-panel-head h2{
+  background:#dc3545!important;
+  border-color:#b02a37!important;
+  color:#fff!important;
+}
+body.theme-night #deposit .back-button,
+body.theme-night #withdraw .back-button{
+  background:#64b5f6!important;
+  color:#082b63!important;
+}
+body.theme-night #deposit :is(input:not([type="hidden"]),select,textarea),
+body.theme-night #withdraw :is(input:not([type="hidden"]),select,textarea){
+  background:#f7f9fc!important;
+  color:#17243a!important;
+  border:1px solid #9aabc2!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+body.theme-night #deposit :is(input,select,textarea)::placeholder,
+body.theme-night #withdraw :is(input,select,textarea)::placeholder{
+  color:#596a80!important;
+  -webkit-text-fill-color:#596a80!important;
+  opacity:1!important;
+}
+body.theme-night #deposit .network-mtn,
+body.theme-night #deposit .network-mtn span,
+body.theme-night #withdraw .network-mtn,
+body.theme-night #withdraw .network-mtn span{
+  color:#171717!important;
+}
+body.theme-night #deposit .network-moov,
+body.theme-night #deposit .network-moov span,
+body.theme-night #deposit .network-celtiis,
+body.theme-night #deposit .network-celtiis span,
+body.theme-night #withdraw .network-moov,
+body.theme-night #withdraw .network-moov span,
+body.theme-night #withdraw .network-celtiis,
+body.theme-night #withdraw .network-celtiis span{
+  color:#fff!important;
+}
+body.theme-night #deposit .notice,
+body.theme-night #withdraw .notice,
+body.theme-night #deposit .deposit-status-view{
+  background:#25476f!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
+body.theme-night #deposit .deposit-status-view :is(h3,p),
+body.theme-night #deposit .notice,
+body.theme-night #withdraw .notice{
+  color:#f1f5fc!important;
+}
+
+
+/* Bloc d'aide aux opérations — présentation fidèle aux captures fournies */
+.how-operation{
+  width:100%;
+  margin:24px 0 28px;
+  padding:22px 18px 24px;
+  border:1px solid #d6e6f8;
+  border-radius:30px;
+  background:linear-gradient(145deg,#f5f9ff 0%,#e5f0ff 100%);
+  box-shadow:0 8px 24px rgba(36,91,151,.07);
+  box-sizing:border-box;
+}
+.how-operation-title{
+  margin:0 0 20px;
+  padding:20px 24px;
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  border-radius:28px;
+  background:linear-gradient(105deg,#12346f 0%,#087de0 100%);
+  color:#fff;
+  font-size:clamp(21px,5vw,30px);
+  line-height:1.2;
+  font-weight:800;
+}
+.how-operation-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:10px;
+  margin-bottom:22px;
+  border:1px solid #c9ddf7;
+  border-radius:28px;
+  background:#dceaff;
+}
+.how-operation-tab{
+  min-height:86px;
+  border:0;
+  border-radius:22px;
+  background:transparent;
+  color:#5d7089;
+  font-size:clamp(21px,5vw,28px);
+  font-weight:800;
+  cursor:pointer;
+}
+.how-operation-tab.active{
+  background:#fff;
+  color:#245b9c;
+  box-shadow:0 5px 14px rgba(38,91,151,.12);
+}
+.how-operation-tab:focus-visible{outline:4px solid #8db7f5;outline-offset:2px}
+.how-operation-steps{display:grid;gap:14px}
+.how-step{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  min-height:116px;
+  padding:16px 18px;
+  border:1px solid #d5e3f2;
+  border-radius:27px;
+  background:rgba(255,255,255,.94);
+  box-shadow:0 3px 9px rgba(36,91,151,.045);
+  box-sizing:border-box;
+}
+.how-step-number{
+  flex:0 0 62px;
+  width:62px;height:62px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#32a5ff,#0750bf);
+  color:#fff;
+  font-size:27px;
+  font-weight:800;
+  box-shadow:0 5px 12px rgba(0,95,201,.2);
+}
+.how-step-content{min-width:0}
+.how-step-content h3{
+  margin:0 0 7px;
+  color:#102e59;
+  font-size:clamp(18px,4.3vw,24px);
+  line-height:1.22;
+  font-weight:800;
+}
+.how-step-content p{
+  margin:0;
+  color:#758397;
+  font-size:clamp(15px,3.7vw,19px);
+  line-height:1.42;
+}
+body.theme-night .how-operation{
+  background:#193454!important;border-color:#456384!important;
+}
+body.theme-night .how-operation-title{color:#fff!important}
+body.theme-night .how-operation-tabs{background:#25476f!important;border-color:#456384!important}
+body.theme-night .how-operation-tab{color:#e6effb!important}
+body.theme-night .how-operation-tab.active{background:#f7faff!important;color:#174b88!important}
+body.theme-night .how-step{background:#203f60!important;border-color:#547393!important}
+body.theme-night .how-step-content h3{color:#fff!important}
+body.theme-night .how-step-content p{color:#e0eaf6!important}
+@media(max-width:420px){
+ .how-operation{padding:15px 12px 17px;border-radius:24px}
+ .how-operation-title{padding:17px 18px;min-height:68px;border-radius:22px}
+ .how-operation-tabs{padding:7px;border-radius:22px;margin-bottom:16px}
+ .how-operation-tab{min-height:72px;border-radius:17px}
+ .how-operation-steps{gap:11px}
+ .how-step{gap:13px;min-height:105px;padding:14px 12px;border-radius:22px}
+ .how-step-number{flex-basis:54px;width:54px;height:54px;font-size:24px}
+}
+
+/* Optimisation mobile limitée à la page d'accueil */
+@media (max-width:600px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ .app{width:100%;max-width:100%;padding-bottom:76px}
+ header{height:68px!important;padding:0 14px!important}
+ .head-icon{width:42px!important;height:42px!important;border-radius:13px!important;font-size:20px!important}
+ .head-icon svg{width:22px!important;height:22px!important}
+ .brand{font-size:20px!important;letter-spacing:0!important}
+ main{padding:14px 12px!important}
+ .balance{padding:13px!important;border-radius:18px!important}
+ .address-card{padding:9px!important;border-radius:18px!important}
+ .address-main-title{min-height:48px!important;padding:8px 10px!important;gap:8px!important;font-size:12px!important;border-radius:14px!important}
+ .exchange-mark{width:28px!important;height:28px!important;flex-basis:28px!important;padding-right:6px!important}
+ .address-content{gap:7px!important;padding:11px 2px 5px!important}
+ .address-map-mark{width:54px!important;flex-basis:54px!important}
+ .address-title{font-size:10px!important;padding:7px 8px!important;margin-bottom:8px!important}
+ .address-line{gap:5px!important;margin:7px 0!important}
+ .address-icon{width:20px!important;height:20px!important;flex-basis:20px!important}
+ .address-detail b{font-size:9px!important}
+ .address-detail span{font-size:11px!important}
+ .payment-methods-card{margin-top:10px!important;padding:9px 7px!important;gap:5px!important;border-radius:17px!important}
+ .payment-brand{min-height:44px!important;border-radius:11px!important;font-size:13px!important}
+ .payment-separator{height:38px!important}
+ .actions{gap:9px!important;margin-top:10px!important}
+ .action{height:88px!important;border-radius:14px!important;gap:3px!important}
+ .action .symbol{font-size:25px!important;margin-bottom:0!important}
+ .action-label{font-size:16px!important;letter-spacing:0!important}
+ .action-subtitle{font-size:10px!important}
+ .how-operation{margin:16px 0 20px!important;padding:13px 10px 14px!important;border-radius:20px!important}
+ .how-operation-title{min-height:0!important;padding:13px 14px!important;margin-bottom:13px!important;border-radius:16px!important;font-size:19px!important;line-height:1.2!important}
+ .how-operation-tabs{padding:6px!important;gap:6px!important;margin-bottom:13px!important;border-radius:17px!important}
+ .how-operation-tab{min-height:55px!important;border-radius:13px!important;font-size:18px!important}
+ .how-operation-steps{gap:9px!important}
+ .how-step{min-height:78px!important;padding:10px 9px!important;gap:11px!important;border-radius:16px!important}
+ .how-step-number{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:19px!important}
+ .how-step-content h3{font-size:15px!important;line-height:1.2!important;margin-bottom:4px!important}
+ .how-step-content p{font-size:13px!important;line-height:1.35!important}
+ .bottom{height:64px!important}
+ .bottom button{min-width:0!important;flex:1!important;gap:2px!important;padding:4px!important}
+ .bottom-icon{font-size:22px!important;line-height:22px!important}
+ .bottom button svg{width:21px!important;height:21px!important}
+ .bottom-label{font-size:10px!important;line-height:12px!important}
+}
+@media(max-width:380px){
+ .brand{font-size:18px!important}
+ main{padding-left:10px!important;padding-right:10px!important}
+ .how-operation-title{font-size:17px!important}
+ .how-step-content h3{font-size:14px!important}
+ .how-step-content p{font-size:12px!important}
+ .action-label{font-size:15px!important}
+}
+
+/* Taille finale du titre ADRESSE DE RETRAIT sur l'accueil : priorité aux règles responsive précédentes */
+#homePage .address-card .address-title{font-size:clamp(22px,5.6vw,25px)!important;}
+
+/* Titre DÉPÔT & RETRAIT INSTANTANÉ : légèrement agrandi, sans retour à la ligne */
+#homePage .address-card > .label{font-size:clamp(17px,4.8vw,21px)!important;white-space:nowrap!important;letter-spacing:-.25px!important;padding-left:6px!important;padding-right:6px!important;}
+
+/* Même taille de police pour les deux titres de l'encadré d'accueil */
+#homePage .address-card > .label,
+#homePage .address-card > .address-title{font-size:clamp(17px,4.8vw,21px)!important;}
+
+/* Opérateurs disponibles sur la page d'accueil */
+ .available-operators{width:100%;margin:16px 0 0;padding:13px 10px 14px;border:1px solid #d6e6f8;border-radius:20px;background:linear-gradient(145deg,#f5f9ff 0%,#e5f0ff 100%);box-shadow:0 8px 24px rgba(36,91,151,.07);box-sizing:border-box;text-align:center}
+ .available-operators h2{margin:0 0 12px;padding:13px 14px;min-height:0;border-radius:16px;background:linear-gradient(105deg,#12346f 0%,#087de0 100%);color:#fff;font-size:19px;line-height:1.2;font-weight:800;text-align:left;display:flex;align-items:center;}
+.operator-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+.operator-logo{position:relative;min-width:0;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:900;box-shadow:0 3px 10px #1b31501a}
+.operator-mtn{background:#ffd52b;color:#07549b}.operator-mtn span{display:inline-block;background:#07549b;color:#ffdf38;border-radius:50%;padding:7px 10px;font-size:19px;font-style:italic}
+.operator-moov{background:#ff780c;color:#fff}.operator-moov span{font-size:22px;font-style:italic}.operator-moov i{position:absolute;right:18%;top:12px;width:13px;height:30px;border-right:4px solid #fff;border-radius:0 100% 100% 0;transform:rotate(-18deg)}
+.operator-celtiis{background:#07539a;color:#fff;font-style:italic}.operator-celtiis span{font-size:19px}.operator-celtiis i{position:absolute;top:12px;right:18%;width:15px;height:10px;border-top:3px solid #8bc63f;border-radius:70% 70% 0 0;transform:rotate(18deg)}
+.operators-country-note{display:block;margin:7px 0 0;padding:2px 0;font-size:10px;line-height:1.4;font-weight:700;color:#334b68;text-align:left}
+@media(max-width:390px){.operator-logos{gap:7px}.operator-logo{height:52px;border-radius:12px}.operator-mtn span{font-size:16px;padding:6px 8px}.operator-moov span{font-size:19px}.operator-celtiis span{font-size:16px}}
+
+/* Tableau de bord administrateur */
+#adminLogin .admin-login-card.admin-dashboard-mode{max-width:none;width:100%;text-align:left;padding:24px 18px}
+.admin-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 16px}
+.admin-dashboard-heading h3{font-size:22px;color:#17243a;margin:0 0 5px}
+.admin-dashboard-heading p{font-size:12px;line-height:1.4;color:#718096;margin:0}
+.admin-refresh{flex:none;border:0;border-radius:10px;background:#e5f1e8;color:#176b39;padding:11px 12px;font-weight:800;font-size:12px;cursor:pointer}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.admin-stat{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px 12px;box-shadow:0 3px 12px #263b5908}
+.admin-stat span{display:block;color:#718096;font-size:11px;font-weight:700;line-height:1.3}
+.admin-stat strong{display:block;color:#17243a;font-size:25px;margin-top:6px;font-variant-numeric:tabular-nums}
+.admin-dashboard-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;margin:0 0 8px;scrollbar-width:thin}
+.admin-dashboard-tabs button{flex:none;border:1px solid #d8e0ea;border-radius:20px;background:#fff;color:#536176;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.admin-dashboard-tabs button.active{background:#102a53;border-color:#102a53;color:#fff}
+.admin-dashboard-section{display:block}
+.admin-data-card{background:#fff;border:1px solid #e2e7ef;border-radius:16px;padding:14px 12px;margin:0 0 14px;box-shadow:0 4px 14px #263b5908}
+.admin-data-card h4{font-size:15px;color:#17243a;margin:0 0 13px}
+.admin-table-wrap{width:100%;overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:580px;font-size:12px;text-align:left}
+.admin-table th{background:#f2f5f9;color:#536176;font-size:11px;font-weight:800;white-space:nowrap}
+.admin-table th,.admin-table td{padding:11px 9px;border-bottom:1px solid #edf0f4;vertical-align:middle}
+.admin-table td{color:#344054;max-width:180px;overflow-wrap:anywhere}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-status{display:inline-block;border-radius:20px;padding:5px 8px;background:#edf1f6;color:#536176;font-size:10px;font-weight:800;white-space:nowrap}
+.admin-status.success,.admin-status.approved,.admin-status.confirmed,.admin-status.paid{background:#e0f5e5;color:#176b39}
+.admin-status.pending,.admin-status.processing,.admin-status.review,.admin-status.unknown,.admin-status.verification_required{background:#fff3d8;color:#855b08}
+.admin-status.failed,.admin-status.rejected,.admin-status.cancelled{background:#fde8e7;color:#a3312b}
+.admin-empty{padding:22px 12px;text-align:center;color:#7b8492;font-size:12px;line-height:1.5}
+.admin-loading{padding:14px;color:#7b8492;font-size:12px}
+.admin-readonly-note{font-size:11px;line-height:1.5;color:#687385;background:#f1f4f8;border-radius:10px;padding:11px;margin:12px 0}
+.admin-logout{margin-top:8px}
+@media(min-width:560px){.admin-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#adminLogin .admin-login-card.admin-dashboard-mode{padding:28px 24px}.admin-data-card{padding:18px}}
+@media(max-width:390px){.admin-dashboard-heading h3{font-size:19px}.admin-refresh{padding:10px;font-size:11px}.admin-stat{padding:11px 9px}.admin-stat strong{font-size:22px}}
+
+
+/* Navigation dédiée au tableau de bord administrateur */
+.admin-mobile-menu-button{display:none;flex:none;width:48px;height:48px;align-items:center;justify-content:center;margin:12px 0 8px;background:#fff!important;color:#102A53!important;border:1px solid #d8e2ef!important;border-radius:14px!important;padding:0!important;cursor:pointer}
+.admin-mobile-menu-button svg{stroke:#102A53!important}
+.admin-menu-overlay{display:none}
+.admin-workspace{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px;align-items:start;margin-top:12px}
+.admin-sidebar{position:sticky;top:14px;min-width:0;background:#102a53;color:#fff;border-radius:16px;padding:17px 12px;min-height:440px;display:flex;flex-direction:column;box-shadow:0 8px 22px #102a531c}
+.admin-sidebar-brand{display:flex;flex-direction:column;gap:5px;padding:5px 8px 18px;border-bottom:1px solid #ffffff25}
+.admin-sidebar-brand strong{font-size:13px;letter-spacing:.45px;line-height:1.4}
+.admin-sidebar-brand span{font-size:10px;letter-spacing:1.3px;color:#b8c8df;font-weight:800}
+.admin-sidebar-label{font-size:9px;letter-spacing:1.2px;color:#aebed5;font-weight:900;padding:18px 8px 9px}
+.admin-sidebar-nav{display:flex;flex-direction:column;gap:5px}
+.admin-sidebar-nav button{display:flex;align-items:center;gap:11px;width:100%;min-height:43px;border:0;border-radius:9px;padding:10px 9px;background:transparent;color:#dce6f3;text-align:left;font-size:11px;font-weight:750;line-height:1.3;cursor:pointer}
+.admin-sidebar-nav button>span{width:22px;flex:none;text-align:center;font-size:19px;line-height:1;color:#a9c2e3}
+.admin-sidebar-nav button:hover{background:#ffffff12}
+.admin-sidebar-nav button.active{background:#fff;color:#102a53;box-shadow:0 3px 10px #071a3533}
+.admin-sidebar-nav button.active>span{color:#168a45}
+.admin-sidebar-footer{display:flex;align-items:center;gap:8px;margin-top:auto;padding:18px 8px 5px;border-top:1px solid #ffffff25;color:#c5d4e8;font-size:10px;line-height:1.4}
+.admin-online-dot{width:8px;height:8px;border-radius:50%;background:#45d483;box-shadow:0 0 0 3px #45d48324;flex:none}
+.admin-workspace-content{min-width:0}
+.admin-workspace-content .admin-stats-grid{margin-top:0}
+.admin-workspace-content .admin-dashboard-section{min-width:0}
+@media(max-width:700px){
+ .admin-mobile-menu-button{display:flex}
+ .admin-workspace{display:block;margin-top:0}
+ .admin-sidebar{display:flex;position:fixed;z-index:41;top:0;bottom:0;left:0;width:min(270px,74vw);min-height:100vh;margin:0;padding:22px 16px;border-radius:0;background:#fff;color:#20232b;box-shadow:8px 0 30px #10182825;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto}
+ .admin-sidebar.mobile-open{transform:translateX(0)}
+ .admin-sidebar-brand{background:#102A53;color:#fff;margin:-22px -16px 0;padding:22px 22px 18px}
+ .admin-sidebar-brand span{color:#b8c8df}
+ .admin-sidebar-label{padding-top:18px;color:#7b8798}
+ .admin-sidebar-nav{display:flex;flex-direction:column}
+ .admin-sidebar-nav button{font-size:14px;min-height:43px;padding:10px;color:#20232b}
+ .admin-sidebar-nav button>span{color:#168a45}
+ .admin-sidebar-nav button.active{background:#eaf5ed;color:#102a53;box-shadow:none}
+ .admin-sidebar-footer{margin-top:auto;padding-top:16px;color:#64748b;border-color:#e2e8f0}
+ .admin-menu-overlay.open{display:block;position:fixed;inset:0;z-index:40;background:#10182880}
+ .admin-workspace-content .admin-stats-grid{margin-top:0}
+}
+
+
+/* Indicateur de sélection : contour bleu nuit et halo de la couleur du réseau */
+.network[aria-pressed="true"]{
+  outline:4px solid #082b50!important;
+  outline-offset:3px!important;
+  filter:none!important;
+  position:relative!important;
+  z-index:2!important;
+}
+.network-mtn[aria-pressed="true"]{box-shadow:0 0 0 5px #ffd52b!important}
+.network-moov[aria-pressed="true"]{box-shadow:0 0 0 5px #ff780c!important}
+.network-celtiis[aria-pressed="true"]{box-shadow:0 0 0 5px #07539a!important}
+
+/* Supprimer le flash bleu de sélection tactile sur les opérateurs */
+.network,
+.network *{
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-touch-callout:none!important;
+  -webkit-user-select:none!important;
+  user-select:none!important;
+}
+.network{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  touch-action:manipulation!important;
+}
+.network:focus{outline:none!important}
+.network[aria-pressed="true"]:focus{
+  outline:4px solid #082b50!important;
+  outline-offset:3px!important;
+}
+
+
+/* Titre en haut, puis Retour à gauche et Support à droite sur la ligne dessous */
+.operation-panel-head{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:12px!important}
+.operation-panel-head>h2{display:block!important;order:1!important;width:100%!important;margin:0!important}
+.operation-panel-head>.operation-panel-actions{display:flex!important;order:2!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:12px!important}
+.operation-panel-actions{justify-content:flex-start!important}
+.operation-panel-actions .back-button{order:1!important;align-self:center!important;margin:0 auto 0 0!important;flex:0 0 auto!important}
+.operation-panel-actions .support-shortcut{order:2!important;align-self:center!important;margin:0 0 0 auto!important;flex:0 0 44px!important}
+.support-shortcut{width:44px!important;height:44px!important;flex:0 0 44px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:12px!important;background:#0b3b68!important;color:#fff!important;box-shadow:0 3px 9px #102a5330!important;cursor:pointer!important}
+.support-shortcut svg{width:24px!important;height:24px!important;fill:none!important;stroke:#fff!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.support-shortcut:active{transform:scale(.96)!important}
+
+
+/* Espacement des opérateurs pour éviter le chevauchement des halos de sélection */
+.networks{
+  column-gap:18px!important;
+  row-gap:18px!important;
+  padding-left:16px!important;
+  padding-right:16px!important;
+}
+.network{z-index:0!important}
+.network[aria-pressed="true"]{z-index:1!important}
+@media(max-width:390px){
+  .networks{column-gap:14px!important;row-gap:14px!important;padding-left:12px!important;padding-right:12px!important}
+}
+
+/* Fenêtre de suivi des dépôts : aucun message technique du prestataire */
+.deposit-status{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;margin:0;padding:20px;background:rgba(9,22,40,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.deposit-status.hidden{display:none!important}
+.deposit-status-view{position:relative;width:min(100%,420px);max-height:min(82dvh,580px);overflow-y:auto;padding:58px 20px 24px;border:1px solid #cfe0f5;border-radius:22px;background:#f4f9ff;text-align:center;box-shadow:0 18px 55px rgba(8,25,48,.28)}
+.deposit-status-view h3{margin:13px 0 9px;font-size:19px;font-weight:900;letter-spacing:.35px;color:#17477d}
+.deposit-status-view p{margin:0 auto 20px;max-width:390px;font-size:14px;line-height:1.55;color:#52657d}
+#depositFailedCredit.deposit-status-view p{white-space:pre-line}
+.status-symbol{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900}
+.status-loading{border:5px solid #d9eaff;border-top-color:#55a8f5;animation:depositSpin .9s linear infinite}
+.status-check{background:#dcf7e5;color:#159447;border:2px solid #a9e8bd}
+.status-cross{background:#fff0e8;color:#c25b30;border:2px solid #f5c6ad}
+.status-button{min-height:48px;padding:13px 24px;border:0;border-radius:12px;background:#5aa9f5;color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 5px 13px rgba(57,133,211,.18)}
+.status-button:disabled{opacity:.65;cursor:wait}
+#depositSuccess.deposit-status-view{background:linear-gradient(145deg,#f1fff5,#e3f8e9);border-color:#a9dfb8}
+#depositSuccess.deposit-status-view h3{color:#168044}
+#depositSuccess .status-button{background:#168a45;box-shadow:0 5px 13px rgba(22,138,69,.18)}
+#depositFailedCredit.deposit-status-view{background:#fff8f3;border-color:#f2d3c1}
+#depositFailedCredit h3{color:#dc2626}
+#depositFailedCredit .status-cross{width:64px;height:64px;margin:8px auto 16px;border-radius:50%;display:grid;place-items:center;background:#fee2e2;color:#dc2626;border:2px solid #fca5a5;font-size:38px;font-weight:800;line-height:1}
+/* Bouton X commun à toutes les fenêtres de statut */
+.deposit-status-close{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:#e8eef6;color:#29415f;font-size:27px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.deposit-status-close:focus-visible{outline:3px solid #5aa9f5;outline-offset:2px}
+#depositFailedCredit .deposit-status-close{background:#f1e2da;color:#7a3925}
+@keyframes depositSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.status-loading{animation:none;border-top-color:#55a8f5}}
+
+/* Correctif final : les formulaires Dépôt et Retrait s'ouvrent en plein écran,
+   indépendamment de leur position dans le contenu de la page d'accueil. */
+body.panel-open #deposit.panel.active,
+body.panel-open #withdraw.panel.active{
+  display:block!important;
+  position:fixed!important;
+  inset:0 auto 0 50%!important;
+  transform:translateX(-50%)!important;
+  width:min(720px,100%)!important;
+  max-width:720px!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  max-height:100dvh!important;
+  margin:0!important;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  border-radius:0!important;
+  z-index:50!important;
+  box-shadow:0 0 0 100vmax #f5f6f8!important;
+}
+body.panel-open #deposit.panel.active form,
+body.panel-open #withdraw.panel.active form{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+}
+@media(max-width:600px){
+  body.panel-open #deposit.panel.active,
+  body.panel-open #withdraw.panel.active{
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+}
+
+
+/* Fenêtre de confirmation du retrait validé par 1XBET */
+#withdrawSuccessModal{display:none;position:fixed;inset:0;z-index:1000;background:#10182880;align-items:center;justify-content:center;padding:20px}
+#withdrawSuccessModal.show{display:flex}
+.withdraw-success-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:25px 20px;box-shadow:0 18px 55px #10182835;text-align:center;color:#20232b}
+.withdraw-success-icon{display:block;width:54px;height:54px;margin:0 auto 10px;color:#16a34a}
+.withdraw-success-title{margin:0 0 15px;color:#16a34a;font-size:21px;font-weight:800}
+.withdraw-success-code{margin:0 0 8px;font-size:clamp(11px,3.5vw,14px);font-weight:800;white-space:nowrap}
+.withdraw-success-progress{margin:0 0 20px;color:#888;font-size:9px;font-weight:400}
+.withdraw-success-reference{margin:0 0 18px;text-align:left;font-size:13px;overflow-wrap:anywhere;line-height:1.5}
+.withdraw-success-amount-label{margin:0 0 5px;font-size:14px;font-weight:700}
+.withdraw-success-amount{margin:0 0 22px;color:#000;font-size:18px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.withdraw-success-close{width:100%;border:0;border-radius:11px;background:#16a34a;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
+
+/* Fenêtre de code de retrait refusé par 1XBET */
+#withdrawInvalidModal{display:none;position:fixed;inset:0;z-index:1001;background:#10182880;align-items:center;justify-content:center;padding:20px}
+#withdrawInvalidModal.show{display:flex}
+.withdraw-invalid-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:28px 20px;box-shadow:0 18px 55px #10182835;text-align:center;color:#20232b}
+.withdraw-invalid-icon{display:block;width:58px;height:58px;margin:0 auto 14px;color:#dc2626}
+.withdraw-invalid-title{margin:0 0 15px;color:#dc2626;font-size:clamp(16px,4.8vw,21px);font-weight:900}
+.withdraw-invalid-text{margin:0 0 10px;font-size:15px;line-height:1.5}
+.withdraw-invalid-instruction{margin:0 0 22px;font-size:15px;line-height:1.5}
+.withdraw-invalid-close{width:100%;border:0;border-radius:11px;background:#dc2626;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app" id="appView">
+<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
+<main id="homePage">
+<section class="balance">
+<div class="address-card">
+<div class="label">DÉPÔT &amp; RETRAIT INSTANTANÉ</div>
+<div class="address-divider"></div>
+<div class="address-title">ADRESSE DE RETRAIT</div>
+<div class="address-info-grid">
+  <div class="address-info-item">
+    <span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span class="address-detail"><span><b>VILLE</b> :</span><span>Porto-Novo</span></span>
+  </div>
+  <div class="address-info-separator" aria-hidden="true"></div>
+  <div class="address-info-item">
+    <span class="address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg></span>
+    <span class="address-detail"><span><b>RUE</b> :</span><span>DulonBet Service</span></span>
+  </div>
+</div>
+</div>
+
+</section>
+<div class="actions">
+<button class="action deposit" onclick="openPanel('deposit')"><span class="symbol">⇩</span><span class="action-label">DÉPÔT</span><span class="action-subtitle">Recharger mon compte</span></button>
+<button class="action withdraw" onclick="openPanel('withdraw')"><span class="symbol">⇧</span><span class="action-label">RETRAIT</span><span class="action-subtitle">Retirer mon argent</span></button>
+</div>
+<section class="available-operators" aria-label="Opérateurs mobiles disponibles">
+  <h2>Opérateurs disponibles</h2>
+  <div class="operator-logos">
+    <div class="operator-logo operator-mtn" aria-label="MTN"><span>MTN</span></div>
+    <div class="operator-logo operator-moov" aria-label="MOOV"><span>moov</span><i aria-hidden="true"></i></div>
+    <div class="operator-logo operator-celtiis" aria-label="CELTIIS"><span>Celtiis</span><i aria-hidden="true"></i></div>
+  </div>
+  <p class="operators-country-note">Disponible dans 7 pays d’Afrique.</p>
+</section>
+<section class="how-operation" aria-labelledby="howOperationTitle">
+  <h2 id="howOperationTitle" class="how-operation-title">Comment effectuer une opération ?</h2>
+  <div class="how-operation-tabs" role="tablist" aria-label="Type d'opération">
+    <button type="button" id="howDepositTab" class="how-operation-tab active" role="tab" aria-selected="true" aria-controls="howDepositSteps" onclick="showOperationSteps('deposit')">Dépôt</button>
+    <button type="button" id="howWithdrawTab" class="how-operation-tab" role="tab" aria-selected="false" aria-controls="howWithdrawSteps" onclick="showOperationSteps('withdraw')">Retrait</button>
+  </div>
+  <div id="howDepositSteps" class="how-operation-steps" role="tabpanel" aria-labelledby="howDepositTab">
+    <article class="how-step">
+      <span class="how-step-number">1</span>
+      <div class="how-step-content"><h3>Renseigne ta demande</h3><p>Saisis ton identifiant 1XBET, le montant et ton numéro Mobile Money.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">2</span>
+      <div class="how-step-content"><h3>Choisis ton opérateur</h3><p>Sélectionne MTN MoMo, Moov Money ou Celtiis Cash.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">3</span>
+      <div class="how-step-content"><h3>Effectue le paiement</h3><p>Suis les instructions de paiement affichées, puis soumets ta demande.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">4</span>
+      <div class="how-step-content"><h3>Confirmation</h3><p>Après vérification, consulte le statut de ta demande.</p></div>
+    </article>
+  </div>
+  <div id="howWithdrawSteps" class="how-operation-steps hidden" role="tabpanel" aria-labelledby="howWithdrawTab">
+    <article class="how-step">
+      <span class="how-step-number">1</span>
+      <div class="how-step-content"><h3>Génère ton code de retrait</h3><p>Depuis ton compte 1XBET, crée le code de retrait.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">2</span>
+      <div class="how-step-content"><h3>Remplis ta demande</h3><p>Indique ton identifiant, le montant et ton numéro Mobile Money.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">3</span>
+      <div class="how-step-content"><h3>Transmets le code</h3><p>Saisis le code de retrait demandé, jamais ton mot de passe 1XBET.</p></div>
+    </article>
+    <article class="how-step">
+      <span class="how-step-number">4</span>
+      <div class="how-step-content"><h3>Reçois ton paiement</h3><p>Après contrôle et validation de la demande, le paiement est effectué.</p></div>
+    </article>
+  </div>
+</section>
+<section id="history" class="panel menu-page">
+<div id="historyLookupPage">
+ <div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>HISTORIQUE DES OPÉRATIONS</h2></div>
+ <div class="history-lock-card">
+  <div class="history-lock-icon" aria-hidden="true">🔒</div>
+  <h3>Accès sécurisé à votre historique</h3>
+  <p>Veuillez saisir l'ID-1XBET utilisé lors de vos opérations sur BET-RECHARGE.</p>
+  <form onsubmit="consultHistory(event)">
+   <div class="field"><label for="historyIdInput">Votre ID-1XBET</label><input id="historyIdInput" type="text" inputmode="text" autocomplete="off" placeholder="Saisir votre ID-1XBET" minlength="3" maxlength="40" required></div>
+   <button class="primary" type="submit">Consulter</button>
+  </form>
+  <div class="history-security-note">🔐 Vos opérations doivent être vérifiées par le système avant affichage.</div>
+ </div>
+</div>
+<div id="historyResultsPage" class="hidden">
+ <div class="panel-head"><button type="button" class="back-button" onclick="backToHistoryLookup()">← Retour</button><h2>Vos opérations</h2></div>
+ <div class="history-id-banner">Historique pour l'ID-1XBET : <strong id="historyRequestedId"></strong></div>
+ <div id="historyResultsMessage" class="history-empty-state"><div class="history-empty-icon">🗂️</div><strong>Historique non disponible</strong><p>La consultation des opérations réelles sera activée après connexion à la base de données sécurisée.</p></div>
+</div>
+</section>
+
+<section id="support" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Service client</h2></div><p>Besoin d'aide concernant un dépôt ou un retrait ?</p><div class="notice show">Les coordonnées et le canal de contact du service client seront ajoutés ici.</div></section>
+<section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>BET-RECHARGE</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
+
+<section id="deposit" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN DÉPÔT</h2><div class="operation-panel-actions"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><button type="button" class="support-shortcut" onclick="openSupportWhatsApp()" aria-label="Contacter le service client" title="Contacter le service client"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="11" width="4" height="8" rx="2"/><rect x="17" y="11" width="4" height="8" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></button></div></div><form onsubmit="submitDeposit(event)">
+<div class="field"><label>ID-1XBET</label><input id="depositXbetId" inputmode="numeric" pattern="[0-9]{1,20}" placeholder="Ex : 123456789" required></div>
+<div class="field"><label>Montant (FCFA)</label><input id="depositAmount" type="number" min="100" max="2000000" step="1" placeholder="Ex : 1000" required><div class="small">Montant minimum : 100 F · Maximum : 2 000 000 F</div></div>
+<div class="field"><label>Pays</label><select id="depositCountry" required><option value="BJ" selected>Bénin</option><option value="TG">Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
+<div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" aria-pressed="true" onclick="pick(this,'depNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'depNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'depNet')"><span>Celtiis</span><i></i></button></div><input id="depNet" type="hidden" value="MTN" required></div>
+<div class="field"><label>Numéro de téléphone</label><input id="depositPhone" type="tel" inputmode="tel" placeholder="Ex : 0197000000" required></div>
+<button class="primary" type="submit">Payer &amp; recharger</button>
+<div id="depositStatus" class="deposit-status hidden" aria-live="polite">
+ <div id="depositPending" class="deposit-status-view hidden">
+  <button type="button" class="deposit-status-close" onclick="closeDepositStatus()" aria-label="Fermer la fenêtre">×</button>
+  <div class="status-symbol status-loading" aria-hidden="true"></div>
+  <h3>PAIEMENT ENCOURS</h3><p>Veuillez confirmer le paiement sur l'écran de votre téléphone.</p>
+  <button id="depositFollowButton" type="button" class="status-button" onclick="followDeposit()">Suivi</button>
+ </div>
+ <div id="depositSuccess" class="deposit-status-view hidden">
+  <button type="button" class="deposit-status-close" onclick="closeDepositStatus()" aria-label="Fermer la fenêtre">×</button>
+  <div class="status-symbol status-check" aria-hidden="true">✓</div>
+  <h3>PAIEMENT CONFIRMÉ</h3><p id="depositSuccessText">Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.</p>
+  <button type="button" class="status-button" onclick="closeDepositStatus()">Fermer</button>
+ </div>
+ <div id="depositFailedCredit" class="deposit-status-view hidden">
+  <button type="button" class="deposit-status-close" onclick="closeDepositStatus()" aria-label="Fermer la fenêtre">×</button>
+  <div class="status-symbol status-cross" aria-hidden="true">×</div>
+  <h3 id="depositFailedTitle">PAIEMENT NON CONFIRMÉ</h3><p id="depositFailedText">Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.</p>
+  <button type="button" class="status-button" onclick="closeDepositStatus()">Fermer</button>
+ </div>
+</div></form></section>
+<section id="withdraw" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN RETRAIT</h2><div class="operation-panel-actions"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><button type="button" class="support-shortcut" onclick="openSupportWhatsApp()" aria-label="Contacter le service client" title="Contacter le service client"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="11" width="4" height="8" rx="2"/><rect x="17" y="11" width="4" height="8" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></button></div></div><form id="withdrawForm" onsubmit="submitWithdrawal(event)">
+<div class="field"><label for="wdPlayerId">ID-1XBET</label><input id="wdPlayerId" inputmode="numeric" autocomplete="off" placeholder="Ex : 123456789" required></div>
+<div class="field"><label for="wdCode">Code de retrait 1XBET</label><input id="wdCode" type="text" autocomplete="off" placeholder="Code de retrait reçu depuis 1XBET" required><div class="small">Ne saisissez pas votre mot de passe ni un code de connexion.</div></div>
+<div class="field"><label for="wdAmount">Montant (FCFA)</label><input id="wdAmount" type="number" min="900" max="2000000" placeholder="Ex : 1000 F" required><div class="small">Montant minimum : 900 F · Maximum : 2 000 000 F</div></div>
+<div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" aria-pressed="true" onclick="pick(this,'wdNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'wdNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'wdNet')"><span>Celtiis</span><i></i></button></div><input id="wdNet" type="hidden" value="MTN" required></div>
+<div class="field"><label for="wdPhone">Numéro de téléphone</label><input id="wdPhone" type="tel" inputmode="tel" placeholder="Ex : 0197000009" required><div class="small">Vérifiez que ce numéro peut recevoir de l'argent sur le réseau choisi.</div></div>
+<div class="field"><label for="wdName">Nom complet du bénéficiaire</label><input id="wdName" autocomplete="name" placeholder="Nom et prénom" required></div>
+<div class="field"><label>Vérification de sécurité</label><div id="withdrawTurnstile"></div><div id="withdrawSecurityError" class="small" role="status" aria-live="polite"></div><input id="wdTurnstileToken" type="hidden"><div class="small">Cette vérification protège le formulaire contre les robots.</div></div>
+<button class="primary" id="withdrawSubmit" type="submit">Retirer</button><div id="withdrawNotice" class="notice" role="status" aria-live="polite"></div></form></section>
+<section id="adminLogin" class="panel admin-login-panel">
+<div class="admin-login-card">
+<div class="admin-shield" aria-hidden="true">
+<svg viewBox="0 0 24 24" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+<path d="M12 2.8 19 5.6v5.1c0 4.8-2.9 8.4-7 10.5-4.1-2.1-7-5.7-7-10.5V5.6l7-2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="8.8" y="10.4" width="6.4" height="5.1" rx="1.1" stroke="currentColor" stroke-width="1.6"/>
+<path d="M10.3 10.4V8.9a1.7 1.7 0 0 1 3.4 0v1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="admin-brand">BET-RECHARGE</div>
+<h2>Se connecter</h2>
+<div class="admin-subtitle">Accès réservé à l'administration</div>
+<form id="adminLoginForm" onsubmit="adminLoginPreview(event)">
+<div class="field"><label>Adresse e-mail administrateur</label><input id="adminEmail" type="email" autocomplete="username" value="betrecharge.admin@gmail.com" required></div>
+<div class="field"><label>Mot de passe</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required></div>
+<button class="primary" id="adminLoginSubmit" type="submit">SE CONNECTER</button>
+<div id="adminLoginError" class="notice" role="alert"></div>
+</form>
+<div id="adminAuthenticated" class="hidden" style="text-align:left">
+ <div class="notice show" style="background:#e0f5e5;border-color:#b9dfc5;color:#176b39">Connexion administrateur réussie.</div>
+ <div class="admin-dashboard-heading">
+  <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de Recharge - Express</p></div>
+  <button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button>
+ </div>
+ <div id="adminDashboardError" class="notice" role="alert"></div>
+ <button type="button" class="head-icon menu-trigger admin-mobile-menu-button" aria-label="Ouvrir le menu administrateur" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div id="adminMenuOverlay" class="admin-menu-overlay" onclick="adminToggleMenu(false)"></div>
+ <div class="admin-workspace">
+  <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu administrateur">
+   <div class="admin-sidebar-brand"><strong>RECHARGE - EXPRESS</strong><span>ADMINISTRATION</span></div>
+   <div class="admin-sidebar-label">MENU PRINCIPAL</div>
+   <nav class="admin-sidebar-nav" aria-label="Navigation du tableau de bord">
+    <button type="button" class="active" data-admin-section="overview" onclick="adminShowSection('overview',this)"><span>▦</span> Vue générale</button>
+    <button type="button" data-admin-section="clients" onclick="adminShowSection('clients',this)"><span>♙</span> Gestion des clients</button>
+    <button type="button" data-admin-section="deposits" onclick="adminShowSection('deposits',this)"><span>↓</span> Gestion des dépôts</button>
+    <button type="button" data-admin-section="withdrawals" onclick="adminShowSection('withdrawals',this)"><span>↑</span> Gestion des retraits</button>
+    <button type="button" data-admin-section="payments" onclick="adminShowSection('payments',this)"><span>▣</span> Paiements FeexPay</button>
+    <button type="button" data-admin-section="operations" onclick="adminShowSection('operations',this)"><span>◷</span> Historique des opérations</button>
+   </nav>
+   <div class="admin-sidebar-footer"><span class="admin-online-dot"></span> Session administrateur active</div>
+  </aside>
+  <div class="admin-workspace-content">
+   <div class="admin-stats-grid">
+    <div class="admin-stat"><span>Clients</span><strong id="adminCountClients">—</strong></div>
+    <div class="admin-stat"><span>Opérations</span><strong id="adminCountOperations">—</strong></div>
+    <div class="admin-stat"><span>Dépôts en attente</span><strong id="adminCountDeposits">—</strong></div>
+    <div class="admin-stat"><span>Retraits en attente</span><strong id="adminCountWithdrawals">—</strong></div>
+    <div class="admin-stat"><span>Paiements en attente</span><strong id="adminCountPayments">—</strong></div>
+   </div>
+   <section id="adminSectionOverview" class="admin-dashboard-section">
+  <div class="admin-data-card"><h4>Activités récentes</h4><div id="adminRecentActivity" class="admin-table-wrap"><p class="admin-loading">Chargement des données…</p></div></div>
+ </section>
+ <section id="adminSectionDeposits" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Demandes de dépôt XBET</h4><div id="adminDepositTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionWithdrawals" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Demandes de retrait XBET</h4><div id="adminWithdrawalTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionPayments" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Paiements FeexPay</h4><p style="font-size:12px;color:#718096;line-height:1.5;margin:-4px 0 12px">Dossier exceptionnel : paiement de 105 FCFA à contrôler.</p><button type="button" id="adminRetry105Button" class="admin-refresh" style="display:block;width:100%;margin:0 0 12px" onclick="adminRetry105Credit()">Vérifier et relancer le crédit de 105 FCFA</button><div id="adminRetry105Result" class="notice" role="status"></div><div id="adminPaymentTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionClients" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Liste des clients</h4><div id="adminClientTable" class="admin-table-wrap"></div></div>
+ </section>
+ <section id="adminSectionOperations" class="admin-dashboard-section hidden">
+  <div class="admin-data-card"><h4>Historique des opérations</h4><div id="adminOperationTable" class="admin-table-wrap"></div></div>
+ </section>
+  </div>
+ </div>
+ <p class="admin-readonly-note">Mode consultation : les paiements et les retraits ne peuvent pas être modifiés depuis ce tableau de bord.</p>
+ <button type="button" class="primary admin-logout" onclick="adminSignOut()">SE DÉCONNECTER</button>
+</div>
+<div id="adminPreviewNote" class="admin-preview-note">Connexion sécurisée par Supabase</div>
+<button type="button" class="admin-back" onclick="closePanel()">← Retour à l'accueil</button>
+</div>
+</section>
+<button class="install-app-entry" id="installAppButton" type="button" onclick="installSiteApp()">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M12 6v8m-3-3 3 3 3-3M10 18h4"/></svg>
+<span>APPLICATION DU SITE</span>
+</button>
+</main>
+<nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil"><span class="bottom-icon">⌂</span><span class="bottom-label">Accueil</span></button><button onclick="navHistory(this)" aria-label="Historique" title="Historique"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span class="bottom-label">Historique</span></button><button onclick="openSupportWhatsApp()" aria-label="Service support" title="Service support"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M3 13v4a2 2 0 0 0 2 2h2v-7H5a2 2 0 0 0-2 2Zm18 0v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2Z"/><path d="M16 19a4 4 0 0 1-4 2h-1"/></svg><span class="bottom-label">Support</span></button></nav>
+<div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
+<aside id="mainMenu" class="main-menu" aria-label="Menu principal">
+ <div class="menu-heading"><strong>BET-RECHARGE</strong><button type="button" onclick="closeMenu()" aria-label="Fermer le menu">×</button></div>
+ <div class="menu-items">
+  <button onclick="navigateMenu('home')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg></span>Accueil</button>
+  <button onclick="navigateMenu('deposit')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg></span>Effectuer un dépôt</button>
+  <button onclick="navigateMenu('withdraw')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 21V8m-5 5 5-5 5 5M4 4h16"/></svg></span>Effectuer un retrait</button>
+  <button onclick="navigateMenu('history')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>Historique des opérations</button>
+  <button onclick="openSupportWhatsApp()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM12 20h3"/></svg></span>Service client</button>
+  <button onclick="navigateMenu('about')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>À propos</button>
+  <button class="menu-admin-item" onclick="openPanel('adminLogin');closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>ADMINISTRATION</button>
+ </div>
+</aside>
+</div>
+<div class="install-welcome" id="installWelcome" role="dialog" aria-modal="true" aria-labelledby="installWelcomeTitle"><div class="install-welcome-card"><div class="install-welcome-icon" aria-hidden="true">📲</div><h2 id="installWelcomeTitle">Installer BET-RECHARGE ?</h2><p>Ajoutez l’application du site sur votre téléphone pour y accéder facilement depuis votre écran d’accueil.</p><div class="install-welcome-actions"><button type="button" class="install-welcome-yes" onclick="acceptSiteInstall()">Installer</button><button type="button" class="install-welcome-later" onclick="dismissSiteInstall()">Plus tard</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+
+const ADMIN_EMAIL = "betrecharge.admin@gmail.com";
+const ADMIN_SUPABASE = window.supabase.createClient(
+ "https://ajbjdzikgeeazhehmfde.supabase.co",
+ "sb_publishable_T2TrhyFpFy2Hf7QsaAbglg_hPXMiKHR",
+ { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+);
+function showAdminAuthenticated(user){
+ const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL;
+ document.getElementById("adminLoginForm").classList.toggle("hidden",allowed);
+ document.getElementById("adminAuthenticated").classList.toggle("hidden",!allowed);
+ document.getElementById("adminPreviewNote").classList.toggle("hidden",allowed);
+ document.querySelector("#adminLogin .admin-login-card").classList.toggle("admin-dashboard-mode",allowed);
+ if(allowed){
+  document.getElementById("adminLoginError").classList.remove("show");
+  document.getElementById("adminPassword").value="";
+  adminLoadDashboard();
+ }
+}
+function adminEscape(value){
+ return String(value??"").replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});
+}
+function adminFormatDate(value){
+ if(!value)return "—";
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?"—":d.toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
+}
+function adminFormatAmount(value,currency){
+ if(value===null||value===undefined||value==="")return "—";
+ const n=Number(value);
+ return Number.isFinite(n)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(n)+" "+(currency||"FCFA"):"—";
+}
+function adminStatus(value){
+ const s=String(value||"inconnu").toLowerCase();
+ return '<span class="admin-status '+adminEscape(s)+'">'+adminEscape(String(value||"Inconnu").replace(/_/g," "))+'</span>';
+}
+function adminRenderTable(targetId,rows,columns,emptyMessage){
+ const target=document.getElementById(targetId);
+ if(!target)return;
+ if(!rows||!rows.length){target.innerHTML='<div class="admin-empty">'+adminEscape(emptyMessage||"Aucune donnée enregistrée pour le moment.")+'</div>';return;}
+ let out='<table class="admin-table"><thead><tr>';
+ columns.forEach(c=>out+='<th>'+adminEscape(c.label)+'</th>');
+ out+='</tr></thead><tbody>';
+ rows.forEach(row=>{
+  out+='<tr>';
+  columns.forEach(c=>{
+   let value=c.render?c.render(row[c.key],row):(row[c.key]??"—");
+   out+='<td>'+(c.raw?value:adminEscape(value))+'</td>';
+  });
+  out+='</tr>';
+ });
+ out+='</tbody></table>';
+ target.innerHTML=out;
+}
+function adminToggleMenu(force){
+ const menu=document.getElementById("adminSidebar");
+ const button=document.querySelector(".admin-mobile-menu-button");
+ const overlay=document.getElementById("adminMenuOverlay");
+ if(!menu||!button||!overlay)return;
+ const open=typeof force==="boolean"?force:!menu.classList.contains("mobile-open");
+ menu.classList.toggle("mobile-open",open);
+ overlay.classList.toggle("open",open);
+ button.setAttribute("aria-expanded",String(open));
+}
+function adminShowSection(name,button){
+ document.querySelectorAll(".admin-dashboard-section").forEach(el=>el.classList.add("hidden"));
+ const section=document.getElementById("adminSection"+name.charAt(0).toUpperCase()+name.slice(1));
+ if(section)section.classList.remove("hidden");
+ document.querySelectorAll(".admin-sidebar-nav button").forEach(el=>el.classList.toggle("active",el.dataset.adminSection===name));
+ adminToggleMenu(false);
+}
+async function adminRetry105Credit(){
+ const button=document.getElementById("adminRetry105Button");
+ const result=document.getElementById("adminRetry105Result");
+ if(!button||!result)return;
+ if(!confirm("Confirmer la vérification du paiement existant de 105 FCFA et, uniquement si les contrôles de sécurité sont validés, la tentative de crédit 1XBET ? Aucun nouveau paiement MTN ne sera demandé."))return;
+ button.disabled=true;button.textContent="Vérification en cours…";
+ result.classList.remove("show");result.textContent="";
+ try{
+  const {data,error}=await ADMIN_SUPABASE.auth.getSession();
+  if(error)throw error;
+  const session=data?.session;
+  if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL||session.user?.app_metadata?.role!=="admin")throw new Error("Session administrateur invalide. Reconnectez-vous.");
+  const response=await fetch("https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-admin-retry-credit",{
+   method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+   body:JSON.stringify({reference:"BR-02b0d0ca-9d1e-44b4-a8ce-c308a10ed399"})
+  });
+  const body=await response.json().catch(()=>({}));
+  if(!response.ok||!body.ok)throw new Error(body.message||body.error||"Vérification impossible. Consultez les journaux administrateur.");
+  result.textContent=body.message||"Résultat reçu. Actualisez le tableau pour voir le statut.";
+  result.classList.add("show");
+  await adminLoadDashboard();
+ }catch(error){
+  result.textContent=String(error?.message||error);
+  result.classList.add("show");
+ }finally{
+  button.disabled=false;button.textContent="Vérifier et relancer le crédit de 105 FCFA";
+ }
+}
+async function adminWithdrawalAction(action,reference,transferReference){
+ const {data,error}=await ADMIN_SUPABASE.auth.getSession();
+ if(error)throw error;
+ const session=data?.session;
+ if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL||session.user?.app_metadata?.role!=="admin")throw new Error("Session administrateur invalide. Reconnectez-vous.");
+ const response=await fetch("https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/xbet-payout",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+  body:JSON.stringify({action,reference,transfer_reference:transferReference})
+ });
+ const body=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(body.message||body.error||"Action de retrait impossible.");
+ return body;
+}
+async function adminSendWithdrawalToCashdesk(reference){
+ if(!confirm("Envoyer maintenant la demande à l'API 1XBET pour retirer le montant vers la caisse opérationnelle ? Cette action peut déclencher un vrai mouvement d'argent. Ne confirme que si le retrait a été vérifié."))return;
+ try{
+  const result=await adminWithdrawalAction("send_to_cashdesk",reference);
+  alert(result.message||"Réponse reçue : "+(result.status||"inconnu"));
+  await adminLoadDashboard();
+ }catch(error){alert(error.message||"Erreur pendant le traitement du retrait.");}
+}
+async function adminConfirmManualMomoPaid(reference){
+ const transferReference=prompt("Après avoir effectué le transfert MoMo depuis ton compte, saisis la référence de transaction MoMo :");
+ if(!transferReference||transferReference.trim().length<4){alert("Confirmation annulée. La référence du transfert est obligatoire.");return;}
+ if(!confirm("Confirmer que le client a réellement reçu son paiement Mobile Money ? Cette action clôturera le retrait."))return;
+ try{
+  const result=await adminWithdrawalAction("mark_momo_paid",reference,transferReference.trim());
+  alert(result.message||"Paiement manuel enregistré.");
+  await adminLoadDashboard();
+ }catch(error){alert(error.message||"Impossible d'enregistrer le paiement.");}
+}
+async function adminLoadDashboard(){
+ const errorBox=document.getElementById("adminDashboardError");
+ const refresh=document.querySelector(".admin-refresh");
+ if(errorBox){errorBox.classList.remove("show");errorBox.textContent="";}
+ if(refresh){refresh.disabled=true;refresh.textContent="Chargement…";}
+ try{
+  const {data:sessionData,error:sessionError}=await ADMIN_SUPABASE.auth.getSession();
+  if(sessionError)throw sessionError;
+  const session=sessionData?.session;
+  if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL)throw new Error("Votre session administrateur a expiré. Reconnectez-vous.");
+  if(session.user?.app_metadata?.role!=="admin")throw new Error("Le rôle administrateur n'est pas présent dans votre session. Déconnectez-vous puis reconnectez-vous pour actualiser vos droits.");
+  const [clients,operations,deposits,withdrawals,payments,pendingDeposits,pendingWithdrawals,pendingPayments]=await Promise.all([
+   ADMIN_SUPABASE.from("profiles").select("client_id,full_name,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("operations").select("operation_type,amount,currency,payment_method,reference,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_deposit_requests").select("payment_reference,player_id,amount_fcfa,confirmed_amount_fcfa,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,customer_name,status,momo_transfer_reference,created_at",{count:"exact"}).neq("status","rejected").order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference,player_id,amount_fcfa,phone,network,status,credit_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("xbet_deposit_requests").select("id",{count:"exact",head:true}).in("status",["processing","review"]),
+   ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("id",{count:"exact",head:true}).in("status",["pending","processing","verification_required","review","unknown","xbet_validated"]),
+   ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference",{count:"exact",head:true}).in("status",["pending","processing","unknown"])
+  ]);
+  const results=[clients,operations,deposits,withdrawals,payments,pendingDeposits,pendingWithdrawals,pendingPayments];
+  const failed=results.find(r=>r.error);
+  if(failed)throw failed.error;
+  const rows=r=>r.data||[];
+  document.getElementById("adminCountClients").textContent=String(clients.count??rows(clients).length);
+  document.getElementById("adminCountOperations").textContent=String(operations.count??rows(operations).length);
+  document.getElementById("adminCountDeposits").textContent=String(pendingDeposits.count??0);
+  document.getElementById("adminCountWithdrawals").textContent=String(pendingWithdrawals.count??0);
+  document.getElementById("adminCountPayments").textContent=String(pendingPayments.count??0);
+  adminRenderTable("adminClientTable",rows(clients),[
+   {key:"client_id",label:"ID client"},
+   {key:"full_name",label:"Nom"},
+   {key:"created_at",label:"Inscription",render:v=>adminFormatDate(v)}
+  ],"Aucun client enregistré.");
+  adminRenderTable("adminOperationTable",rows(operations),[
+   {key:"operation_type",label:"Type"},
+   {key:"amount",label:"Montant",render:(v,r)=>adminFormatAmount(v,r.currency)},
+   {key:"payment_method",label:"Moyen de paiement"},
+   {key:"reference",label:"Référence"},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucune opération enregistrée.");
+  adminRenderTable("adminDepositTable",rows(deposits),[
+   {key:"payment_reference",label:"Référence"},
+   {key:"player_id",label:"ID XBET"},
+   {key:"amount_fcfa",label:"Montant",render:v=>adminFormatAmount(v)},
+   {key:"confirmed_amount_fcfa",label:"Confirmé",render:v=>adminFormatAmount(v)},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucune demande de dépôt XBET.");
+  adminRenderTable("adminWithdrawalTable",rows(withdrawals),[
+   {key:"reference",label:"Référence"},
+   {key:"player_id",label:"ID XBET"},
+   {key:"requested_amount_fcfa",label:"Montant demandé",render:v=>adminFormatAmount(v)},
+   {key:"phone",label:"Téléphone",render:(v,r)=>adminEscape(v)+"<br><small>"+adminEscape(r.customer_name||"")+"</small>",raw:true},
+   {key:"network",label:"Réseau"},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)},
+   {key:"reference",label:"Action",render:(v,r)=>{
+    if(r.status==="pending")return '<button type="button" class="admin-refresh" onclick="adminSendWithdrawalToCashdesk(\''+adminEscape(v)+'\')">Envoyer vers la caisse 1XBET</button>';
+    if(r.status==="xbet_validated")return '<button type="button" class="admin-refresh" onclick="adminConfirmManualMomoPaid(\''+adminEscape(v)+'\')">Confirmer paiement MoMo</button>';
+    if(r.status==="paid")return '<span>Payé · '+adminEscape(r.momo_transfer_reference||"référence enregistrée")+'</span>';
+    return '<span>—</span>';
+   },raw:true}
+  ],"Aucune demande de retrait XBET.");
+  adminRenderTable("adminPaymentTable",rows(payments),[
+   {key:"reference",label:"Référence"},
+   {key:"player_id",label:"ID XBET"},
+   {key:"amount_fcfa",label:"Montant",render:v=>adminFormatAmount(v)},
+   {key:"phone",label:"Téléphone"},
+   {key:"network",label:"Réseau"},
+   {key:"status",label:"Paiement",render:v=>adminStatus(v),raw:true},
+   {key:"credit_status",label:"Crédit XBET"},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucun paiement FeexPay enregistré.");
+  const recent=[];
+  rows(operations).forEach(r=>recent.push({kind:r.operation_type==="depot"?"Opération dépôt":"Opération retrait",ref:r.reference,player:"—",amount:adminFormatAmount(r.amount,r.currency),status:r.status,created_at:r.created_at}));
+  rows(deposits).forEach(r=>recent.push({kind:"Dépôt XBET",ref:r.payment_reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
+  rows(withdrawals).forEach(r=>recent.push({kind:"Retrait XBET",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.requested_amount_fcfa),status:r.status,created_at:r.created_at}));
+  rows(payments).forEach(r=>recent.push({kind:"Paiement FeexPay",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
+  recent.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  adminRenderTable("adminRecentActivity",recent.slice(0,20),[
+   {key:"kind",label:"Activité"},
+   {key:"ref",label:"Référence"},
+   {key:"player",label:"ID client"},
+   {key:"amount",label:"Montant"},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+  ],"Aucune activité enregistrée pour le moment.");
+ }catch(error){
+  if(errorBox){errorBox.textContent=error.message||"Impossible de charger les données administrateur.";errorBox.classList.add("show");}
+ }finally{
+  if(refresh){refresh.disabled=false;refresh.textContent="↻ Actualiser";}
+ }
+}
+async function initAdminAuth(){
+ try{
+  const {data,error}=await ADMIN_SUPABASE.auth.getUser();
+  if(error)throw error;
+  if(data?.user){
+   if(String(data.user.email||"").toLowerCase()===ADMIN_EMAIL){
+    const refreshed=await ADMIN_SUPABASE.auth.refreshSession();
+    if(refreshed.error)throw refreshed.error;
+    showAdminAuthenticated(refreshed.data.user||data.user);
+   }else await ADMIN_SUPABASE.auth.signOut();
+  }
+ }catch(error){console.warn("Vérification de session administrateur:",error.message);}
+}
+initAdminAuth();
+
+function toggleTheme(){
+ const night=document.body.classList.toggle('theme-night');
+ const button=document.getElementById('themeToggle');
+ const icon=document.getElementById('themeIcon');
+ button.setAttribute('aria-label',night?'Activer le thème blanc clair':'Activer le thème bleu nuit');
+ button.setAttribute('title',night?'Passer au thème blanc clair':'Passer au thème bleu nuit');
+ icon.innerHTML=night
+  ? '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'
+  : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+ try{localStorage.setItem('betRechargeTheme',night?'night':'light')}catch(e){}
+}
+(function(){
+ try{
+  if(localStorage.getItem('betRechargeTheme')==='night'){
+   document.body.classList.add('theme-night');
+   const b=document.getElementById('themeToggle'),i=document.getElementById('themeIcon');
+   if(b&&i){b.setAttribute('aria-label','Activer le thème blanc clair');b.setAttribute('title','Passer au thème blanc clair');i.innerHTML='<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'}
+  }
+ }catch(e){}
+})();
+
+function openMenu(){document.getElementById('mainMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('open')}
+function closeMenu(){document.getElementById('mainMenu').classList.remove('open');document.getElementById('menuOverlay').classList.remove('open')}
+function navigateMenu(page){closeMenu();if(page==='home'){closePanel();return}const ids={deposit:'deposit',withdraw:'withdraw',history:'history',support:'support',about:'about',login:'adminLogin'};openPanel(ids[page]||'homePage')}
+function clearPanelInputs(id){
+ if(id==='deposit'){
+  const form=document.getElementById('depositXbetId')?.form;if(form)form.reset();
+  document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  const network=document.getElementById('depNet');if(network)network.value='MTN';
+ }
+ if(id==='withdraw'){
+  const form=document.getElementById('withdrawForm');if(form)form.reset();
+  const network=document.getElementById('wdNet');if(network)network.value='MTN';
+  document.querySelectorAll('#withdraw .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  const token=document.getElementById('wdTurnstileToken');if(token)token.value='';
+  if(window.turnstile&&withdrawTurnstileWidget!==null)window.turnstile.reset(withdrawTurnstileWidget);
+ }
+ if(id==='history'){
+  const input=document.getElementById('historyIdInput');if(input)input.value='';
+  const requested=document.getElementById('historyRequestedId');if(requested)requested.textContent='';
+  document.getElementById('historyResultsPage')?.classList.add('hidden');
+  document.getElementById('historyLookupPage')?.classList.remove('hidden');
+ }
+ if(id==='adminLogin'){
+  const form=document.getElementById('adminLoginForm');if(form)form.reset();
+  const email=document.getElementById('adminEmail');if(email)email.value=ADMIN_EMAIL;
+  const password=document.getElementById('adminPassword');if(password)password.value='';
+  const error=document.getElementById('adminLoginError');if(error){error.textContent='';error.classList.remove('show');}
+ }
+}
+let lastRenderedPanelId=null;
+function renderPanelFromHistory(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ const panel=id&&document.getElementById(id);
+ const nextPanelId=panel?panel.id:null;
+ if(lastRenderedPanelId&&lastRenderedPanelId!==nextPanelId)clearPanelInputs(lastRenderedPanelId);
+ lastRenderedPanelId=nextPanelId;
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',!!panel&&p===panel));
+ document.body.classList.toggle('panel-open',!!panel);
+ document.body.classList.toggle('footer-visible',!!panel&&!['deposit','withdraw','history','adminLogin'].includes(id));
+ if(panel)panel.scrollTop=0;
+ else window.scrollTo({top:0,behavior:'smooth'});
+ if(panel&&panel.id==='withdraw')onWithdrawTurnstileLoaded();
+}
+function openPanel(id){
+ const panel=document.getElementById(id);
+ if(!panel||!panel.classList.contains('panel'))return;
+ closeMenu();
+ if(location.hash!=='#'+id){
+  history.pushState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
+ }else{
+  history.replaceState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
+ }
+ renderPanelFromHistory();
+}
+function closePanel(){
+ if(history.state&&history.state.betRechargePanel){
+  history.back();
+  return;
+ }
+ history.pushState({betRechargePanel:null},'',location.pathname+location.search);
+ renderPanelFromHistory();
+}
+function restoreOpenPanel(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ const panel=id&&document.getElementById(id);
+ history.replaceState({betRechargePanel:panel?id:null},'',location.href);
+ renderPanelFromHistory();
+}
+window.addEventListener('popstate',function(){
+ if(document.getElementById('mainMenu')?.classList.contains('open'))closeMenu();
+ renderPanelFromHistory();
+});
+restoreOpenPanel();
+
+function consultHistory(e){
+ e.preventDefault();
+ const input=document.getElementById('historyIdInput');
+ const id=input.value.trim();
+ if(!id){input.focus();return}
+ document.getElementById('historyRequestedId').textContent=id;
+ document.getElementById('historyLookupPage').classList.add('hidden');
+ document.getElementById('historyResultsPage').classList.remove('hidden');
+ input.value='';
+ document.getElementById('historyResultsPage').scrollIntoView({block:'start'});
+}
+function backToHistoryLookup(){
+ document.getElementById('historyResultsPage').classList.add('hidden');
+ document.getElementById('historyLookupPage').classList.remove('hidden');
+ document.getElementById('historyRequestedId').textContent='';
+ document.getElementById('historyIdInput').value='';
+}
+
+function showOperationSteps(type){
+ const deposit=type==='deposit';
+ const depositTab=document.getElementById('howDepositTab');
+ const withdrawTab=document.getElementById('howWithdrawTab');
+ document.getElementById('howDepositSteps').classList.toggle('hidden',!deposit);
+ document.getElementById('howWithdrawSteps').classList.toggle('hidden',deposit);
+ depositTab.classList.toggle('active',deposit);
+ withdrawTab.classList.toggle('active',!deposit);
+ depositTab.setAttribute('aria-selected',deposit?'true':'false');
+ withdrawTab.setAttribute('aria-selected',deposit?'false':'true');
+}
+function pick(btn,id){btn.parentElement.querySelectorAll('.network').forEach(b=>{b.setAttribute('aria-pressed','false')});btn.setAttribute('aria-pressed','true');document.getElementById(id).value=btn.textContent}
+let activeDeposit = null;
+let depositPollTimer = null;
+let depositPollBusy = false;
+let depositStartedAt = 0;
+let depositTimeoutShown = false;
+function showDepositStatus(state){
+ const box=document.getElementById('depositStatus');if(!box)return;
+ box.classList.remove('hidden');
+ ['depositPending','depositSuccess','depositFailedCredit'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+ const view={pending:'depositPending',success:'depositSuccess',failed:'depositFailedCredit'}[state];
+ if(view)document.getElementById(view).classList.remove('hidden');
+}
+async function followDeposit(){
+ if(!activeDeposit||depositPollBusy)return;
+ await checkDepositStatus(activeDeposit.reference,activeDeposit.token,true);
+}
+function closeDepositStatus(){
+ const failedTitle=document.getElementById('depositFailedTitle')?.textContent?.trim();
+ document.getElementById('depositStatus').classList.add('hidden');
+ if(activeDeposit){
+  const pending=activeDeposit;
+  activeDeposit=null;
+  if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+  depositStartedAt=0;
+  depositTimeoutShown=false;
+  const form=document.getElementById('depositXbetId')?.form;
+  if(form)form.reset();
+  document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  document.getElementById('depNet').value='MTN';
+  setTimeout(()=>pollDetachedDeposit(pending.reference,pending.token),5000);
+  return;
+ }
+ if(failedTitle==='PAIEMENT NON CONFIRMÉ'){
+  const form=document.getElementById('depositXbetId')?.form;
+  if(form)form.reset();
+  document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+  document.getElementById('depNet').value='MTN';
+ }
+}
+async function pollDetachedDeposit(reference,token){
+ try{
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-feexpay-payment',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({action:'verify',reference,token})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(result.status==='approved'){
+   const form=document.getElementById('depositXbetId')?.form;
+   const formEmpty=!!form&&![...new FormData(form).values()].some(value=>String(value).trim());
+   const modalHidden=document.getElementById('depositStatus')?.classList.contains('hidden');
+   if(!activeDeposit&&formEmpty&&modalHidden){
+    if(result.credit_status==='success'){
+     document.getElementById('depositSuccessText').textContent='Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.';
+     showDepositStatus('success');
+    }else{
+     document.getElementById('depositFailedTitle').textContent=result.credit_reason==='invalid_player_id'?'ID-1XBET INVALIDE':'VÉRIFICATION NÉCESSAIRE';
+     document.getElementById('depositFailedText').textContent=result.credit_reason==='invalid_player_id'?'Votre paiement a bien été confirmé, mais le crédit n’a pas pu être effectué car l’ID-1XBET renseigné est incorrect ou invalide.\n\nContacter notre support.':'Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
+     showDepositStatus('failed');
+    }
+   }
+   return;
+  }
+  if(result.status==='not_found'||result.status==='rejected')return;
+ }catch(_e){}
+ setTimeout(()=>pollDetachedDeposit(reference,token),5000);
+}
+async function checkDepositStatus(reference,token,manual=false){
+ if(depositPollBusy)return;
+ depositPollBusy=true;
+ const follow=document.getElementById('depositFollowButton');
+ // Ne modifier le bouton que lors d'une demande manuelle, jamais pendant le polling automatique.
+ if(manual&&follow)follow.disabled=true;
+ try{
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-feexpay-payment',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({action:'verify',reference,token})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(result.status==='approved'){
+   if(result.credit_status==='success'){
+    document.getElementById('depositSuccessText').textContent='Votre paiement a été confirmé et votre ID-1XBET a été crédité avec succès.';
+    showDepositStatus('success');
+   }else{
+    document.getElementById('depositFailedTitle').textContent=result.credit_reason==='invalid_player_id'?'ID-1XBET INVALIDE':'VÉRIFICATION NÉCESSAIRE';
+    document.getElementById('depositFailedText').textContent=result.credit_reason==='invalid_player_id'?'Votre paiement a bien été confirmé, mais le crédit n’a pas pu être effectué car l’ID-1XBET renseigné est incorrect ou invalide.\n\nContacter notre support.':'Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
+    showDepositStatus('failed');
+   }
+   activeDeposit=null;
+   const depositForm=document.getElementById('depositXbetId')?.form;if(depositForm)depositForm.reset();
+   document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+   document.getElementById('depNet').value='MTN';
+   if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+   return;
+  }
+  if(result.status==='not_found'||result.status==='rejected'){
+   if(activeDeposit&&activeDeposit.reference===reference){
+    document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
+    document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
+    showDepositStatus('failed');
+    activeDeposit=null;
+    if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+   }
+   return;
+  }
+ }catch(_e){
+  // Une erreur réseau ne doit jamais exposer de message technique au client.
+ }finally{
+  depositPollBusy=false;
+  if(manual&&follow)follow.disabled=false;
+ }
+ if(activeDeposit){
+  // À 30 secondes, libérer le formulaire pour une nouvelle demande.
+  // L'ancienne transaction continue d'être vérifiée en arrière-plan afin de créditer
+  // le client si FeeXPay confirme le paiement avec retard.
+  if(!depositTimeoutShown && depositStartedAt && Date.now()-depositStartedAt>=30000){
+   depositTimeoutShown=true;
+   document.getElementById('depositFailedTitle').textContent='PAIEMENT NON CONFIRMÉ';
+   document.getElementById('depositFailedText').textContent='Le paiement n’a pas été confirmé. Veuillez recommencer et valider le paiement sur votre téléphone.';
+   showDepositStatus('failed');
+   activeDeposit=null;
+   depositStartedAt=0;
+   if(depositPollTimer){clearTimeout(depositPollTimer);depositPollTimer=null;}
+   setTimeout(()=>pollDetachedDeposit(reference,token),5000);
+   return;
+  }
+  depositPollTimer=setTimeout(()=>checkDepositStatus(reference,token),5000);
+ }
+}
+async function submitDeposit(e){
+ e.preventDefault();
+ const form=e.target,button=form.querySelector('button[type="submit"]');
+ if(activeDeposit)return;
+ const xbetId=document.getElementById('depositXbetId').value.trim();
+ const amount=Number(document.getElementById('depositAmount').value);
+ const country=document.getElementById('depositCountry').value;
+ const network=document.getElementById('depNet').value.trim();
+ const phone=document.getElementById('depositPhone').value.trim();
+ if(country!=='BJ'){alert('Pour le moment, le paiement est disponible au Bénin uniquement.');return}
+ if(!/^\d{1,20}$/.test(xbetId)||!Number.isSafeInteger(amount)||amount<100||amount>2000000||!network||!phone){alert('Vérifiez les informations du dépôt.');return}
+ button.disabled=true;button.textContent='Préparation du paiement…';
+ showDepositStatus('pending');
+ try{
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-feexpay-payment',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({action:'initiate',amount_fcfa:amount,xbet_id:xbetId,phone,network,idempotency_key:crypto.randomUUID()})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(result.status==='rejected'){
+   document.getElementById('depositFailedText').textContent='FeeXPay confirme que le paiement n’a pas été effectué. Aucun crédit 1XBET ne sera lancé. Si votre compte a tout de même été débité, contactez notre support.';
+   showDepositStatus('failed');
+   const depositForm=document.getElementById('depositXbetId')?.form;if(depositForm)depositForm.reset();
+   document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
+   document.getElementById('depNet').value='MTN';
+   return;
+  }
+  if(!response.ok||!result.reference||!result.token){
+   document.getElementById('depositFailedText').textContent='Impossible de démarrer le paiement pour le moment. Si vous avez reçu une demande sur votre téléphone ou été débité, contactez le support avant toute nouvelle tentative.';
+   showDepositStatus('failed');
+   return;
+  }
+  activeDeposit={reference:result.reference,token:result.token};
+  depositStartedAt=Date.now();
+  depositTimeoutShown=false;
+  await checkDepositStatus(result.reference,result.token);
+ }catch(_e){
+  document.getElementById('depositFailedText').textContent='Connexion momentanément indisponible. Si vous avez été débité, ne recommencez pas le dépôt et contactez notre support.';
+  showDepositStatus('failed');
+ }finally{
+  button.disabled=false;button.textContent='Payer & recharger';
+ }
+}
+let withdrawTurnstileWidget = null;
+function onWithdrawTurnstileLoaded(){
+ const container=document.getElementById('withdrawTurnstile');
+ if(!container||!container.getClientRects().length)return;
+ if(!window.turnstile||withdrawTurnstileWidget!==null)return;
+ const tokenInput=document.getElementById('wdTurnstileToken');
+ const securityError=document.getElementById('withdrawSecurityError');
+ withdrawTurnstileWidget=window.turnstile.render(container,{
+  sitekey:'0x4AAAAAAGwir-valazaKX4c',
+  callback:function(token){
+   tokenInput.value=token;
+   if(securityError)securityError.textContent='';
+  },
+  'expired-callback':function(){
+   tokenInput.value='';
+   if(securityError)securityError.textContent='La vérification a expiré. Veuillez recommencer.';
+  },
+  'error-callback':function(errorCode){
+   tokenInput.value='';
+   if(securityError)securityError.textContent='Cloudflare n’a pas pu terminer la vérification. Code d’erreur : '+(errorCode||'non communiqué')+'. Vérifiez votre connexion ou réessayez plus tard.';
+  }
+ });
+}
+function showWithdrawalSuccess(reference,amount){
+ const modal=document.getElementById('withdrawSuccessModal');
+ document.getElementById('withdrawSuccessReference').textContent=reference;
+ document.getElementById('withdrawSuccessAmount').textContent=Number(amount).toLocaleString('fr-FR')+' FCFA';
+ modal.classList.add('show');
+}
+function closeWithdrawalSuccess(){
+ document.getElementById('withdrawSuccessModal').classList.remove('show');
+}
+function showWithdrawalInvalid(){
+ document.getElementById('withdrawInvalidModal').classList.add('show');
+}
+function closeWithdrawalInvalid(){
+ document.getElementById('withdrawInvalidModal').classList.remove('show');
+}
+async function submitWithdrawal(e){
+ e.preventDefault();
+ const form=e.currentTarget,button=document.getElementById('withdrawSubmit'),notice=document.getElementById('withdrawNotice');
+ const token=document.getElementById('wdTurnstileToken').value;
+ const network=document.getElementById('wdNet').value.trim().toLowerCase();
+ if(!network){notice.textContent='Veuillez choisir MTN, Moov ou Celtiis.';notice.classList.add('show');return;}
+ if(!token){notice.textContent='Veuillez terminer la vérification de sécurité.';notice.classList.add('show');return;}
+ const payload={
+  playerId:document.getElementById('wdPlayerId').value.trim(),
+  withdrawalCode:document.getElementById('wdCode').value.trim(),
+  amount:Number(document.getElementById('wdAmount').value),
+  network,
+  phone:document.getElementById('wdPhone').value.trim(),
+  customerName:document.getElementById('wdName').value.trim(),
+  turnstileToken:token
+ };
+ button.disabled=true;button.textContent='Envoi en cours…';notice.classList.remove('show');
+ try{
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/xbet-withdraw',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||result.ok!==true)throw new Error(result.error||'Impossible d’enregistrer la demande. Réessayez plus tard.');
+  if(result.payout_dispatch?.status==='xbet_validated' && Number.isSafeInteger(Number(result.payout_dispatch.amount_fcfa)) && Number(result.payout_dispatch.amount_fcfa)>0){
+   showWithdrawalSuccess(result.reference,result.payout_dispatch.amount_fcfa);
+  }else if(result.payout_dispatch?.status==='rejected'){
+   showWithdrawalInvalid();
+  }else{
+   notice.textContent='Demande enregistrée. Référence : '+result.reference+'. Le contrôle 1XBET est en attente ou nécessite une vérification. Aucun paiement Mobile Money n’est encore confirmé.';
+   notice.classList.add('show');
+  }
+  form.reset();
+  document.getElementById('wdNet').value='';
+  if(window.turnstile&&withdrawTurnstileWidget!==null)window.turnstile.reset(withdrawTurnstileWidget);
+  document.getElementById('wdTurnstileToken').value='';
+ }catch(err){
+  notice.textContent=err.message||'Connexion impossible. Vérifiez votre réseau.';
+  notice.classList.add('show');
+  if(window.turnstile&&withdrawTurnstileWidget!==null)window.turnstile.reset(withdrawTurnstileWidget);
+  document.getElementById('wdTurnstileToken').value='';
+ }finally{button.disabled=false;button.textContent='Retirer';}
+}
+function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}if(type==='Dépôt'){alert('Utilisez le formulaire de paiement connecté.');return}form.querySelector('.notice').classList.add('show')}
+function showNotice(title,msg){alert(title+'\n\n'+msg)}
+function openSupportWhatsApp(){window.open('https://wa.me/2290149674331','_blank','noopener')}
+function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
+function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+
+function isSiteAppInstalled(){
+ const displayModes=["standalone","fullscreen","minimal-ui","window-controls-overlay"];
+ const launchedAsInstalledApp=displayModes.some(mode=>{
+  try{return window.matchMedia("(display-mode: "+mode+")").matches;}catch(_e){return false;}
+ });
+ const androidAppLaunch=String(document.referrer||"").startsWith("android-app://");
+ return launchedAsInstalledApp || window.navigator.standalone===true || androidAppLaunch;
+}
+function showSiteInstallWelcome(){
+ if(isSiteAppInstalled() || localStorage.getItem("betrecharge-install-dismissed")==="1")return;
+ const modal=document.getElementById("installWelcome");
+ if(modal)modal.classList.add("show");
+}
+function dismissSiteInstall(){
+ try{localStorage.setItem("betrecharge-install-dismissed","1");}catch(_e){}
+ const modal=document.getElementById("installWelcome");
+ if(modal)modal.classList.remove("show");
+}
+async function acceptSiteInstall(){dismissSiteInstall();await installSiteApp();}
+window.addEventListener("DOMContentLoaded",()=>setTimeout(showSiteInstallWelcome,900));
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", event => {
+ event.preventDefault();
+ deferredInstallPrompt = event;
+ const button = document.getElementById("installAppButton");
+ if(button) button.dataset.installReady = "true";
+});
+window.addEventListener("appinstalled", () => {
+ deferredInstallPrompt = null;
+ try{localStorage.setItem("betrecharge-install-dismissed","1");}catch(_e){}
+ const modal=document.getElementById("installWelcome");
+ if(modal)modal.classList.remove("show");
+ const button = document.getElementById("installAppButton");
+ if(button){button.textContent = "✓ APPLICATION INSTALLÉE";button.disabled = true;}
+});
+async function installSiteApp(){
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  if(choice && choice.outcome === "accepted"){
+   const button=document.getElementById("installAppButton");
+   if(button) button.textContent="✓ APPLICATION INSTALLÉE";
+  }
+  return;
+ }
+ const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+ const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+ if(isStandalone){
+  alert("BET-RECHARGE est déjà installé sur cet appareil.");
+ }else if(isIos){
+  alert("Pour installer BET-RECHARGE : appuie sur Partager dans Safari, puis sur « Sur l’écran d’accueil » et confirme.");
+ }else{
+  alert("L’installation directe n’est pas disponible dans ce navigateur pour le moment. Ouvre BET-RECHARGE dans Chrome et vérifie que le site est à jour, puis réessaie. Sur iPhone, utilise le bouton Partager puis « Sur l’écran d’accueil ».");
+ }
+}
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+}
+async function adminLoginPreview(e){
+ e.preventDefault();
+ const form=e.currentTarget,button=document.getElementById("adminLoginSubmit"),errorBox=document.getElementById("adminLoginError");
+ const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+ const password=document.getElementById("adminPassword").value;
+ document.getElementById("adminPassword").value="";
+ errorBox.classList.remove("show");errorBox.textContent="";
+ if(email!==ADMIN_EMAIL){errorBox.textContent="Cette adresse e-mail n’est pas autorisée pour l’administration.";errorBox.classList.add("show");return;}
+ button.disabled=true;button.textContent="CONNEXION…";
+ try{
+  const {data,error}=await ADMIN_SUPABASE.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(String(data.user?.email||"").toLowerCase()!==ADMIN_EMAIL || data.user?.app_metadata?.role!=="admin"){
+   await ADMIN_SUPABASE.auth.signOut();
+   throw new Error("Ce compte ne possède pas le rôle administrateur autorisé.");
+  }
+  showAdminAuthenticated(data.user);
+ }catch(err){
+  errorBox.textContent=err.message==="Invalid login credentials"?"Adresse e-mail ou mot de passe incorrect.":(err.message||"Connexion impossible. Réessayez.");
+  errorBox.classList.add("show");
+ }finally{button.disabled=false;button.textContent="SE CONNECTER";}
+}
+async function adminSignOut(){
+ const {error}=await ADMIN_SUPABASE.auth.signOut();
+ if(error){alert("La déconnexion n’a pas abouti. Réessayez.");return;}
+ document.getElementById("adminLoginForm").reset();
+ document.getElementById("adminEmail").value=ADMIN_EMAIL;
+ showAdminAuthenticated(null);
+}
+
+
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onWithdrawTurnstileLoaded&render=explicit" async defer></script>
+
+<div id="withdrawInvalidModal" role="dialog" aria-modal="true" aria-labelledby="withdrawInvalidTitle">
+ <div class="withdraw-invalid-card">
+  <svg class="withdraw-invalid-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/><path d="m9 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <h2 id="withdrawInvalidTitle" class="withdraw-invalid-title">CODE DE RETRAIT INVALIDE</h2>
+  <p class="withdraw-invalid-text">Le code saisi n’a pas été reconnu par 1XBET.</p>
+  <p class="withdraw-invalid-instruction">Veuillez vérifier votre code de retrait et relancer votre Retrait.</p>
+  <button type="button" class="withdraw-invalid-close" onclick="closeWithdrawalInvalid()">FERMER</button>
+ </div>
+</div>
+
+<div id="withdrawSuccessModal" role="dialog" aria-modal="true" aria-labelledby="withdrawSuccessTitle">
+ <div class="withdraw-success-card">
+  <svg class="withdraw-success-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2"/><path d="m7.5 12.2 3 3 6.2-6.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 id="withdrawSuccessTitle" class="withdraw-success-title">Retrait validé</h2>
+  <p class="withdraw-success-code">CODE-1XBET VALIDÉ AVEC SUCCÈS.</p>
+  <p class="withdraw-success-progress">Paiement Mobile Money en cours</p>
+  <p class="withdraw-success-reference"><strong>Référence :</strong><br><span id="withdrawSuccessReference"></span></p>
+  <p class="withdraw-success-amount-label">Montant :</p>
+  <p id="withdrawSuccessAmount" class="withdraw-success-amount"></p>
+  <button type="button" class="withdraw-success-close" onclick="closeWithdrawalSuccess()">FERMER</button>
+ </div>
+</div>
+
+</body></html>
