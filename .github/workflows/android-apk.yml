@@ -24,8 +24,10 @@ jobs:
       run:
         working-directory: android-app
     steps:
-      - name: Checkout source
+      - name: Checkout Android source branch
         uses: actions/checkout@v4
+        with:
+          ref: android-apk-setup
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
