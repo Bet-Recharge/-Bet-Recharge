@@ -3,6 +3,7 @@ name: Build Bet-Recharge Android APK
 on:
   push:
     branches:
+      - main
       - android-apk-setup
     paths:
       - "android-app/**"
