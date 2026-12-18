@@ -1738,13 +1738,16 @@ async function adminLoadDashboard(){
    {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
    {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
   ],"Aucune opération enregistrée.");
-  adminRenderTable("adminDepositTable",rows(deposits),[
+  const depositPhoneByReference=new Map(rows(payments).map(payment=>[payment.reference,payment.phone]));
+  const depositsWithPhone=rows(deposits).map(deposit=>({...deposit,phone:depositPhoneByReference.get(deposit.payment_reference)||"—"}));
+  adminRenderTable("adminDepositTable",depositsWithPhone,[
    {key:"payment_reference",label:"Référence"},
    {key:"player_id",label:"ID XBET"},
+   {key:"phone",label:"Téléphone"},
    {key:"amount_fcfa",label:"Montant",render:v=>adminFormatAmount(v)},
    {key:"confirmed_amount_fcfa",label:"Confirmé",render:v=>adminFormatAmount(v)},
    {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
-   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+   {key:"created_at",label:"Date et heure",render:v=>adminFormatDate(v)}
   ],"Aucune demande de dépôt XBET.");
   adminRenderTable("adminWithdrawalTable",rows(withdrawals),[
    {key:"reference",label:"Référence"},
