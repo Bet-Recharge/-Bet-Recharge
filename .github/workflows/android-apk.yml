@@ -40,6 +40,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      - name: Verify Java 21
+        run: |
+          java -version
+          java -version 2>&1 | grep -q '"21'
+
       - name: Install Capacitor dependencies
         run: npm install --no-audit --no-fund
 
