@@ -1,26 +1,25 @@
-# Application Android BET-RECHARGE
+# Application Android Recharge-Express
 
-Projet mobile séparé du site web existant. Capacitor affiche Bet-Recharge dans une WebView intégrée à l'application : le client n'a pas besoin d'ouvrir Chrome et ne voit pas sa barre d'adresse.
+Projet mobile séparé du site web existant. Capacitor affiche Recharge-Express dans une WebView intégrée à l'application : le client n'a pas besoin d'ouvrir Chrome et ne voit pas sa barre d'adresse.
 
 ## Identifiants
-- Nom : `BET-RECHARGE`
-- Identifiant Android : `com.betrecharge.app`
+- Nom affiché : `Recharge-Express`
+- Identifiant Android conservé pour les mises à jour : `com.betrecharge.app`
 - Ressources web embarquées : `www/`
 - Origine web actuellement configurée : `https://bet-recharge-smoky.vercel.app`
 
 ## Pourquoi l'application conserve l'origine web HTTPS
-Le site utilise Supabase et Cloudflare Turnstile. Pour éviter de casser les contrôles d'origine, l'APK charge actuellement le site HTTPS officiel dans sa WebView. Les fichiers `index.html`, `manifest.json`, `app-icon.svg` et `sw.js` sont aussi copiés dans `www/` comme ressources du projet, mais le paramètre `server.url` fait que la version de test dépend d'une connexion Internet et charge le site publié. Ne pas retirer ce paramètre avant d'avoir testé les autorisations CORS Supabase et le domaine Turnstile avec une origine locale Capacitor.
+Le site utilise Supabase et Cloudflare Turnstile. Pour éviter de casser les contrôles d'origine, l'APK charge actuellement le site HTTPS dans sa WebView. Les fichiers `index.html`, `manifest.json`, `app-icon.svg` et `sw.js` sont aussi copiés dans `www/` comme ressources du projet, mais le paramètre `server.url` fait que la version de test dépend d'une connexion Internet et charge le site publié. Ne pas retirer ce paramètre avant d'avoir testé les autorisations CORS Supabase et le domaine Turnstile avec une origine locale Capacitor.
 
 ## État de préparation
 - [x] Projet mobile séparé dans `android-app/`.
 - [x] Dépendances Capacitor déclarées.
-- [x] Identifiant Android `com.betrecharge.app`.
-- [x] Configuration Capacitor et origine HTTPS Bet-Recharge.
-- [x] Copie des ressources web actuelles dans `www/`.
-- [ ] Installer les dépendances Node.js.
-- [ ] Générer le projet Android natif avec `npx cap add android`.
-- [ ] Configurer l'icône Android, l'écran de lancement et les liens externes.
-- [ ] Construire et tester un APK debug sur un téléphone Android.
+- [x] Identifiant Android `com.betrecharge.app` conservé.
+- [x] Nom Android défini sur `Recharge-Express`.
+- [x] Configuration Capacitor et origine HTTPS.
+- [x] Ressource du logo RE préparée pour l'icône Android.
+- [ ] Générer et compiler le projet Android natif.
+- [ ] Installer et tester un APK debug sur un téléphone Android.
 - [ ] Tester connexion, dépôt et demande de retrait sans effectuer de transaction réelle.
 - [ ] Créer une clé de signature de publication, la conserver hors du dépôt, puis générer l'APK release signé.
 - [ ] Vérifier les mises à jour signées avec la même clé avant distribution aux clients.
@@ -48,4 +47,4 @@ npx cap sync android
 - La clé de signature de publication doit rester privée et être sauvegardée en lieu sûr.
 - Les mises à jour Android doivent être signées avec la même clé que la première version.
 
-**Important :** cette branche contient la structure et les ressources web. Le projet Android natif n'est pas encore généré, et aucun APK n'a encore été compilé, testé ou signé.
+**Important :** le nom affiché est configuré. L'APK doit encore être recompilé et installé pour que le téléphone affiche le nouveau nom.
