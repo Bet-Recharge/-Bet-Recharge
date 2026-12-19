@@ -1,8 +1,8 @@
 {
-  "name": "bet-recharge-android",
+  "name": "recharge-express-android",
   "version": "1.0.0",
   "private": true,
-  "description": "Application Android Bet-Recharge basée sur Capacitor",
+  "description": "Application Android Recharge-Express basée sur Capacitor",
   "scripts": {
     "android:add": "cap add android",
     "android:sync": "cap sync android",
