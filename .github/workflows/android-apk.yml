@@ -54,7 +54,7 @@ jobs:
       - name: Prepare Recharge-Express launcher logo
         run: |
           mkdir -p assets
-          cp file_00000000d97081f4ae3d5942e2a7d6b1.png assets/logo.png
+          cp a_clean_graphic_app_logo_on_a_dark_navy_blue_round.png assets/logo.png
           file assets/logo.png
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#FFFFFF'
 
