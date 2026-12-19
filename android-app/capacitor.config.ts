@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "com.betrecharge.app",
-  appName: "BET-RECHARGE",
+  appName: "Recharge-Express",
   webDir: "www",
   // Conserve l'origine HTTPS officielle pendant les tests natifs :
   // Supabase et Cloudflare Turnstile dépendent de l'origine web autorisée.
