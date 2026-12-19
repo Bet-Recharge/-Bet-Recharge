@@ -1,4 +1,4 @@
-name: Build Bet-Recharge Android APK
+name: Build Recharge-Express Android APK
 
 on:
   push:
@@ -13,12 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: bet-recharge-android-${{ github.ref }}
+  group: recharge-express-android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-debug:
-    name: Generate and build Android debug APK
+    name: Generate and build Recharge-Express debug APK
     runs-on: ubuntu-latest
     defaults:
       run:
