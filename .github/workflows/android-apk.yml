@@ -51,6 +51,13 @@ jobs:
       - name: Generate native Android project
         run: npx cap add android
 
+      - name: Prepare Recharge-Express launcher logo
+        run: |
+          mkdir -p assets
+          cp file_000000001a94821094c3a20edde5cca4.png assets/logo.png
+          file assets/logo.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#FFFFFF'
+
       - name: Sync web assets and Capacitor plugins
         run: npx cap sync android
 
@@ -63,7 +70,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: bet-recharge-android-debug
+          name: recharge-express-android-debug
           path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
