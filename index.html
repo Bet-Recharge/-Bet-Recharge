@@ -1327,6 +1327,78 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
 .password-visibility-toggle:active{transform:translateY(-50%) scale(.92)!important;background:#e8edf4!important}
 .password-visibility-toggle:focus-visible{outline:2px solid #315b91!important;outline-offset:2px!important}
 
+
+/* Nouveau design moderne des formulaires Dépôt et Retrait */
+#deposit.panel.active,#withdraw.panel.active{
+ background:linear-gradient(180deg,#edf2f8 0%,#f7f9fc 42%,#ffffff 100%)!important;
+ border:0!important;border-radius:22px!important;padding:18px 16px 30px!important;
+ box-shadow:0 12px 34px rgba(16,42,83,.10)!important;
+}
+#deposit .operation-panel-head,#withdraw .operation-panel-head{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:14px!important;margin:0 0 20px!important;padding:20px 18px!important;
+ border-radius:20px!important;background:linear-gradient(135deg,#102a53,#1b477b)!important;
+ box-shadow:0 10px 22px rgba(16,42,83,.18)!important;white-space:normal!important;
+}
+#deposit .operation-panel-head h2,#withdraw .operation-panel-head h2{
+ color:#fff!important;font-size:clamp(20px,5.5vw,25px)!important;
+ font-weight:900!important;letter-spacing:.2px!important;white-space:normal!important;
+}
+#deposit .operation-panel-actions,#withdraw .operation-panel-actions{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:12px!important;
+}
+#deposit .back-button,#withdraw .back-button{
+ background:rgba(255,255,255,.14)!important;color:#fff!important;
+ border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important;
+ padding:10px 15px!important;font-size:14px!important;
+}
+#deposit .support-shortcut,#withdraw .support-shortcut{
+ width:42px!important;height:42px!important;border-radius:13px!important;
+ background:#fff!important;color:#102a53!important;border:0!important;
+}
+#deposit .support-shortcut svg,#withdraw .support-shortcut svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#deposit form,#withdraw form{
+ background:#fff!important;border:1px solid #e3eaf3!important;border-radius:20px!important;
+ padding:20px 16px!important;box-shadow:0 8px 25px rgba(16,42,83,.07)!important;
+}
+#deposit .field,#withdraw .field{margin:0 0 18px!important}
+#deposit .field label,#withdraw .field label{
+ color:#172b4d!important;font-size:14px!important;font-weight:800!important;margin-bottom:8px!important;
+}
+#deposit input:not([type=hidden]),#deposit select,#withdraw input:not([type=hidden]),#withdraw select{
+ height:52px!important;border:1.5px solid #dbe3ee!important;border-radius:13px!important;
+ background:#f9fbfe!important;color:#172b4d!important;padding:0 14px!important;
+ font-size:16px!important;transition:border-color .18s,box-shadow .18s!important;
+}
+#deposit input:focus,#deposit select:focus,#withdraw input:focus,#withdraw select:focus{
+ outline:none!important;border-color:#3268a8!important;box-shadow:0 0 0 4px rgba(50,104,168,.12)!important;background:#fff!important;
+}
+#deposit .small,#withdraw .small{color:#738198!important;font-size:12px!important;margin-top:7px!important}
+#deposit .networks,#withdraw .networks{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:3px!important}
+#deposit .network,#withdraw .network{
+ min-width:0!important;min-height:52px!important;padding:10px 5px!important;
+ border:2px solid transparent!important;border-radius:14px!important;font-size:14px!important;
+ box-shadow:0 3px 8px rgba(16,42,83,.08)!important;
+}
+#deposit .network[aria-pressed=true],#withdraw .network[aria-pressed=true]{
+ outline:2px solid #102a53!important;outline-offset:2px!important;filter:none!important;
+}
+#deposit .primary,#withdraw .primary{
+ min-height:55px!important;border:0!important;border-radius:14px!important;
+ font-size:16px!important;font-weight:900!important;letter-spacing:.25px!important;
+ box-shadow:0 8px 17px rgba(16,42,83,.16)!important;margin-top:8px!important;
+}
+#deposit .primary{background:linear-gradient(135deg,#159653,#08743b)!important}
+#withdraw .primary{background:linear-gradient(135deg,#e34d4d,#b92d35)!important}
+#deposit .primary:active,#withdraw .primary:active{transform:scale(.99)!important}
+#deposit .notice,#withdraw .notice{border-radius:13px!important}
+#withdraw #withdrawTurnstile{overflow-x:auto!important;max-width:100%!important}
+@media(max-width:390px){
+ #deposit.panel.active,#withdraw.panel.active{padding:12px 10px 24px!important}
+ #deposit form,#withdraw form{padding:17px 12px!important}
+ #deposit .operation-panel-head,#withdraw .operation-panel-head{padding:17px 15px!important}
+}
+
 </style>
 </head>
 <body>
