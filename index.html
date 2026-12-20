@@ -1607,6 +1607,29 @@ body.theme-night #history .history-id-banner{
 
 
 
+
+/* Pied de page ancré à l'écran : seul le contenu de la page défile */
+html,body{
+ overscroll-behavior-y:none!important;
+}
+.bottom,
+body.panel-open.footer-visible .bottom{
+ position:fixed!important;
+ left:0!important;
+ right:0!important;
+ bottom:0!important;
+ width:min(720px,100%)!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+ transform:none!important;
+ -webkit-transform:none!important;
+ z-index:999!important;
+ flex:none!important;
+}
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+ .bottom{padding-bottom:env(safe-area-inset-bottom)!important}
+}
+
 /* Icône de navigation active : mise en évidence de la page sélectionnée */
 .bottom button.active .bottom-icon,
 .bottom button.active svg{
