@@ -1968,7 +1968,7 @@ function renderPanelFromHistory(){
  document.body.classList.toggle('footer-visible',!!panel&&!['deposit','withdraw','history','adminLogin'].includes(id));
  if(panel)panel.scrollTop=0;
  else window.scrollTo({top:0,behavior:'smooth'});
- if(panel&&panel.id==='withdraw')onWithdrawTurnstileLoaded();
+ if(panel&&panel.id==='withdraw')requestAnimationFrame(onWithdrawTurnstileLoaded);
 }
 function openPanel(id){
  const panel=document.getElementById(id);
@@ -2239,25 +2239,54 @@ async function submitDeposit(e){
 let withdrawTurnstileWidget = null;
 function onWithdrawTurnstileLoaded(){
  const container=document.getElementById('withdrawTurnstile');
- if(!container||!container.getClientRects().length)return;
- if(!window.turnstile||withdrawTurnstileWidget!==null)return;
+ if(!container)return;
+ // Attendre que la page Retrait soit réellement affichée et que Turnstile soit prêt.
+ if(!window.turnstile){
+  if(!container.dataset.turnstileWaiting){
+   container.dataset.turnstileWaiting='1';
+   const waitForTurnstile=setInterval(function(){
+    if(!window.turnstile)return;
+    clearInterval(waitForTurnstile);
+    delete container.dataset.turnstileWaiting;
+    onWithdrawTurnstileLoaded();
+   },150);
+   setTimeout(function(){
+    clearInterval(waitForTurnstile);
+    delete container.dataset.turnstileWaiting;
+   },20000);
+  }
+  return;
+ }
+ if(!container.getClientRects().length)return;
+ // Si le navigateur a supprimé l'iframe, reconstruire le widget au lieu de garder un identifiant périmé.
+ if(withdrawTurnstileWidget!==null&&!container.querySelector('iframe')){
+  try{window.turnstile.remove(withdrawTurnstileWidget);}catch(_e){}
+  withdrawTurnstileWidget=null;
+ }
+ if(withdrawTurnstileWidget!==null)return;
  const tokenInput=document.getElementById('wdTurnstileToken');
  const securityError=document.getElementById('withdrawSecurityError');
- withdrawTurnstileWidget=window.turnstile.render(container,{
-  sitekey:'0x4AAAAAAGwir-valazaKX4c',
-  callback:function(token){
-   tokenInput.value=token;
-   if(securityError)securityError.textContent='';
-  },
-  'expired-callback':function(){
-   tokenInput.value='';
-   if(securityError)securityError.textContent='La vérification a expiré. Veuillez recommencer.';
-  },
-  'error-callback':function(errorCode){
-   tokenInput.value='';
-   if(securityError)securityError.textContent='Cloudflare n’a pas pu terminer la vérification. Code d’erreur : '+(errorCode||'non communiqué')+'. Vérifiez votre connexion ou réessayez plus tard.';
-  }
- });
+ try{
+  withdrawTurnstileWidget=window.turnstile.render(container,{
+   sitekey:'0x4AAAAAAGwir-valazaKX4c',
+   callback:function(token){
+    tokenInput.value=token;
+    if(securityError)securityError.textContent='';
+   },
+   'expired-callback':function(){
+    tokenInput.value='';
+    if(securityError)securityError.textContent='La vérification a expiré. Veuillez recommencer.';
+   },
+   'error-callback':function(errorCode){
+    tokenInput.value='';
+    if(securityError)securityError.textContent='Cloudflare n’a pas pu terminer la vérification. Code d’erreur : '+(errorCode||'non communiqué')+'. Vérifiez votre connexion ou réessayez plus tard.';
+   }
+  });
+ }catch(error){
+  withdrawTurnstileWidget=null;
+  if(securityError)securityError.textContent='Chargement de la vérification de sécurité…';
+  setTimeout(onWithdrawTurnstileLoaded,500);
+ }
 }
 function showWithdrawalSuccess(reference,amount){
  const modal=document.getElementById('withdrawSuccessModal');
