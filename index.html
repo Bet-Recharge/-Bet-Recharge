@@ -1894,7 +1894,23 @@ function closePanel(){
  renderPanelFromHistory();
 }
 function restoreOpenPanel(){
- const id=decodeURIComponent(location.hash.slice(1));
+ // Restaurer l'écran demandé après actualisation, y compris via une URL directe.
+ const routeMap={
+  '/accueil':null,
+  '/depot':'deposit',
+  '/deposit':'deposit',
+  '/retrait':'withdraw',
+  '/withdraw':'withdraw',
+  '/connexion':'adminLogin',
+  '/admin-login':'adminLogin'
+ };
+ const path=location.pathname.replace(/\\/+$/,'')||'/';
+ let id=decodeURIComponent(location.hash.slice(1));
+ if(!id&&Object.prototype.hasOwnProperty.call(routeMap,path)){
+  id=routeMap[path]||'';
+  const targetUrl=location.pathname+location.search+(id?'#'+id:'');
+  history.replaceState({betRechargePanel:id||null},'',targetUrl);
+ }
  const panel=id&&document.getElementById(id);
  history.replaceState({betRechargePanel:panel?id:null},'',location.href);
  renderPanelFromHistory();
