@@ -1,4 +1,4 @@
-const CACHE_NAME = "bet-recharge-shell-v1";
+const CACHE_NAME = "bet-recharge-shell-v2";
 const APP_SCOPE = "/";
 const APP_FILES = [APP_SCOPE, APP_SCOPE + "index.html", APP_SCOPE + "manifest.json", APP_SCOPE + "app-icon.svg"];
 self.addEventListener("install", event => {
