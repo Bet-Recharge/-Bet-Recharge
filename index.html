@@ -22,8 +22,9 @@
 <link rel="dns-prefetch" href="//challenges.cloudflare.com">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" as="script" crossorigin>
 <style>
-html:not(.app-ready) body>:not(.reload-screen){visibility:hidden!important}
-.reload-screen{display:none;position:fixed;inset:0;z-index:999999;background:#fff;align-items:center;justify-content:center}
+html:not(.app-ready),html:not(.app-ready) body{background:#fff!important}
+html:not(.app-ready) body>:not(.reload-screen){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.reload-screen{display:none;position:fixed;inset:0;z-index:999999;background:#fff;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 html:not(.app-ready) .reload-screen{display:flex}
 .reload-spinner{width:38px;height:38px;border:4px solid #dbe8f5;border-top-color:#1769aa;border-radius:50%;animation:reloadSpin .8s linear infinite}
 @keyframes reloadSpin{to{transform:rotate(360deg)}}
