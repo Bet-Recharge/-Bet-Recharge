@@ -1630,6 +1630,34 @@ body.panel-open.footer-visible .bottom{
  .bottom{padding-bottom:env(safe-area-inset-bottom)!important}
 }
 
+
+/* Défilement vertical rétabli sur l'accueil et centrage du formulaire Dépôt */
+html,body{
+ height:auto!important;
+ min-height:100%!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ touch-action:pan-y!important;
+}
+body{overscroll-behavior-y:auto!important}
+.app{
+ height:auto!important;
+ min-height:100dvh!important;
+ overflow:visible!important;
+}
+main{overflow:visible!important}
+#deposit.panel.active{
+ display:flex!important;
+ flex-direction:column!important;
+}
+#deposit.panel.active form{
+ display:flex!important;
+ flex:1 0 auto!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ min-height:min-content!important;
+}
+
 /* Icône de navigation active : mise en évidence de la page sélectionnée */
 .bottom button.active .bottom-icon,
 .bottom button.active svg{
