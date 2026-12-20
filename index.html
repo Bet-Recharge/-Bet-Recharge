@@ -2780,9 +2780,8 @@ async function adminSignOut(){
 
 
 <script>
-/* Pull-to-refresh réservé à l'APK Android Recharge-Express. */
-(function installAndroidPullToRefresh(){
- if(typeof isCapacitorNativeApp!=="function" || !isCapacitorNativeApp())return;
+/* Actualisation par glissement vers le bas sur le site et dans l'APK Android Recharge-Express. */
+(function installPullToRefresh(){
  if(document.getElementById("appPullRefresh"))return;
  const indicator=document.createElement("div");
  indicator.id="appPullRefresh";
@@ -2794,7 +2793,10 @@ async function adminSignOut(){
  const threshold=78,maxPull=112;
  function scrollContainer(){
   const panel=document.querySelector(".panel.active");
-  if(panel && panel.scrollHeight>panel.clientHeight+1)return panel;
+  if(panel && panel.scrollHeight>panel.clientHeight+1){
+   const overflow=getComputedStyle(panel).overflowY;
+   if(overflow==="auto" || overflow==="scroll")return panel;
+  }
   return document.scrollingElement||document.documentElement;
  }
  function atTop(){return scrollContainer().scrollTop<=1;}
