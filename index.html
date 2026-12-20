@@ -1602,6 +1602,148 @@ body.theme-night #history .history-id-banner{
 @keyframes appPullSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#appPullRefresh.refreshing .app-pull-ring{animation:none}}
 
+
+/* Finition Premium Blue — Recharge-Express */
+:root{
+  --blue:#102a53;
+  --bg:#edf3fa;
+  --ink:#17263d;
+  --muted:#687a91;
+  --premium-cyan:#20c7e8;
+  --premium-blue:#087fe8;
+}
+body{background:var(--bg);color:var(--ink);transition:background .25s ease,color .25s ease}
+.app{background:linear-gradient(180deg,#f7faff 0%,#edf3fa 100%)}
+header,.bottom{
+  background:linear-gradient(112deg,#0b1d3a 0%,#123968 58%,#15518a 100%)!important;
+  border-color:#244d78!important;
+}
+header{box-shadow:0 5px 18px rgba(8,30,62,.16)}
+header .head-icon{
+  background:linear-gradient(145deg,#214d7c,#14365f)!important;
+  border:1px solid rgba(137,196,245,.34)!important;
+  box-shadow:0 5px 14px rgba(4,20,43,.28),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.brand{text-shadow:0 2px 12px rgba(32,199,232,.16)}
+.balance{
+  background:linear-gradient(145deg,#102a53 0%,#143d6d 68%,#15558b 100%)!important;
+  border:1px solid rgba(101,174,231,.38);
+  box-shadow:0 12px 28px rgba(13,42,79,.18),inset 0 1px 0 rgba(255,255,255,.09)!important;
+}
+.address-card{
+  background:linear-gradient(145deg,#fff 0%,#f2f8ff 100%)!important;
+  border-color:#b9cde4!important;
+  box-shadow:0 9px 24px rgba(26,65,111,.12),inset 0 1px 0 #fff!important;
+}
+.address-card>.label,.address-main-title,.address-title{
+  background:linear-gradient(112deg,#102a53 0%,#174a7c 72%,#087fae 100%)!important;
+  box-shadow:0 5px 14px rgba(9,40,78,.18),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.payment-methods-card{
+  background:linear-gradient(145deg,#f7fbff,#e5eef8)!important;
+  border-color:#c2d3e6!important;
+  box-shadow:0 8px 20px rgba(24,62,105,.11)!important;
+}
+.actions .action,.primary,.admin-entry{
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+.action.deposit{
+  background:linear-gradient(135deg,#159b62 0%,#087a50 100%)!important;
+  box-shadow:0 8px 18px rgba(11,126,79,.22),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+.action.withdraw{
+  background:linear-gradient(135deg,#ed625b 0%,#c93645 100%)!important;
+  box-shadow:0 8px 18px rgba(194,55,65,.2),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+.primary{
+  background:linear-gradient(112deg,#087fe8 0%,#1261c7 60%,#164c9e 100%)!important;
+  box-shadow:0 7px 17px rgba(8,93,183,.23),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+.action:active,.primary:active{transform:translateY(1px) scale(.985);filter:brightness(1.04)}
+.transaction,.panel:not(#deposit):not(#withdraw),.history-lock-card,.admin-login-card{
+  box-shadow:0 8px 24px rgba(22,55,96,.09)!important;
+  border:1px solid rgba(185,204,226,.7);
+}
+.section-title{color:#18385f}
+.progress{background:#dce8f5}
+.progress span{background:linear-gradient(90deg,#087fe8,#20c7e8)!important;box-shadow:0 0 12px rgba(32,199,232,.32)}
+.network[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px #087fe8,0 5px 14px rgba(8,70,130,.2)!important}
+.back-button,.admin-back{
+  background:linear-gradient(120deg,#d9efff,#b9dcf8)!important;
+  color:#12365f!important;
+  box-shadow:0 4px 11px rgba(17,65,112,.12);
+}
+.main-menu{box-shadow:10px 0 34px rgba(8,27,54,.22)}
+.menu-icon{color:#087fe8}
+.bottom{box-shadow:0 -5px 20px rgba(5,22,46,.18)}
+.bottom button.active{color:#55d9f2!important;text-shadow:0 0 12px rgba(85,217,242,.38)}
+/* Thème bleu nuit : surfaces et textes harmonisés, sans toucher aux logos opérateurs. */
+body.theme-night{--bg:#071426;--ink:#edf5ff;--muted:#b7c8dc;background:#071426;color:#edf5ff}
+body.theme-night .app{background:linear-gradient(180deg,#0c2039 0%,#071426 100%)}
+body.theme-night header,body.theme-night .bottom{
+  background:linear-gradient(112deg,#061329 0%,#102c50 58%,#123d68 100%)!important;
+}
+body.theme-night .balance{
+  background:linear-gradient(145deg,#102b4b 0%,#143b63 68%,#15517b 100%)!important;
+  border-color:#315b82!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+body.theme-night .address-card,
+body.theme-night .payment-methods-card,
+body.theme-night .transaction,
+body.theme-night .panel:not(#deposit):not(#withdraw),
+body.theme-night .history-lock-card,
+body.theme-night .admin-login-card{
+  background:linear-gradient(145deg,#173451 0%,#102a45 100%)!important;
+  border-color:#345a7c!important;
+  color:#edf5ff!important;
+  box-shadow:0 9px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+body.theme-night .address-card>.label,
+body.theme-night .address-main-title,
+body.theme-night .address-title{
+  background:linear-gradient(112deg,#0b2341 0%,#174773 72%,#08769b 100%)!important;
+  color:#fff!important;
+}
+body.theme-night .address-info-item .address-detail b,
+body.theme-night .address-info-item .address-detail span,
+body.theme-night .address-line,
+body.theme-night .address-icon,
+body.theme-night .address-card .label,
+body.theme-night .section-title,
+body.theme-night .tx-ref,
+body.theme-night .tx-amount,
+body.theme-night .panel h2,
+body.theme-night .history-lock-card h3,
+body.theme-night .admin-brand,
+body.theme-night .admin-login-card h2{color:#edf5ff!important}
+body.theme-night .address-divider,
+body.theme-night .address-info-separator{background:#456584!important}
+body.theme-night .payment-methods-card{background:linear-gradient(145deg,#183a5b,#112c49)!important}
+body.theme-night .available-operators{
+  background:linear-gradient(145deg,#173957 0%,#102b47 100%)!important;
+  border-color:#3b6285!important;
+  color:#edf5ff!important;
+  box-shadow:0 9px 24px rgba(0,0,0,.24)!important;
+}
+body.theme-night .available-operators .operators-country-note{color:#c9d9eb!important}
+body.theme-night .history-lock-icon,body.theme-night .history-security-note,body.theme-night .history-id-banner{
+  background:#1b3b5a!important;border-color:#3a5e80!important;color:#dceaff!important;
+}
+body.theme-night input,body.theme-night select,body.theme-night textarea{
+  background:#0d223b!important;color:#f1f7ff!important;border-color:#466483!important;
+}
+body.theme-night input::placeholder,body.theme-night textarea::placeholder{color:#a9bdd4!important}
+body.theme-night .small,body.theme-night .subtle,body.theme-night .tx-id,body.theme-night .tx-date{color:#bdcde0!important}
+body.theme-night .main-menu{background:linear-gradient(180deg,#102b49,#0b2038)!important;color:#edf5ff}
+body.theme-night .menu-items>button{color:#edf5ff!important}
+body.theme-night .menu-items>button:active,body.theme-night .menu-items>button:hover{background:#1b4265!important}
+body.theme-night .progress{background:#28445f}
+body.theme-night .back-button,body.theme-night .admin-back{background:linear-gradient(120deg,#254d72,#1a3b5e)!important;color:#f1f7ff!important}
+@media(prefers-reduced-motion:reduce){
+  body,.action,.primary,.head-icon{transition:none!important}
+}
+
 </style>
 </head>
 <body>
