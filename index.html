@@ -1399,6 +1399,9 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
 #deposit .primary:active,#withdraw .primary:active{transform:scale(.99)!important}
 #deposit .notice,#withdraw .notice{border-radius:13px!important}
 #withdraw #withdrawTurnstile{overflow-x:auto!important;max-width:100%!important}
+#withdraw #withdrawTurnstile{min-height:66px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;}
+#withdraw .turnstile-placeholder{min-height:60px;display:flex;align-items:center;color:#738198;font-size:13px;padding:8px 0;}
+#withdraw #withdrawTurnstile:has(iframe) .turnstile-placeholder{display:none!important;}
 @media(max-width:390px){
  #deposit.panel.active,#withdraw.panel.active{padding:12px 10px 24px!important}
  #deposit form,#withdraw form{padding:17px 12px!important}
@@ -1561,7 +1564,7 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
 <div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" aria-pressed="true" onclick="pick(this,'wdNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'wdNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'wdNet')"><span>Celtiis</span><i></i></button></div><input id="wdNet" type="hidden" value="MTN" required></div>
 <div class="field"><label for="wdPhone">Numéro de téléphone</label><input id="wdPhone" type="tel" inputmode="tel" placeholder="Ex : 0197000009" required><div class="small">Vérifiez que ce numéro peut recevoir de l'argent sur le réseau choisi.</div></div>
 <div class="field"><label for="wdName">Nom complet du bénéficiaire</label><input id="wdName" autocomplete="name" placeholder="Nom et prénom" required></div>
-<div class="field"><label>Vérification de sécurité</label><div id="withdrawTurnstile"></div><div id="withdrawSecurityError" class="small" role="status" aria-live="polite"></div><input id="wdTurnstileToken" type="hidden"><div class="small">Cette vérification protège le formulaire contre les robots.</div></div>
+<div class="field"><label>Vérification de sécurité</label><div id="withdrawTurnstile"><div class="turnstile-placeholder" role="status">Chargement de la vérification de sécurité…</div></div><div id="withdrawSecurityError" class="small" role="status" aria-live="polite"></div><input id="wdTurnstileToken" type="hidden"><div class="small">Cette vérification protège le formulaire contre les robots.</div></div>
 <button class="primary" id="withdrawSubmit" type="submit">Retirer</button><div id="withdrawNotice" class="notice" role="status" aria-live="polite"></div></form></section>
 <section id="adminLogin" class="panel admin-login-panel">
 <div class="admin-login-card">
@@ -1974,6 +1977,7 @@ function openPanel(id){
  const panel=document.getElementById(id);
  if(!panel||!panel.classList.contains('panel'))return;
  closeMenu();
+ if(id==='withdraw')refreshWithdrawVerification();
  if(location.hash!=='#'+id){
   history.pushState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
  }else{
@@ -2237,6 +2241,16 @@ async function submitDeposit(e){
  }
 }
 let withdrawTurnstileWidget = null;
+function refreshWithdrawVerification(){
+ const tokenInput=document.getElementById('wdTurnstileToken');
+ if(tokenInput)tokenInput.value='';
+ const error=document.getElementById('withdrawSecurityError');
+ if(error)error.textContent='';
+ if(window.turnstile&&withdrawTurnstileWidget!==null){
+  try{window.turnstile.reset(withdrawTurnstileWidget);return;}catch(_e){withdrawTurnstileWidget=null;}
+ }
+ onWithdrawTurnstileLoaded();
+}
 function onWithdrawTurnstileLoaded(){
  const container=document.getElementById('withdrawTurnstile');
  if(!container)return;
@@ -2265,6 +2279,7 @@ function onWithdrawTurnstileLoaded(){
  }
  if(withdrawTurnstileWidget!==null)return;
  const tokenInput=document.getElementById('wdTurnstileToken');
+ const placeholder=container.querySelector('.turnstile-placeholder');
  const securityError=document.getElementById('withdrawSecurityError');
  try{
   withdrawTurnstileWidget=window.turnstile.render(container,{
@@ -2282,8 +2297,10 @@ function onWithdrawTurnstileLoaded(){
     if(securityError)securityError.textContent='Cloudflare n’a pas pu terminer la vérification. Code d’erreur : '+(errorCode||'non communiqué')+'. Vérifiez votre connexion ou réessayez plus tard.';
    }
   });
+  if(placeholder)placeholder.style.display='none';
  }catch(error){
   withdrawTurnstileWidget=null;
+  if(placeholder)placeholder.style.display='flex';
   if(securityError)securityError.textContent='Chargement de la vérification de sécurité…';
   setTimeout(onWithdrawTurnstileLoaded,500);
  }
