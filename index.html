@@ -1580,6 +1580,26 @@ body.theme-night #history .history-security-note,
 body.theme-night #history .history-id-banner{
  background:#25476f!important;border:1px solid #456384!important;color:#e7eef8!important;
 }
+
+/* Actualisation par glissement vers le bas dans l'application Android */
+#appPullRefresh{
+ position:fixed;top:calc(env(safe-area-inset-top, 0px) + 10px);left:50%;
+ z-index:10000;display:flex;align-items:center;gap:10px;
+ padding:10px 15px;border-radius:999px;background:#fff;color:#102a53;
+ box-shadow:0 5px 22px #102a5330;font-size:12px;font-weight:800;
+ opacity:0;pointer-events:none;transform:translate(-50%,-85px);
+ transition:opacity .16s ease,transform .16s ease;
+}
+#appPullRefresh.visible{opacity:1}
+#appPullRefresh .app-pull-ring{
+ width:22px;height:22px;flex:none;border:3px solid #d9eaff;
+ border-top-color:#245A83;border-radius:50%;
+}
+#appPullRefresh.refreshing .app-pull-ring{animation:appPullSpin .75s linear infinite}
+#appPullRefresh.ready{color:#245A83}
+@keyframes appPullSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#appPullRefresh.refreshing .app-pull-ring{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2667,5 +2687,69 @@ async function adminSignOut(){
   <button type="button" class="withdraw-success-close" onclick="closeWithdrawalSuccess()">FERMER</button>
  </div>
 </div>
+
+
+<script>
+/* Pull-to-refresh réservé à l'APK Android Recharge-Express. */
+(function installAndroidPullToRefresh(){
+ if(typeof isCapacitorNativeApp!=="function" || !isCapacitorNativeApp())return;
+ if(document.getElementById("appPullRefresh"))return;
+ const indicator=document.createElement("div");
+ indicator.id="appPullRefresh";
+ indicator.setAttribute("role","status");
+ indicator.setAttribute("aria-live","polite");
+ indicator.innerHTML='<span class="app-pull-ring" aria-hidden="true"></span><span class="app-pull-label">Tirer pour actualiser</span>';
+ document.body.appendChild(indicator);
+ let startY=0,distance=0,tracking=false,refreshing=false;
+ const threshold=78,maxPull=112;
+ function scrollContainer(){
+  const panel=document.querySelector(".panel.active");
+  if(panel && panel.scrollHeight>panel.clientHeight+1)return panel;
+  return document.scrollingElement||document.documentElement;
+ }
+ function atTop(){return scrollContainer().scrollTop<=1;}
+ function showPull(value){
+  const offset=Math.max(0,Math.min(value-42,54));
+  indicator.style.transform="translate(-50%,"+offset+"px)";
+  indicator.classList.add("visible");
+  const ready=value>=threshold;
+  indicator.classList.toggle("ready",ready);
+  indicator.querySelector(".app-pull-label").textContent=ready?"Relâcher pour actualiser":"Tirer pour actualiser";
+ }
+ function reset(){
+  tracking=false;distance=0;
+  indicator.classList.remove("visible","ready","refreshing");
+  indicator.style.transform="translate(-50%,-85px)";
+ }
+ document.addEventListener("touchstart",function(event){
+  if(refreshing || event.touches.length!==1 || !atTop())return;
+  if(event.target.closest("input,textarea,select,button,[role='dialog'],.main-menu.open"))return;
+  startY=event.touches[0].clientY;distance=0;tracking=true;
+ },{passive:true});
+ document.addEventListener("touchmove",function(event){
+  if(!tracking || refreshing || event.touches.length!==1)return;
+  const delta=event.touches[0].clientY-startY;
+  if(delta<=0){reset();return;}
+  if(!atTop()){reset();return;}
+  distance=Math.min(delta*.72,maxPull);
+  if(distance>5){
+   event.preventDefault();
+   showPull(distance);
+  }
+ },{passive:false});
+ document.addEventListener("touchend",function(){
+  if(!tracking || refreshing)return;
+  if(distance>=threshold){
+   refreshing=true;
+   indicator.classList.add("visible","refreshing");
+   indicator.classList.remove("ready");
+   indicator.querySelector(".app-pull-label").textContent="Actualisation en cours…";
+   indicator.style.transform="translate(-50%,10px)";
+   setTimeout(function(){window.location.reload();},180);
+  }else reset();
+ },{passive:true});
+ document.addEventListener("touchcancel",function(){if(!refreshing)reset();},{passive:true});
+})();
+</script>
 
 </body></html>
