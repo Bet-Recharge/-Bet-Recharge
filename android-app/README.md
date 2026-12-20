@@ -18,6 +18,7 @@ Le site utilise Supabase et Cloudflare Turnstile. Pour éviter de casser les con
 - [x] Nom Android défini sur `Recharge-Express`.
 - [x] Configuration Capacitor et origine HTTPS.
 - [x] Ressource du logo RE préparée pour l'icône Android.
+- [x] Écran de démarrage Android configuré avec le fond bleu `#245A83` en mode clair et sombre; le logo existant est conservé.
 - [ ] Générer et compiler le projet Android natif.
 - [ ] Installer et tester un APK debug sur un téléphone Android.
 - [ ] Tester connexion, dépôt et demande de retrait sans effectuer de transaction réelle.
