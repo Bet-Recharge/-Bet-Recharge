@@ -1603,6 +1603,18 @@ body.theme-night #history .history-id-banner{
 @media(prefers-reduced-motion:reduce){#appPullRefresh.refreshing .app-pull-ring{animation:none}}
 
 
+
+/* Icône de navigation active : mise en évidence de la page sélectionnée */
+.bottom button.active .bottom-icon,
+.bottom button.active svg{
+  color:#35D5F2!important;
+  stroke:#35D5F2!important;
+  filter:drop-shadow(0 0 5px rgba(53,213,242,.55));
+}
+.bottom button.active .bottom-icon{
+  transform:scale(1.12);
+}
+
 </style>
 </head>
 <body>
