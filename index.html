@@ -1327,49 +1327,10 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
 .password-visibility-toggle:active{transform:translateY(-50%) scale(.92)!important;background:#e8edf4!important}
 .password-visibility-toggle:focus-visible{outline:2px solid #315b91!important;outline-offset:2px!important}
 
-/* Indicateur de chargement lors d'une actualisation complète */
-#pageReloadLoader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f5f6f8;opacity:1;visibility:visible;transition:opacity .22s ease,visibility .22s ease}
-#pageReloadLoader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.reload-loader-content{display:flex;flex-direction:column;align-items:center;gap:17px;padding:24px;text-align:center}
-.reload-loader-brand{font-size:23px;font-weight:900;letter-spacing:.5px;color:#102a53}
-.reload-loader-ring{width:48px;height:48px;border:4px solid #d9e2ef;border-top-color:#1676d2;border-right-color:#1676d2;border-radius:50%;animation:reloadSpin .75s linear infinite}
-.reload-loader-caption{font-size:13px;font-weight:600;color:#64748b}
-@keyframes reloadSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.reload-loader-ring{animation-duration:1.8s}#pageReloadLoader{transition:none}}
 </style>
 </head>
 <body>
-<div id="pageReloadLoader" role="status" aria-live="polite" aria-label="Chargement de Recharge-Express">
- <div class="reload-loader-content">
-  <div class="reload-loader-brand">RECHARGE-EXPRESS</div>
-  <div class="reload-loader-ring" aria-hidden="true"></div>
-  <div class="reload-loader-caption">Chargement en cours…</div>
- </div>
-</div>
-<script>
-(function(){
- const loader=document.getElementById("pageReloadLoader");
- if(!loader)return;
- const started=performance.now();
- let hideTimer=null;
- function showLoader(){
-  if(hideTimer){clearTimeout(hideTimer);hideTimer=null;}
-  loader.style.display="flex";
-  loader.classList.remove("is-hidden");
-  loader.setAttribute("aria-hidden","false");
- }
- function hideLoader(){
-  loader.classList.add("is-hidden");
-  loader.setAttribute("aria-hidden","true");
-  setTimeout(()=>{if(loader.classList.contains("is-hidden"))loader.style.display="none";},250);
- }
- window.showPageReloadLoader=showLoader;
- window.hidePageReloadLoader=hideLoader;
- window.addEventListener("load",function(){
-  hideTimer=setTimeout(hideLoader,Math.max(0,650-(performance.now()-started)));
- },{once:true});
- setTimeout(hideLoader,10000);
-})();</script>
+
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
 <main id="homePage">
@@ -1919,14 +1880,12 @@ function openPanel(id){
  const panel=document.getElementById(id);
  if(!panel||!panel.classList.contains('panel'))return;
  closeMenu();
- if(window.showPageReloadLoader)window.showPageReloadLoader();
  if(location.hash!=='#'+id){
   history.pushState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
  }else{
   history.replaceState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
  }
  renderPanelFromHistory();
- setTimeout(()=>{if(window.hidePageReloadLoader)window.hidePageReloadLoader();},500);
 }
 function closePanel(){
  if(history.state&&history.state.betRechargePanel){
@@ -1938,7 +1897,6 @@ function closePanel(){
 }
 function restoreOpenPanel(){
  // Restaurer l'écran demandé après actualisation, y compris via une URL directe.
- if(window.showPageReloadLoader)window.showPageReloadLoader();
  const routeMap={
   '/accueil':null,
   '/depot':'deposit',
@@ -1958,7 +1916,6 @@ function restoreOpenPanel(){
  const panel=id&&document.getElementById(id);
  history.replaceState({betRechargePanel:panel?id:null},'',location.href);
  renderPanelFromHistory();
- setTimeout(()=>{if(window.hidePageReloadLoader)window.hidePageReloadLoader();},500);
 }
 window.addEventListener('popstate',function(){
  if(document.getElementById('mainMenu')?.classList.contains('open'))closeMenu();
