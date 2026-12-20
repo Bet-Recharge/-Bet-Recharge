@@ -1618,6 +1618,73 @@ body.theme-night #history .history-id-banner{
   transform:scale(1.12);
 }
 
+
+/* Formulaires Dépôt/Retrait compacts pour garder le bouton au-dessus du pied de page */
+@media(max-width:600px){
+  body.panel-open #deposit.panel.active,
+  body.panel-open #withdraw.panel.active{
+    padding-top:calc(9px + env(safe-area-inset-top))!important;
+    padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;
+  }
+  body.panel-open #deposit .operation-panel-head,
+  body.panel-open #withdraw .operation-panel-head{
+    gap:7px!important;
+    margin-bottom:10px!important;
+  }
+  body.panel-open #deposit .operation-panel-head h2,
+  body.panel-open #withdraw .operation-panel-head h2{
+    padding:9px 10px!important;
+    font-size:17px!important;
+  }
+  body.panel-open #deposit .field,
+  body.panel-open #withdraw .field{
+    margin:8px 0!important;
+  }
+  body.panel-open #deposit .field label,
+  body.panel-open #withdraw .field label{
+    margin-bottom:4px!important;
+    font-size:13px!important;
+    line-height:1.2!important;
+  }
+  body.panel-open #deposit input:not([type="hidden"]),
+  body.panel-open #deposit select,
+  body.panel-open #withdraw input:not([type="hidden"]),
+  body.panel-open #withdraw select{
+    height:41px!important;
+    min-height:41px!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+    font-size:15px!important;
+  }
+  body.panel-open #deposit .small,
+  body.panel-open #withdraw .small{
+    margin-top:3px!important;
+    font-size:10px!important;
+    line-height:1.25!important;
+  }
+  body.panel-open #deposit .networks,
+  body.panel-open #withdraw .networks{
+    margin:5px 0 0!important;
+  }
+  body.panel-open #deposit .network,
+  body.panel-open #withdraw .network{
+    min-height:43px!important;
+    height:43px!important;
+  }
+  body.panel-open #deposit .primary,
+  body.panel-open #withdraw .primary{
+    min-height:45px!important;
+    height:45px!important;
+    margin-top:8px!important;
+    margin-bottom:8px!important;
+    padding:10px 14px!important;
+    font-size:15px!important;
+  }
+  body.panel-open #withdraw #withdrawTurnstile{
+    transform:scale(.92);
+    transform-origin:left center;
+  }
+}
 </style>
 </head>
 <body>
