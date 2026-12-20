@@ -1904,7 +1904,7 @@ function restoreOpenPanel(){
   '/connexion':'adminLogin',
   '/admin-login':'adminLogin'
  };
- const path=location.pathname.replace(/\\/+$/,'')||'/';
+ const path=location.pathname.replace(/\/+$/,'')||'/';
  let id=decodeURIComponent(location.hash.slice(1));
  if(!id&&Object.prototype.hasOwnProperty.call(routeMap,path)){
   id=routeMap[path]||'';
