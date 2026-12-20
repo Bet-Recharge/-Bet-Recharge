@@ -1423,6 +1423,50 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
  border:1px solid #e9b8b5!important;
 }
 
+
+/* Lisibilité des formulaires Dépôt et Retrait en thème bleu nuit */
+body.theme-night #deposit form,
+body.theme-night #withdraw form{
+ background:#f7f9fc!important;
+ color:#172b4d!important;
+}
+body.theme-night #deposit form .field label,
+body.theme-night #withdraw form .field label{
+ color:#172b4d!important;
+ -webkit-text-fill-color:#172b4d!important;
+ opacity:1!important;
+}
+body.theme-night #deposit form .small,
+body.theme-night #withdraw form .small,
+body.theme-night #deposit form .field small,
+body.theme-night #withdraw form .field small{
+ color:#53657d!important;
+ -webkit-text-fill-color:#53657d!important;
+ opacity:1!important;
+}
+body.theme-night #deposit form :is(input:not([type="hidden"]),select,textarea),
+body.theme-night #withdraw form :is(input:not([type="hidden"]),select,textarea){
+ background:#fff!important;
+ color:#172b4d!important;
+ -webkit-text-fill-color:#172b4d!important;
+ border-color:#aebdd0!important;
+}
+body.theme-night #deposit form :is(input,select,textarea)::placeholder,
+body.theme-night #withdraw form :is(input,select,textarea)::placeholder{
+ color:#64748b!important;
+ -webkit-text-fill-color:#64748b!important;
+ opacity:1!important;
+}
+body.theme-night #deposit form .network-mtn,
+body.theme-night #withdraw form .network-mtn{color:#171717!important}
+body.theme-night #deposit form .network-moov,
+body.theme-night #deposit form .network-moov span,
+body.theme-night #deposit form .network-celtiis,
+body.theme-night #deposit form .network-celtiis span,
+body.theme-night #withdraw form .network-moov,
+body.theme-night #withdraw form .network-moov span,
+body.theme-night #withdraw form .network-celtiis,
+body.theme-night #withdraw form .network-celtiis span{color:#fff!important}
 </style>
 </head>
 <body>
