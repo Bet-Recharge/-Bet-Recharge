@@ -1596,6 +1596,8 @@ body.theme-night #history .history-id-banner{
  border-top-color:#245A83;border-radius:50%;
 }
 #appPullRefresh.refreshing .app-pull-ring{animation:appPullSpin .75s linear infinite}
+#appPullRefresh.refreshing{padding:10px;gap:0}
+#appPullRefresh.refreshing .app-pull-label{display:none}
 #appPullRefresh.ready{color:#245A83}
 @keyframes appPullSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#appPullRefresh.refreshing .app-pull-ring{animation:none}}
@@ -2743,7 +2745,7 @@ async function adminSignOut(){
    refreshing=true;
    indicator.classList.add("visible","refreshing");
    indicator.classList.remove("ready");
-   indicator.querySelector(".app-pull-label").textContent="Actualisation en cours…";
+   indicator.querySelector(".app-pull-label").textContent="";
    indicator.style.transform="translate(-50%,10px)";
    setTimeout(function(){window.location.reload();},180);
   }else reset();
