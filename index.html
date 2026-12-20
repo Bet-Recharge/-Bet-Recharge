@@ -1467,6 +1467,54 @@ body.theme-night #withdraw form .network-moov,
 body.theme-night #withdraw form .network-moov span,
 body.theme-night #withdraw form .network-celtiis,
 body.theme-night #withdraw form .network-celtiis span{color:#fff!important}
+
+
+/* Thème bleu nuit : appliquer le thème à toute la page Dépôt et Retrait */
+body.theme-night #deposit.panel.active,
+body.theme-night #withdraw.panel.active{
+  background:linear-gradient(180deg,#102a4b 0%,#0b1d35 100%)!important;
+  color:#f1f5fc!important;
+  border-color:#345678!important;
+  box-shadow:0 0 0 100vmax #0b1930!important;
+}
+body.theme-night #deposit form,
+body.theme-night #withdraw form{
+  background:#193454!important;
+  color:#f1f5fc!important;
+  border:1px solid #345678!important;
+  box-shadow:0 8px 25px rgba(0,0,0,.2)!important;
+}
+body.theme-night #deposit form .field label,
+body.theme-night #withdraw form .field label{
+  color:#f1f5fc!important;
+  -webkit-text-fill-color:#f1f5fc!important;
+}
+body.theme-night #deposit form .small,
+body.theme-night #withdraw form .small,
+body.theme-night #deposit form .field small,
+body.theme-night #withdraw form .field small{
+  color:#bdcbe0!important;
+  -webkit-text-fill-color:#bdcbe0!important;
+}
+body.theme-night #deposit form :is(input:not([type="hidden"]),select,textarea),
+body.theme-night #withdraw form :is(input:not([type="hidden"]),select,textarea){
+  background:#102a4b!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-color:#456384!important;
+}
+body.theme-night #deposit form :is(input,select,textarea)::placeholder,
+body.theme-night #withdraw form :is(input,select,textarea)::placeholder{
+  color:#aebed3!important;
+  -webkit-text-fill-color:#aebed3!important;
+  opacity:1!important;
+}
+body.theme-night #deposit .notice,
+body.theme-night #withdraw .notice{
+  background:#25476f!important;
+  border-color:#456384!important;
+  color:#f1f5fc!important;
+}
 </style>
 </head>
 <body>
