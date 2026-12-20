@@ -22,7 +22,11 @@
 <link rel="dns-prefetch" href="//challenges.cloudflare.com">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" as="script" crossorigin>
 <style>
-html:not(.app-ready) body{visibility:hidden}
+html:not(.app-ready) body>:not(.reload-screen){visibility:hidden!important}
+.reload-screen{display:none;position:fixed;inset:0;z-index:999999;background:#fff;align-items:center;justify-content:center}
+html:not(.app-ready) .reload-screen{display:flex}
+.reload-spinner{width:38px;height:38px;border:4px solid #dbe8f5;border-top-color:#1769aa;border-radius:50%;animation:reloadSpin .8s linear infinite}
+@keyframes reloadSpin{to{transform:rotate(360deg)}}
 :root{--blue:#4d5fe8;--bg:#f3f4f7;--ink:#20232b;--muted:#777e8b;--green:#2d9d57;--red:#c94f4f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
 .app{max-width:720px;margin:auto;min-height:100vh;background:#f5f6f8;padding-bottom:86px}
@@ -1418,6 +1422,7 @@ button:disabled{cursor:wait;opacity:.72;filter:saturate(.75)}
 </style>
 </head>
 <body>
+<div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
 
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
