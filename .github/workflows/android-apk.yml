@@ -51,12 +51,13 @@ jobs:
       - name: Generate native Android project
         run: npx cap add android
 
-      - name: Prepare Recharge-Express launcher logo
+      - name: Prepare Recharge-Express launcher and splash assets
         run: |
           mkdir -p assets
           cp a_clean_graphic_app_logo_on_a_dark_navy_blue_round.png assets/logo.png
-          file assets/logo.png
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#FFFFFF'
+          cp a_clean_graphic_app_logo_on_a_dark_navy_blue_round.png assets/splash.png
+          file assets/logo.png assets/splash.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#FFFFFF' --splashBackgroundColor '#245A83' --splashBackgroundColorDark '#245A83'
 
       - name: Sync web assets and Capacitor plugins
         run: npx cap sync android
