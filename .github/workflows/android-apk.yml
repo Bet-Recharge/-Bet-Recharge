@@ -80,7 +80,7 @@ jobs:
               raise SystemExit("Could not find Android release build type")
           block_start = match.end()
           if "signingConfig signingConfigs.release" not in source[block_start:block_start+250]:
-              source = source[:block_start] + "\\n            signingConfig signingConfigs.release" + source[block_start:]
+              source = source[:block_start] + "\n            signingConfig signingConfigs.release" + source[block_start:]
           path.write_text(source)
           PY
 
