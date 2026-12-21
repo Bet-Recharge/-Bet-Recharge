@@ -1969,7 +1969,7 @@ body.operation-keyboard-open > nav.bottom{display:none!important}
 <div class="admin-subtitle">Accès réservé à l'administration</div>
 <form id="adminLoginForm" onsubmit="adminLoginPreview(event)">
 <div class="field"><label>Adresse e-mail administrateur</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Entrer votre adresse e-mail" required></div>
-<div class="field"><label for="adminPassword">Mot de passe</label><div class="password-input-wrap"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required><button class="password-visibility-toggle" type="button" onclick="toggleAdminPasswordVisibility()" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+<div class="field"><label for="adminPassword">Mot de passe</label><div class="password-input-wrap"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Entrer votre mot de passe" required><button class="password-visibility-toggle" type="button" onpointerdown="event.preventDefault()" onclick="toggleAdminPasswordVisibility()" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
 <button class="primary" id="adminLoginSubmit" type="submit">SE CONNECTER</button>
 <div id="adminLoginError" class="notice" role="alert"></div>
 </form>
@@ -2865,7 +2865,8 @@ async function adminLoginPreview(e){
  const form=e.currentTarget,button=document.getElementById("adminLoginSubmit"),errorBox=document.getElementById("adminLoginError");
  const email=document.getElementById("adminEmail").value.trim().toLowerCase();
  const password=document.getElementById("adminPassword").value;
- document.getElementById("adminPassword").value="";
+ /* Garder les deux champs remplis pendant toute la tentative.
+    Le mot de passe n'est effacé qu'après authentification réussie. */
  errorBox.classList.remove("show");errorBox.textContent="";
  if(email!==ADMIN_EMAIL){errorBox.textContent="Cette adresse e-mail n’est pas autorisée pour l’administration.";errorBox.classList.add("show");return;}
  button.disabled=true;button.textContent="CONNEXION…";
