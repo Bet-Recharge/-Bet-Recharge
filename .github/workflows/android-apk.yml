@@ -75,7 +75,7 @@ jobs:
               if marker not in source:
                   raise SystemExit("Could not find Android buildTypes block")
               source = source.replace(marker, signing + marker, 1)
-          match = re.search(r"(release\\s*\\{)", source)
+          match = re.search(r"(release\s*\{)", source)
           if not match:
               raise SystemExit("Could not find Android release build type")
           block_start = match.end()
