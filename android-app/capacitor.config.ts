@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
   // Supabase et Cloudflare Turnstile dépendent de l'origine web autorisée.
   // L'interface s'ouvre dans la WebView de l'APK, pas dans Chrome.
   server: {
-    url: "https://bet-recharge-betrechargeadmin-4227.vercel.app",
+    url: "https://bet-recharge-smoky.vercel.app",
     cleartext: false
   },
   android: {
