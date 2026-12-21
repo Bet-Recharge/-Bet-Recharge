@@ -1806,6 +1806,12 @@ body.operation-keyboard-open > nav.bottom{display:none!important}
 #mainMenu{z-index:100001!important;bottom:0!important}
 #mainMenu .menu-items{min-height:0!important;overflow-y:auto!important}
 #mainMenu .menu-items>.menu-admin-item{flex-shrink:0!important;margin-top:auto!important}
+/* Neutraliser toute animation de la barre pendant son affichage initial et le rechargement. */
+.bottom{
+ animation:none!important;
+ transition:none!important;
+ will-change:auto!important;
+}
 </style>
 </head>
 <body>
@@ -2423,6 +2429,12 @@ window.addEventListener('popstate',function(){
    // À l'accueil, conserver le comportement Android normal (quitter l'application).
   });
  }catch(error){console.warn("Gestion du bouton Retour Android indisponible.",error);}
+})();
+/* Placer la navigation fixe avant de rendre l'application visible,
+   afin d'éviter son déplacement/clignotement au rechargement. */
+(function anchorBottomNavigationBeforeReady(){
+ const nav=document.querySelector('.app > nav.bottom, nav.bottom');
+ if(nav && nav.parentElement!==document.body)document.body.appendChild(nav);
 })();
 restoreOpenPanel();
 document.documentElement.classList.add('app-ready');
@@ -3051,13 +3063,6 @@ async function adminSignOut(){
 </script>
 
 
-<script>
-/* Sortir la barre de navigation du conteneur de page :
-   elle reste attachée à la fenêtre même pendant le scroll/refresh Android. */
-(function anchorBottomNavigation(){
- const nav=document.querySelector('.app > nav.bottom, nav.bottom');
- if(nav && nav.parentElement!==document.body)document.body.appendChild(nav);
-})();
-</script>
+
 
 </body></html>
