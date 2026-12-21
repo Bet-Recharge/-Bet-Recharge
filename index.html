@@ -1790,6 +1790,50 @@ body > nav.bottom{
 body.operation-keyboard-open > nav.bottom{display:none!important}
 
 </style>
+<style id="menu-admin-pinned-fix">
+/* Menu mobile : liste défilante indépendante et administration toujours visible en bas. */
+.main-menu{
+  height:100dvh!important;
+  max-height:100dvh!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  padding:22px 16px max(16px,env(safe-area-inset-bottom))!important;
+}
+.main-menu .menu-items{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+}
+.main-menu>.menu-admin-item{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  position:relative!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-height:48px!important;
+  margin:12px 0 0!important;
+  padding:13px 10px!important;
+  border:0!important;
+  border-radius:12px!important;
+  background:#102A53!important;
+  color:#fff!important;
+  font-size:15px!important;
+  font-weight:700!important;
+  text-align:center!important;
+  z-index:3!important;
+}
+.main-menu>.menu-admin-item .menu-icon{
+  position:absolute!important;
+  left:10px!important;
+  color:#fff!important;
+}
+body.theme-night .main-menu>.menu-admin-item{background:#102A53!important;color:#fff!important}
+</style>
 </head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
@@ -2024,8 +2068,8 @@ body.operation-keyboard-open > nav.bottom{display:none!important}
   <button onclick="navigateMenu('history')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>Historique des opérations</button>
   <button onclick="openSupportWhatsApp()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM12 20h3"/></svg></span>Service client</button>
   <button onclick="navigateMenu('about')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>À propos</button>
-  <button class="menu-admin-item" onclick="openPanel('adminLogin');closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>ADMINISTRATION</button>
  </div>
+ <button class="menu-admin-item" onclick="openPanel('adminLogin');closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>ADMINISTRATION</button>
 </aside>
 </div>
 <div class="install-welcome" id="installWelcome" role="dialog" aria-modal="true" aria-labelledby="installWelcomeTitle"><div class="install-welcome-card"><div class="install-welcome-icon" aria-hidden="true">📲</div><h2 id="installWelcomeTitle">Installer BET-RECHARGE ?</h2><p>Ajoutez l’application du site sur votre téléphone pour y accéder facilement depuis votre écran d’accueil.</p><div class="install-welcome-actions"><button type="button" class="install-welcome-yes" onclick="acceptSiteInstall()">Installer</button><button type="button" class="install-welcome-later" onclick="dismissSiteInstall()">Plus tard</button></div></div></div>
