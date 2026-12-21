@@ -133,7 +133,7 @@ jobs:
 
       - name: Set Android app version for automatic updates
         env:
-          ANDROID_VERSION_CODE: \${{ github.run_number }}
+          ANDROID_VERSION_CODE: ${{ github.run_number }}
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -151,7 +151,7 @@ jobs:
 
       - name: Restore protected release signing key
         env:
-          ANDROID_SIGNING_PASSWORD: \${{ secrets.ANDROID_SIGNING_PASSWORD }}
+          ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
         run: |
           test -n "$ANDROID_SIGNING_PASSWORD" || (echo "Missing ANDROID_SIGNING_PASSWORD GitHub Actions secret" && exit 1)
           base64 --decode release-keystore.enc.b64 | openssl enc -d -aes-256-cbc -pbkdf2 -iter 250000 -pass env:ANDROID_SIGNING_PASSWORD -out android/app/release-key.jks
@@ -190,7 +190,7 @@ jobs:
 
       - name: Build signed release APK
         env:
-          ANDROID_SIGNING_PASSWORD: \${{ secrets.ANDROID_SIGNING_PASSWORD }}
+          ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
@@ -201,7 +201,7 @@ jobs:
 
       - name: Prepare public update manifest
         env:
-          GITHUB_RUN_NUMBER: \${{ github.run_number }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
         run: |
           mkdir -p release-assets
           cp android/app/build/outputs/apk/release/app-release.apk release-assets/app-release.apk
@@ -229,8 +229,8 @@ jobs:
       - name: Publish APK and update manifest
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.\${{ github.run_number }}
-          name: Recharge-Express 1.0.\${{ github.run_number }}
+          tag_name: v1.0.${{ github.run_number }}
+          name: Recharge-Express 1.0.${{ github.run_number }}
           target_commitish: main
           make_latest: true
           generate_release_notes: true
