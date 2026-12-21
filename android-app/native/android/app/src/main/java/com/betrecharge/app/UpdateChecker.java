@@ -34,6 +34,7 @@ public final class UpdateChecker {
     private static final String KEY_DISMISSED = "dismissed_version";
     private static final String KEY_PENDING_URL = "pending_url";
     private static final String KEY_DOWNLOAD_ID = "download_id";
+    private static final String KEY_INSTALL_READY = "install_ready";
 
     private final Activity activity;
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -135,7 +136,7 @@ public final class UpdateChecker {
             request.setDestinationInExternalFilesDir(activity, Environment.DIRECTORY_DOWNLOADS, APK_NAME);
             DownloadManager manager = (DownloadManager) activity.getSystemService(Context.DOWNLOAD_SERVICE);
             downloadId = manager.enqueue(request);
-            prefs.edit().putLong(KEY_DOWNLOAD_ID, downloadId).apply();
+            prefs.edit().putLong(KEY_DOWNLOAD_ID, downloadId).putBoolean(KEY_INSTALL_READY, false).apply();
         } catch (Exception ignored) {
             downloadId = -1;
         }
@@ -155,11 +156,11 @@ public final class UpdateChecker {
                         .setTitle("Téléchargement échoué")
                         .setMessage("La mise à jour n'a pas pu être téléchargée. Réessayez plus tard.")
                         .setPositiveButton("OK", null).show());
-                prefs.edit().remove(KEY_PENDING_URL).remove(KEY_DOWNLOAD_ID).apply();
+                prefs.edit().remove(KEY_PENDING_URL).remove(KEY_DOWNLOAD_ID).putBoolean(KEY_INSTALL_READY, false).apply();
                 return;
             }
         } catch (Exception ignored) { return; }
-        prefs.edit().remove(KEY_PENDING_URL).remove(KEY_DOWNLOAD_ID).apply();
+        prefs.edit().remove(KEY_PENDING_URL).remove(KEY_DOWNLOAD_ID).putBoolean(KEY_INSTALL_READY, true).apply();
         main.post(this::installDownloadedApk);
     }
 
@@ -177,8 +178,10 @@ public final class UpdateChecker {
             install.setDataAndType(uri, "application/vnd.android.package-archive");
             install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            prefs.edit().putBoolean(KEY_INSTALL_READY, false).apply();
             activity.startActivity(install);
         } catch (Exception ignored) {
+            prefs.edit().putBoolean(KEY_INSTALL_READY, true).apply();
             new AlertDialog.Builder(activity).setTitle("Installation impossible")
                     .setMessage("Ouvrez le fichier téléchargé et relancez l'installation.")
                     .setPositiveButton("OK", null).show();
@@ -187,7 +190,7 @@ public final class UpdateChecker {
 
     public void resumeInstallIfReady() {
         File apk = new File(activity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_NAME);
-        if (apk.isFile() && apk.length() > 0) {
+        if (apk.isFile() && apk.length() > 0 && prefs.getBoolean(KEY_INSTALL_READY, false)) {
             if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
                 continueUpdate();
             } else {
