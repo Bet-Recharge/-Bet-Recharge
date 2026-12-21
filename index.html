@@ -2017,7 +2017,7 @@ function adminFormatDate(value){
 function adminFormatAmount(value,currency){
  if(value===null||value===undefined||value==="")return "—";
  const n=Number(value);
- return Number.isFinite(n)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(n)+" "+(currency||"FCFA"):"—";
+ return Number.isFinite(n)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n)+" "+(currency||"FCFA"):"—";
 }
 function adminStatus(value){
  const s=String(value||"inconnu").toLowerCase();
@@ -2679,7 +2679,7 @@ async function submitWithdrawal(e){
   });
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.ok!==true)throw new Error(result.error||'Impossible d’enregistrer la demande. Réessayez plus tard.');
-  if(result.payout_dispatch?.status==='xbet_validated' && Number.isSafeInteger(Number(result.payout_dispatch.amount_fcfa)) && Number(result.payout_dispatch.amount_fcfa)>0){
+  if(result.payout_dispatch?.status==='xbet_validated' && Number.isFinite(Number(result.payout_dispatch.amount_fcfa)) && Number(result.payout_dispatch.amount_fcfa)>0){
    showWithdrawalSuccess(result.reference,result.payout_dispatch.amount_fcfa);
   }else if(result.payout_dispatch?.status==='rejected'){
    showWithdrawalInvalid();
