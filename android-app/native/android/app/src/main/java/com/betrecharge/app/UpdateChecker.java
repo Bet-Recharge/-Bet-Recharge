@@ -187,10 +187,15 @@ public final class UpdateChecker {
 
     public void resumeInstallIfReady() {
         File apk = new File(activity.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), APK_NAME);
-        if (apk.isFile() && apk.length() > 0 && (Build.VERSION.SDK_INT < 26 || activity.getPackageManager().canRequestPackageInstalls())) {
-            installDownloadedApk();
-        } else {
-            onResume();
+        if (apk.isFile() && apk.length() > 0) {
+            if (Build.VERSION.SDK_INT >= 26 && !activity.getPackageManager().canRequestPackageInstalls()) {
+                continueUpdate();
+            } else {
+                installDownloadedApk();
+            }
+            return;
         }
+        String pending = prefs.getString(KEY_PENDING_URL, null);
+        if (pending != null && !"downloaded".equals(pending)) onResume();
     }
 }
