@@ -1754,6 +1754,17 @@ main{overflow:visible!important}
     transform-origin:left center;
   }
 }
+
+/* Masquer la navigation fixe pendant la saisie sur Dépôt et Retrait */
+body.operation-keyboard-open .bottom,
+body.operation-keyboard-open.panel-open .bottom{
+ display:none!important;
+}
+body.operation-keyboard-open.panel-open #deposit.panel.active,
+body.operation-keyboard-open.panel-open #withdraw.panel.active{
+ padding-bottom:24px!important;
+}
+
 </style>
 </head>
 <body>
@@ -2945,6 +2956,56 @@ async function adminSignOut(){
   }else reset();
  },{passive:true});
  document.addEventListener("touchcancel",function(){if(!refreshing)reset();},{passive:true});
+})();
+</script>
+
+
+<script>
+/* Le pied de page reste masqué tant que le clavier Android est ouvert
+   dans un champ des formulaires Dépôt ou Retrait. */
+(function manageFooterWithKeyboard(){
+ const editable='input:not([type="hidden"]), textarea, select';
+ let baseHeight=0;
+ let focusedOperationField=false;
+ function inOperationField(el){
+  return !!(el && el.matches && el.matches(editable) &&
+    el.closest('#deposit.panel.active, #withdraw.panel.active'));
+ }
+ function updateKeyboardState(){
+  const viewport=window.visualViewport;
+  const currentHeight=viewport ? viewport.height : window.innerHeight;
+  const keyboardOpen=focusedOperationField && baseHeight>0 &&
+    currentHeight < baseHeight-110;
+  document.body.classList.toggle('operation-keyboard-open',keyboardOpen);
+ }
+ document.addEventListener('focusin',function(event){
+  if(!inOperationField(event.target))return;
+  focusedOperationField=true;
+  baseHeight=window.innerHeight;
+  document.body.classList.add('operation-keyboard-open');
+  updateKeyboardState();
+ });
+ document.addEventListener('focusout',function(){
+  setTimeout(function(){
+   if(inOperationField(document.activeElement)){
+    focusedOperationField=true;
+    updateKeyboardState();
+    return;
+   }
+   focusedOperationField=false;
+   baseHeight=0;
+   document.body.classList.remove('operation-keyboard-open');
+  },180);
+ });
+ if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',updateKeyboardState);
+  window.visualViewport.addEventListener('scroll',updateKeyboardState);
+ }
+ window.addEventListener('resize',updateKeyboardState);
+ window.addEventListener('orientationchange',function(){
+  focusedOperationField=false;baseHeight=0;
+  document.body.classList.remove('operation-keyboard-open');
+ });
 })();
 </script>
 
