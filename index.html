@@ -1296,15 +1296,15 @@ body.panel-open #withdraw.panel.active form{
 .withdraw-success-amount{margin:0 0 22px;color:#000;font-size:18px;font-weight:800;text-align:center;overflow-wrap:anywhere}
 .withdraw-success-close{width:100%;border:0;border-radius:11px;background:#16a34a;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
 
-/* Fenêtre de code de retrait refusé par 1XBET */
+/* Fenêtre d'erreur de retrait — style rouge et blanc */
 #withdrawInvalidModal{display:none;position:fixed;inset:0;z-index:1001;background:#10182880;align-items:center;justify-content:center;padding:20px}
 #withdrawInvalidModal.show{display:flex}
-.withdraw-invalid-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:28px 20px;box-shadow:0 18px 55px #10182835;text-align:center;color:#20232b}
-.withdraw-invalid-icon{display:block;width:58px;height:58px;margin:0 auto 14px;color:#dc2626}
-.withdraw-invalid-title{margin:0 0 15px;color:#dc2626;font-size:clamp(16px,4.8vw,21px);font-weight:900}
-.withdraw-invalid-text{margin:0 0 10px;font-size:15px;line-height:1.5}
-.withdraw-invalid-instruction{margin:0 0 22px;font-size:15px;line-height:1.5}
-.withdraw-invalid-close{width:100%;border:0;border-radius:11px;background:#dc2626;color:#fff;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer}
+.withdraw-invalid-card{width:100%;max-width:420px;background:#fff;border:3px solid #ef2228;border-radius:28px;padding:25px 20px 22px;box-shadow:0 18px 55px #10182835;text-align:center;color:#102a53}
+.withdraw-invalid-icon{display:block;width:72px;height:72px;margin:0 auto 18px;color:#e60012}
+.withdraw-invalid-title{display:block;margin:0 0 20px;padding:15px 12px;background:#e60012;color:#fff;border-radius:18px;font-size:clamp(17px,4.8vw,22px);line-height:1.2;font-weight:900}
+.withdraw-invalid-text{margin:0 0 12px;color:#102a53;font-size:16px;font-weight:600;line-height:1.45}
+.withdraw-invalid-instruction{margin:0 0 22px;color:#102a53;font-size:16px;font-weight:600;line-height:1.45}
+.withdraw-invalid-close{width:100%;border:0;border-radius:16px;background:#e60012;color:#fff;padding:17px 16px;font-size:18px;font-weight:900;cursor:pointer}
 
 /* BET-RECHARGE — retour tactile cohérent et interactions mobiles */
 html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
