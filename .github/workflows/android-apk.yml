@@ -42,6 +42,13 @@ jobs:
       - name: Generate native Android project
         run: npx cap add android
 
+      - name: Generate official Recharge-Express Android icons and splash
+        run: |
+          mkdir -p assets
+          cp a_clean_graphic_app_logo_on_a_dark_navy_blue_round.png assets/icon.png
+          cp a_clean_graphic_app_logo_on_a_dark_navy_blue_round.png assets/splash.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#102A53' --splashBackgroundColor '#102A53' --splashBackgroundColorDark '#102A53'
+
       - name: Sync web assets and Capacitor plugins
         run: npx cap sync android
 
