@@ -1790,6 +1790,23 @@ body > nav.bottom{
 body.operation-keyboard-open > nav.bottom{display:none!important}
 
 </style>
+<style id="bottom-nav-menu-layer-fix">
+/* Barre de navigation plus compacte et toujours derrière le menu latéral. */
+.bottom{
+  height:64px!important;
+  min-height:64px!important;
+  z-index:20!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  box-sizing:border-box!important;
+}
+.bottom button{padding:3px 8px!important;gap:2px!important}
+.bottom .bottom-icon{font-size:24px!important;line-height:23px!important}
+.bottom .bottom-label{font-size:11px!important;line-height:13px!important}
+#menuOverlay{z-index:100000!important}
+#mainMenu{z-index:100001!important;bottom:0!important}
+#mainMenu .menu-items{min-height:0!important;overflow-y:auto!important}
+#mainMenu .menu-items>.menu-admin-item{flex-shrink:0!important;margin-top:auto!important}
+</style>
 </head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
