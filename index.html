@@ -2197,25 +2197,32 @@ async function adminLoadDashboard(){
   const session=sessionData?.session;
   if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL)throw new Error("Votre session administrateur a expiré. Reconnectez-vous.");
   if(session.user?.app_metadata?.role!=="admin")throw new Error("Le rôle administrateur n'est pas présent dans votre session. Déconnectez-vous puis reconnectez-vous pour actualiser vos droits.");
-  const [clients,operations,deposits,withdrawals,payments,pendingDeposits,pendingWithdrawals,pendingPayments]=await Promise.all([
+  const [clients,operations,deposits,withdrawals,feexpayPayments,cashchapPayments,pendingDeposits,pendingWithdrawals,pendingFeex,pendingCashchap]=await Promise.all([
    ADMIN_SUPABASE.from("profiles").select("client_id,full_name,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("operations").select("operation_type,amount,currency,payment_method,reference,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_deposit_requests").select("payment_reference,player_id,amount_fcfa,confirmed_amount_fcfa,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,customer_name,status,momo_transfer_reference,created_at",{count:"exact"}).neq("status","rejected").order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference,player_id,amount_fcfa,phone,network,status,credit_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("betrecharge_cashchap_payments").select("reference,player_id,amount_fcfa,phone,network,status,credit_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_deposit_requests").select("id",{count:"exact",head:true}).in("status",["processing","review"]),
    ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("id",{count:"exact",head:true}).in("status",["pending","processing","verification_required","review","unknown","xbet_validated"]),
-   ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference",{count:"exact",head:true}).in("status",["pending","processing","unknown"])
+   ADMIN_SUPABASE.from("betrecharge_feexpay_payments").select("reference",{count:"exact",head:true}).in("status",["pending","processing","unknown"]),
+   ADMIN_SUPABASE.from("betrecharge_cashchap_payments").select("reference",{count:"exact",head:true}).in("status",["pending","processing","unknown"])
   ]);
-  const results=[clients,operations,deposits,withdrawals,payments,pendingDeposits,pendingWithdrawals,pendingPayments];
+  const results=[clients,operations,deposits,withdrawals,feexpayPayments,cashchapPayments,pendingDeposits,pendingWithdrawals,pendingFeex,pendingCashchap];
   const failed=results.find(r=>r.error);
   if(failed)throw failed.error;
   const rows=r=>r.data||[];
+  const payments=[
+   ...rows(feexpayPayments).map(r=>({...r,payment_provider:"FeexPay"})),
+   ...rows(cashchapPayments).map(r=>({...r,payment_provider:"CashChap"}))
+  ].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  const pendingPaymentCount=(pendingFeex.count??0)+(pendingCashchap.count??0);
   document.getElementById("adminCountClients").textContent=String(clients.count??rows(clients).length);
   document.getElementById("adminCountOperations").textContent=String(operations.count??rows(operations).length);
   document.getElementById("adminCountDeposits").textContent=String(pendingDeposits.count??0);
   document.getElementById("adminCountWithdrawals").textContent=String(pendingWithdrawals.count??0);
-  document.getElementById("adminCountPayments").textContent=String(pendingPayments.count??0);
+  document.getElementById("adminCountPayments").textContent=String(pendingPaymentCount);
   adminRenderTable("adminClientTable",rows(clients),[
    {key:"client_id",label:"ID client"},
    {key:"full_name",label:"Nom"},
@@ -2256,6 +2263,7 @@ async function adminLoadDashboard(){
    },raw:true}
   ],"Aucune demande de retrait XBET.");
   adminRenderTable("adminPaymentTable",rows(payments),[
+   {key:"payment_provider",label:"Fournisseur"},
    {key:"reference",label:"Référence"},
    {key:"player_id",label:"ID XBET"},
    {key:"amount_fcfa",label:"Montant",render:v=>adminFormatAmount(v)},
@@ -2264,12 +2272,12 @@ async function adminLoadDashboard(){
    {key:"status",label:"Paiement",render:v=>adminStatus(v),raw:true},
    {key:"credit_status",label:"Crédit XBET"},
    {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
-  ],"Aucun paiement FeexPay enregistré.");
+  ],"Aucun paiement enregistré.");
   const recent=[];
   rows(operations).forEach(r=>recent.push({kind:r.operation_type==="depot"?"Opération dépôt":"Opération retrait",ref:r.reference,player:"—",amount:adminFormatAmount(r.amount,r.currency),status:r.status,created_at:r.created_at}));
   rows(deposits).forEach(r=>recent.push({kind:"Dépôt XBET",ref:r.payment_reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
   rows(withdrawals).forEach(r=>recent.push({kind:"Retrait XBET",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.requested_amount_fcfa),status:r.status,created_at:r.created_at}));
-  rows(payments).forEach(r=>recent.push({kind:"Paiement FeexPay",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
+  rows(payments).forEach(r=>recent.push({kind:"Paiement "+r.payment_provider,ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
   recent.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
   adminRenderTable("adminRecentActivity",recent.slice(0,20),[
    {key:"kind",label:"Activité"},
