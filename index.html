@@ -2236,7 +2236,7 @@ async function adminLoadDashboard(){
    {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
    {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
   ],"Aucune opération enregistrée.");
-  const depositPhoneByReference=new Map(rows(payments).map(payment=>[payment.reference,payment.phone]));
+  const depositPhoneByReference=new Map(payments.map(payment=>[payment.reference,payment.phone]));
   const depositsWithPhone=rows(deposits).map(deposit=>({...deposit,phone:depositPhoneByReference.get(deposit.payment_reference)||"—"}));
   adminRenderTable("adminDepositTable",depositsWithPhone,[
    {key:"payment_reference",label:"Référence"},
@@ -2262,7 +2262,7 @@ async function adminLoadDashboard(){
     return '<span>—</span>';
    },raw:true}
   ],"Aucune demande de retrait XBET.");
-  adminRenderTable("adminPaymentTable",rows(payments),[
+  adminRenderTable("adminPaymentTable",payments,[
    {key:"payment_provider",label:"Fournisseur"},
    {key:"reference",label:"Référence"},
    {key:"player_id",label:"ID XBET"},
@@ -2277,7 +2277,7 @@ async function adminLoadDashboard(){
   rows(operations).forEach(r=>recent.push({kind:r.operation_type==="depot"?"Opération dépôt":"Opération retrait",ref:r.reference,player:"—",amount:adminFormatAmount(r.amount,r.currency),status:r.status,created_at:r.created_at}));
   rows(deposits).forEach(r=>recent.push({kind:"Dépôt XBET",ref:r.payment_reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
   rows(withdrawals).forEach(r=>recent.push({kind:"Retrait XBET",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.requested_amount_fcfa),status:r.status,created_at:r.created_at}));
-  rows(payments).forEach(r=>recent.push({kind:"Paiement "+r.payment_provider,ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
+  payments.forEach(r=>recent.push({kind:"Paiement "+r.payment_provider,ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
   recent.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
   adminRenderTable("adminRecentActivity",recent.slice(0,20),[
    {key:"kind",label:"Activité"},
