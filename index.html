@@ -1923,6 +1923,7 @@ body.operation-keyboard-open > nav.bottom{display:none!important}
 <div class="field"><label>ID-1XBET</label><input id="depositXbetId" inputmode="numeric" pattern="[0-9]{1,20}" placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Montant (FCFA)</label><input id="depositAmount" type="number" min="100" max="2000000" step="1" placeholder="Ex : 1000" required><div class="small">Montant minimum : 100 F · Maximum : 2 000 000 F</div></div>
 <div class="field"><label>Pays</label><select id="depositCountry" required><option value="BJ" selected>Bénin</option><option value="TG">Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
+<div class="field"><label>Service de paiement</label><select id="depositProvider" required><option value="feexpay" selected>FeexPay</option><option value="cashchap">CashChap</option></select></div>
 <div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" aria-pressed="true" onclick="pick(this,'depNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'depNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'depNet')"><span>Celtiis</span><i></i></button></div><input id="depNet" type="hidden" value="MTN" required></div>
 <div class="field"><label>Numéro de téléphone</label><input id="depositPhone" type="tel" inputmode="tel" placeholder="Ex : 0197000000" required></div>
 <button class="primary" type="submit">Payer &amp; recharger</button>
@@ -2483,7 +2484,7 @@ function showDepositStatus(state){
 }
 async function followDeposit(){
  if(!activeDeposit||depositPollBusy)return;
- await checkDepositStatus(activeDeposit.reference,activeDeposit.token,true);
+ await checkDepositStatus(activeDeposit.reference,activeDeposit.token,true,activeDeposit.provider||'feexpay');
 }
 function closeDepositStatus(){
  const failedTitle=document.getElementById('depositFailedTitle')?.textContent?.trim();
@@ -2498,7 +2499,7 @@ function closeDepositStatus(){
   if(form)form.reset();
   document.querySelectorAll('#deposit .network').forEach((button,index)=>button.setAttribute('aria-pressed',index===0?'true':'false'));
   document.getElementById('depNet').value='MTN';
-  setTimeout(()=>pollDetachedDeposit(pending.reference,pending.token),5000);
+  setTimeout(()=>pollDetachedDeposit(pending.reference,pending.token,pending.provider||'feexpay'),5000);
   return;
  }
  if(failedTitle==='PAIEMENT NON CONFIRMÉ'){
@@ -2508,9 +2509,10 @@ function closeDepositStatus(){
   document.getElementById('depNet').value='MTN';
  }
 }
-async function pollDetachedDeposit(reference,token){
+async function pollDetachedDeposit(reference,token,provider='feexpay'){
  try{
-  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-feexpay-payment',{
+  const endpoint=provider==='cashchap'?'betrecharge-cashchap-payment':'betrecharge-feexpay-payment';
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/'+endpoint,{
    method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({action:'verify',reference,token})
   });
@@ -2533,16 +2535,17 @@ async function pollDetachedDeposit(reference,token){
   }
   if(result.status==='not_found'||result.status==='rejected')return;
  }catch(_e){}
- setTimeout(()=>pollDetachedDeposit(reference,token),5000);
+ setTimeout(()=>pollDetachedDeposit(reference,token,provider),5000);
 }
-async function checkDepositStatus(reference,token,manual=false){
+async function checkDepositStatus(reference,token,manual=false,provider='feexpay'){
  if(depositPollBusy)return;
  depositPollBusy=true;
  const follow=document.getElementById('depositFollowButton');
  // Ne modifier le bouton que lors d'une demande manuelle, jamais pendant le polling automatique.
  if(manual&&follow)follow.disabled=true;
  try{
-  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-feexpay-payment',{
+  const endpoint=provider==='cashchap'?'betrecharge-cashchap-payment':'betrecharge-feexpay-payment';
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/'+endpoint,{
    method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({action:'verify',reference,token})
   });
@@ -2594,7 +2597,7 @@ async function checkDepositStatus(reference,token,manual=false){
    setTimeout(()=>pollDetachedDeposit(reference,token),5000);
    return;
   }
-  depositPollTimer=setTimeout(()=>checkDepositStatus(reference,token),5000);
+  depositPollTimer=setTimeout(()=>checkDepositStatus(reference,token,false,provider),5000);
  }
 }
 async function submitDeposit(e){
@@ -2606,12 +2609,15 @@ async function submitDeposit(e){
  const country=document.getElementById('depositCountry').value;
  const network=document.getElementById('depNet').value.trim();
  const phone=document.getElementById('depositPhone').value.trim();
+ const provider=document.getElementById('depositProvider')?.value||'feexpay';
  if(country!=='BJ'){alert('Pour le moment, le paiement est disponible au Bénin uniquement.');return}
+ if(provider==='cashchap'&&network.toLowerCase().includes('celtiis')){alert('CashChap prend actuellement en charge MTN et Moov au Bénin. Choisissez MTN ou Moov, ou sélectionnez FeexPay.');return}
  if(!/^\d{1,20}$/.test(xbetId)||!Number.isSafeInteger(amount)||amount<100||amount>2000000||!network||!phone){alert('Vérifiez les informations du dépôt.');return}
+ const endpoint=provider==='cashchap'?'betrecharge-cashchap-payment':'betrecharge-feexpay-payment';
  button.disabled=true;button.textContent='Préparation du paiement…';
  showDepositStatus('pending');
  try{
-  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/betrecharge-feexpay-payment',{
+  const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/'+endpoint,{
    method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({action:'initiate',amount_fcfa:amount,xbet_id:xbetId,phone,network,idempotency_key:crypto.randomUUID()})
   });
@@ -2629,10 +2635,10 @@ async function submitDeposit(e){
    showDepositStatus('failed');
    return;
   }
-  activeDeposit={reference:result.reference,token:result.token};
+  activeDeposit={reference:result.reference,token:result.token,provider};
   depositStartedAt=Date.now();
   depositTimeoutShown=false;
-  await checkDepositStatus(result.reference,result.token);
+  await checkDepositStatus(result.reference,result.token,false,provider);
  }catch(_e){
   document.getElementById('depositFailedText').textContent='Connexion momentanément indisponible. Si vous avez été débité, ne recommencez pas le dépôt et contactez notre support.';
   showDepositStatus('failed');
