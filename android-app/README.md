@@ -6,7 +6,7 @@ Projet mobile séparé du site web existant. Capacitor affiche Recharge-Express 
 - Nom affiché : `Recharge-Express`
 - Identifiant Android conservé pour les mises à jour : `com.betrecharge.app`
 - Ressources web embarquées : `www/`
-- Origine web actuellement configurée : `https://bet-recharge-smoky.vercel.app`
+- Origine web configurée : `https://bet-recharge-git-main-betrechargeadmin-4227.vercel.app`
 
 ## Pourquoi l'application conserve l'origine web HTTPS
 Le site utilise Supabase et Cloudflare Turnstile. Pour éviter de casser les contrôles d'origine, l'APK charge actuellement le site HTTPS dans sa WebView. Les fichiers `index.html`, `manifest.json`, `app-icon.svg` et `sw.js` sont aussi copiés dans `www/` comme ressources du projet, mais le paramètre `server.url` fait que la version de test dépend d'une connexion Internet et charge le site publié. Ne pas retirer ce paramètre avant d'avoir testé les autorisations CORS Supabase et le domaine Turnstile avec une origine locale Capacitor.
