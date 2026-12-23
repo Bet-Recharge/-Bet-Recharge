@@ -3412,6 +3412,25 @@ async function adminSignOut(){
 }
 </style>
 
+
+<style id="history-operation-pure-black-text">
+/* Historique : tous les textes des opérations dépôt et retrait en noir pur, quel que soit le thème. */
+#history .client-transaction-card.transaction-card-deposit .transaction-description,
+#history .client-transaction-card.transaction-card-deposit .transaction-description *,
+#history .client-transaction-card.transaction-card-deposit .transaction-value,
+#history .client-transaction-card.transaction-card-deposit .transaction-value *,
+#history .client-transaction-card.transaction-card-deposit .client-transaction-status,
+#history .client-transaction-card.transaction-card-withdraw .transaction-description,
+#history .client-transaction-card.transaction-card-withdraw .transaction-description *,
+#history .client-transaction-card.transaction-card-withdraw .transaction-value,
+#history .client-transaction-card.transaction-card-withdraw .transaction-value *,
+#history .client-transaction-card.transaction-card-withdraw .client-transaction-status{
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+  opacity:1!important;
+}
+</style>
+
 </body></html>
 
 <style>
