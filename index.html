@@ -3585,3 +3585,40 @@ body.theme-night #history .client-transaction-status.status-pending{background:#
 body.theme-night #history .client-transaction-status.status-review{background:#1c4778!important;color:#c6ddff!important}
 body.theme-night #history .client-transaction-status.status-failed{background:#672b35!important;color:#ffc0c5!important}
 </style>
+
+
+<style id="history-neutral-navy-operations">
+/* Historique : même fond bleu nuit neutre pour les dépôts et les retraits. */
+#history .client-transaction-card.transaction-card-deposit,
+#history .client-transaction-card.transaction-card-withdraw{
+  background:#102a53!important;
+  background-color:#102a53!important;
+  border-color:#29466b!important;
+}
+#history .transaction-card-deposit .transaction-description,
+#history .transaction-card-deposit .transaction-kind,
+#history .transaction-card-deposit .transaction-player,
+#history .transaction-card-deposit .transaction-date,
+#history .transaction-card-deposit .transaction-reference,
+#history .transaction-card-deposit .transaction-value strong,
+#history .transaction-card-deposit .transaction-value small,
+#history .transaction-card-withdraw .transaction-description,
+#history .transaction-card-withdraw .transaction-kind,
+#history .transaction-card-withdraw .transaction-player,
+#history .transaction-card-withdraw .transaction-date,
+#history .transaction-card-withdraw .transaction-reference,
+#history .transaction-card-withdraw .transaction-value strong,
+#history .transaction-card-withdraw .transaction-value small{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#history .transaction-card-deposit .transaction-value,
+#history .transaction-card-withdraw .transaction-value{
+  border-left-color:#8ba6c8!important;
+}
+#history .client-transaction-status{
+  background:#29466b!important;
+  color:#fff!important;
+  border:1px solid #52749d!important;
+}
+</style>
