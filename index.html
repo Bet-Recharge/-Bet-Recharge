@@ -2097,7 +2097,7 @@ async function clientRegister(e){e.preventDefault();const name=document.getEleme
 async function verifyClientOtp(e){e.preventDefault();const token=document.getElementById('clientOtpCode').value.trim();try{const {data,error}=await ADMIN_SUPABASE.auth.verifyOtp({phone:clientPendingPhone,token,type:'sms'});if(error)throw error;clientAuthReady(data.session);clientAuthMessage('Numéro vérifié. Votre compte est activé.',false);}catch(err){clientAuthMessage(err.message||'Code invalide ou expiré.');}}
 async function clientLogout(){const {error}=await ADMIN_SUPABASE.auth.signOut();if(error){clientAuthMessage('Déconnexion impossible. Réessayez.');return;}clientAuthReady(null);showClientAuthMode('login');clientAuthMessage('Vous êtes déconnecté.',false);closePanel();}
 ADMIN_SUPABASE.auth.getSession().then(({data})=>clientAuthReady(data.session)).catch(()=>clientAuthReady(null));
-ADMIN_SUPABASE.auth.onAuthStateChange((_event,session)=>{clientSession=session;const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session?.user?.phone);if(session?.user?.phone)document.getElementById('clientSessionText').textContent='Connecté avec le numéro '+session.user.phone;}});
+ADMIN_SUPABASE.auth.onAuthStateChange((_event,session)=>{clientAuthReady(session?.user?.phone?session:null);});
 \nfunction showAdminAuthenticated(user){
  const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL;
  document.getElementById("adminLoginForm").classList.toggle("hidden",allowed);
@@ -2395,7 +2395,14 @@ function clearPanelInputs(id){
 }
 let lastRenderedPanelId=null;
 function renderPanelFromHistory(){
- const id=decodeURIComponent(location.hash.slice(1));
+ let id=decodeURIComponent(location.hash.slice(1));
+ // Protection centrale : même une URL directe ou le bouton Retour ne peut
+ // afficher Dépôt/Retrait sans session client authentifiée par téléphone.
+ if((id==='deposit'||id==='withdraw')&&!clientSession?.user?.phone){
+  clientAuthNextPanel=id;
+  id='clientAuth';
+  history.replaceState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
+ }
  const panel=id&&document.getElementById(id);
  const nextPanelId=panel?panel.id:null;
  if(lastRenderedPanelId&&lastRenderedPanelId!==nextPanelId)clearPanelInputs(lastRenderedPanelId);
