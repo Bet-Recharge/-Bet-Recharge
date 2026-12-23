@@ -3540,3 +3540,16 @@ body.theme-night #clientProfile #clientChangePasswordForm{background:rgba(255,25
   outline:none!important;
 }
 </style>
+
+
+<style id="operation-keyboard-footer-final-fix">
+/* Priorité absolue : aucun pied de page pendant la saisie Dépôt / Retrait. */
+html body.panel-open.operation-keyboard-open > nav.bottom,
+html body.panel-open.footer-visible.operation-keyboard-open > nav.bottom,
+html body.operation-keyboard-open .bottom {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+</style>
