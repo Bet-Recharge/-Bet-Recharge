@@ -2463,7 +2463,7 @@ function renderPanelFromHistory(){
  lastRenderedPanelId=nextPanelId;
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',!!panel&&p===panel));
  document.body.classList.toggle('panel-open',!!panel);
- document.body.classList.toggle('footer-visible',!!panel&&!['history','adminLogin','clientAuth'].includes(id));
+ document.body.classList.toggle('footer-visible',!!panel&&!['adminLogin','clientAuth'].includes(id));
  const bottomButtons=document.querySelectorAll('.bottom button');
  bottomButtons.forEach((button,index)=>{
   const isActive=(!panel&&index===0)||(id==='history'&&index===1);
