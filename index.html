@@ -1790,6 +1790,25 @@ body > nav.bottom{
 body.operation-keyboard-open > nav.bottom{display:none!important}
 
 
+/* Affichage prioritaire de la page de connexion client sur mobile et APK */
+#clientAuth.panel.active{
+ display:block!important;
+ position:fixed!important;
+ inset:0!important;
+ z-index:200!important;
+ width:100%!important;
+ max-width:720px!important;
+ height:100dvh!important;
+ min-height:100dvh!important;
+ margin:0 auto!important;
+ padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ box-sizing:border-box!important;
+ border-radius:0!important;
+ background:#E5E7EB!important;
+ box-shadow:0 0 0 100vmax #E5E7EB!important;
+}
 /* Espace client Recharge-Express */
 .client-auth-card{max-width:460px;margin:22px auto;padding:22px;background:var(--card-bg,#fff);border:1px solid var(--border-color,#dbe2ea);border-radius:18px;box-shadow:0 10px 30px rgba(10,30,60,.08)}
 .client-auth-brand{text-align:center;color:#123a70;font-weight:900;letter-spacing:.5px;margin-bottom:8px}.client-auth-card h2{text-align:center;margin:8px 0;color:var(--text-color,#172033)}.client-auth-intro{text-align:center;color:var(--muted-color,#718096);font-size:13px;margin:0 0 18px}.client-auth-tabs{display:flex;gap:8px;margin:0 0 18px}.client-auth-tabs button{flex:1;border:1px solid #173f78;border-radius:10px;padding:11px;background:transparent;color:var(--text-color,#172033);font-weight:800}.client-auth-tabs button.active{background:#173f78;color:white}.client-auth-card .field{margin-bottom:13px}.client-auth-message{display:none;margin:12px 0;padding:11px;border-radius:10px;font-size:13px;line-height:1.45;background:#fff3d6;color:#765000}.client-auth-message.show{display:block}.client-auth-secondary{width:100%;border:0;background:transparent;color:#17477f;font-weight:700;padding:12px}.client-auth-session{padding:12px;border-radius:10px;background:#e8f5ee;color:#176b39;font-size:13px;margin-bottom:12px}.client-auth-logout{width:100%;border:1px solid #b42318;background:transparent;color:#b42318;border-radius:10px;padding:11px;font-weight:800}
@@ -2420,8 +2439,24 @@ function renderPanelFromHistory(){
  if(panel&&panel.id==='withdraw')requestAnimationFrame(onWithdrawTurnstileLoaded);
 }
 let clientAuthNextPanel='';
-function openPanel(id){
- if((id==='deposit'||id==='withdraw')&&!clientSession?.user?.phone){clientAuthNextPanel=id;id='clientAuth';}
+async function openPanel(id){
+ // Vérifier directement la session Supabase au clic, au lieu de dépendre
+ // uniquement de l'état local qui peut ne pas être encore chargé dans l'APK.
+ if(id==='deposit'||id==='withdraw'){
+  try{
+   const {data,error}=await ADMIN_SUPABASE.auth.getSession();
+   if(error)throw error;
+   clientSession=data?.session?.user?.phone?data.session:null;
+  }catch(error){
+   console.warn('Vérification de la session client impossible.',error);
+   clientSession=null;
+  }
+  if(!clientSession?.user?.phone){
+   clientAuthNextPanel=id;
+   id='clientAuth';
+   showClientAuthMode('login');
+  }
+ }
  const panel=document.getElementById(id);
  if(!panel||!panel.classList.contains('panel'))return;
  closeMenu();
