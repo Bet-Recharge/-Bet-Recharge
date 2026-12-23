@@ -1887,13 +1887,13 @@ body.theme-night .admin-client-unverified{background:#59451b;color:#ffdf8a}
   opacity:.35!important;
 }
 </style>
-</head>
+\n<style id="theme-toggle-button-style">\n.theme-toggle{border:0;cursor:pointer;flex:none;margin-left:8px;background:#fff;color:#263b59;transition:background .15s ease,color .15s ease}\nbody.theme-night .theme-toggle{background:#263b59;color:#fff}\n.theme-toggle:focus-visible{outline:2px solid #4d5fe8;outline-offset:3px}\n</style>\n</head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
 <!-- app-ready est ajouté après la restauration de la page demandée. -->
 
 <div class="app" id="appView">
-<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div></header>
+<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeToggleIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
 <main id="homePage">
 <section class="balance">
 <div class="address-card">
@@ -2417,10 +2417,31 @@ async function initAdminAuth(){
 }
 initAdminAuth();
 
-/* Le thème clair classique est désormais le seul thème disponible. */
+/* Le thème clair reste le thème par défaut ; le client peut choisir le bleu nuit. */
+function applyRechargeTheme(theme){
+ const night=theme==='night';
+ document.body.classList.toggle('theme-night',night);
+ const button=document.getElementById('themeToggle');
+ const icon=document.getElementById('themeToggleIcon');
+ if(button){
+  button.setAttribute('aria-label',night?'Activer le thème clair':'Activer le thème bleu nuit');
+  button.setAttribute('title',night?'Passer au thème clair':'Passer au thème bleu nuit');
+ }
+ if(icon){
+  icon.innerHTML=night
+   ? '<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'
+   : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+ }
+}
+function toggleTheme(){
+ const next=document.body.classList.contains('theme-night')?'light':'night';
+ applyRechargeTheme(next);
+ try{localStorage.setItem('betRechargeTheme',next)}catch(e){}
+}
 (function(){
- document.body.classList.remove('theme-night');
- try{localStorage.setItem('betRechargeTheme','light')}catch(e){}
+ let saved='light';
+ try{saved=localStorage.getItem('betRechargeTheme')||'light'}catch(e){}
+ applyRechargeTheme(saved);
 })();
 
 function openMenu(){document.getElementById('mainMenu').classList.add('open');document.getElementById('menuOverlay').classList.add('open')}
