@@ -2543,7 +2543,7 @@ async function pollDetachedDeposit(reference,token,provider='feexpay'){
  try{
   const endpoint=provider==='cashchap'?'betrecharge-cashchap-payment':'betrecharge-feexpay-payment';
   const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/'+endpoint,{
-   method:'POST',headers:{'Content-Type':'application/json'},
+   method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(clientSession?.access_token||'')},
    body:JSON.stringify({action:'verify',reference,token})
   });
   const result=await response.json().catch(()=>({}));
@@ -2576,7 +2576,7 @@ async function checkDepositStatus(reference,token,manual=false,provider='feexpay
  try{
   const endpoint=provider==='cashchap'?'betrecharge-cashchap-payment':'betrecharge-feexpay-payment';
   const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/'+endpoint,{
-   method:'POST',headers:{'Content-Type':'application/json'},
+   method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(clientSession?.access_token||'')},
    body:JSON.stringify({action:'verify',reference,token})
   });
   const result=await response.json().catch(()=>({}));
@@ -2649,7 +2649,7 @@ async function submitDeposit(e){
  showDepositStatus('pending');
  try{
   const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/'+endpoint,{
-   method:'POST',headers:{'Content-Type':'application/json'},
+   method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(clientSession?.access_token||'')},
    body:JSON.stringify({action:'initiate',amount_fcfa:amount,xbet_id:xbetId,phone,network,idempotency_key:crypto.randomUUID()})
   });
   const result=await response.json().catch(()=>({}));
@@ -2793,7 +2793,7 @@ async function submitWithdrawal(e){
  showWithdrawalProgress();
  try{
   const response=await fetch('https://ajbjdzikgeeazhehmfde.supabase.co/functions/v1/xbet-withdraw',{
-   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+   method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+(clientSession?.access_token||'')},body:JSON.stringify(payload)
   });
   const result=await response.json().catch(()=>({}));
   if(!response.ok||result.ok!==true)throw new Error(result.error||'Impossible d’enregistrer la demande. Réessayez plus tard.');
