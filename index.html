@@ -2611,7 +2611,7 @@ function renderClientHistoryList(){
  const list=document.getElementById('clientTransactionList');if(!list)return;
  const rows=clientHistoryTransactions.filter(r=>clientHistoryFilter==='all'||(clientHistoryFilter==='deposit'?r.kind==='Dépôt':r.kind==='Retrait'));
  if(!rows.length){list.innerHTML='<div class="history-filter-empty">Aucune opération dans cette catégorie.</div>';return;}
- list.innerHTML=rows.map(r=>{const dep=r.kind==='Dépôt',date=r.date?new Date(r.date).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Date indisponible';const status=clientStatusLabel(r.status,r.kind),statusClass=status==='Crédité sur 1XBET'||status==='Payé'?'status-success':status.includes('cours')?'status-pending':status.includes('refus')||status.includes('Échoué')?'status-failed':'status-review';return '<article class="client-transaction-card"><div class="transaction-symbol '+(dep?'symbol-deposit':'symbol-withdraw')+'">'+(dep?'↓':'↑')+'</div><div class="transaction-description"><strong class="transaction-kind">'+r.kind+'</strong><span class="transaction-player">ID-1XBET : '+clientEscape(r.id||'—')+'</span><span class="transaction-date">▦ '+clientEscape(date)+'</span><span class="transaction-reference">Réf. : '+clientEscape(r.ref||'—')+'</span></div><div class="transaction-value"><strong class="'+(dep?'value-deposit':'value-withdraw')+'">'+clientEscape(Number(r.amount||0).toLocaleString('fr-FR'))+' F</strong><small>Aucun frais</small></div><span class="client-transaction-status '+statusClass+'">'+clientEscape(status)+'</span></article>';}).join('');
+ list.innerHTML=rows.map(r=>{const dep=r.kind==='Dépôt',date=r.date?new Date(r.date).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Date indisponible';const status=clientStatusLabel(r.status,r.kind),statusClass=status==='Crédité sur 1XBET'||status==='Payé'?'status-success':status.includes('cours')?'status-pending':status.includes('refus')||status.includes('Échoué')?'status-failed':'status-review';return '<article class="client-transaction-card '+(dep?'transaction-card-deposit':'transaction-card-withdraw')+'"><div class="transaction-symbol '+(dep?'symbol-deposit':'symbol-withdraw')+'">'+(dep?'↓':'↑')+'</div><div class="transaction-description"><strong class="transaction-kind">'+r.kind+'</strong><span class="transaction-player">ID-1XBET : '+clientEscape(r.id||'—')+'</span><span class="transaction-date">▦ '+clientEscape(date)+'</span><span class="transaction-reference">Réf. : '+clientEscape(r.ref||'—')+'</span></div><div class="transaction-value"><strong class="'+(dep?'value-deposit':'value-withdraw')+'">'+clientEscape(Number(r.amount||0).toLocaleString('fr-FR'))+' F</strong><small>Aucun frais</small></div><span class="client-transaction-status '+statusClass+'">'+clientEscape(status)+'</span></article>';}).join('');
 }
 async function loadClientTransactionHistory(){
  const uid=clientSession?.user?.id,msg=document.getElementById('historyResultsMessage'),label=document.getElementById('historyRequestedId');
@@ -3467,3 +3467,18 @@ body.theme-night #clientProfile #clientChangePasswordForm{background:rgba(255,25
  border:0!important;
  opacity:1!important;
 }
+
+<style id="history-operation-type-backgrounds">
+/* Couleur de fond selon le type d'opération dans la liste */
+#history .client-transaction-card.transaction-card-deposit{background:#d9f7df!important;border-color:#9cdeb0!important}
+#history .client-transaction-card.transaction-card-withdraw{background:#ff303f!important;border-color:#e51f30!important}
+#history .transaction-card-withdraw .transaction-description,
+#history .transaction-card-withdraw .transaction-kind,
+#history .transaction-card-withdraw .transaction-player,
+#history .transaction-card-withdraw .transaction-date,
+#history .transaction-card-withdraw .transaction-reference,
+#history .transaction-card-withdraw .transaction-value strong,
+#history .transaction-card-withdraw .transaction-value small{color:#fff!important}
+#history .transaction-card-withdraw .transaction-value{border-left-color:#ffffff80!important}
+#history .transaction-card-withdraw .client-transaction-status{background:#fff!important;color:#b51220!important}
+</style>
