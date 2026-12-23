@@ -1840,19 +1840,6 @@ body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.
 body.theme-night #history.panel{background:#111f35!important}body.theme-night #history .history-filter-tabs,body.theme-night #history .client-transaction-card,body.theme-night #history .history-filter-empty{background:#172b45;border-color:#38516e}body.theme-night #history .history-filter{color:#e7eefb}body.theme-night #history .history-filter.active{background:#24508b;color:#fff}body.theme-night #history .transaction-description,body.theme-night #history .transaction-player{color:#e5edf9}body.theme-night #history .transaction-date,body.theme-night #history .transaction-reference{color:#b9c8dc}body.theme-night #history .history-totals{background:#24395f;color:#f1f5ff}
 @media(max-width:390px){#history .client-transaction-card{grid-template-columns:42px minmax(0,1fr) 82px;gap:7px;padding:10px 8px}#history .transaction-symbol{width:40px;height:40px;font-size:30px}#history .transaction-kind{font-size:15px}#history .transaction-player{font-size:11px}#history .transaction-date,#history .transaction-reference{font-size:10px}#history .transaction-value strong{font-size:16px}#history .client-transaction-status{font-size:10px}}
 
-/* Historique : lecture complète des informations sur mobile */
-#history.panel{box-sizing:border-box;overflow-y:auto!important;overflow-x:hidden!important;max-height:100dvh;padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
-#history .client-transaction-card{grid-template-columns:46px minmax(0,1fr)!important;align-items:start!important;gap:8px 10px!important;padding:13px!important}
-#history .transaction-symbol{grid-column:1;grid-row:1 / span 2}
-#history .transaction-description{grid-column:2;grid-row:1;min-width:0}
-#history .transaction-kind{overflow-wrap:anywhere}
-#history .transaction-player,#history .transaction-date,#history .transaction-reference{overflow-wrap:anywhere;word-break:break-word}
-#history .transaction-value{grid-column:2;grid-row:2;align-items:flex-start;border-left:0;border-top:1px solid #d8deeb;padding:7px 0 0;margin-top:2px}
-#history .transaction-value strong{white-space:normal;overflow-wrap:anywhere}
-#history .client-transaction-status{grid-column:1/-1;justify-self:start;white-space:normal;max-width:100%;line-height:1.35}
-@media(max-width:390px){#history .client-transaction-card{grid-template-columns:40px minmax(0,1fr)!important;gap:8px!important;padding:11px!important}#history .transaction-symbol{width:38px;height:38px;font-size:28px}#history .transaction-kind{font-size:16px}#history .transaction-player,#history .transaction-date,#history .transaction-reference{font-size:12px}#history .transaction-value strong{font-size:18px}#history .client-transaction-status{font-size:11px}}
-
-
 /* Répertoire des clients inscrits */
 .admin-client-help{font-size:12px;line-height:1.5;color:#718096;margin:-3px 0 13px}
 .admin-client-verified,.admin-client-unverified{display:inline-flex;align-items:center;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}
