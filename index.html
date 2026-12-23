@@ -3756,3 +3756,59 @@ body.theme-night #history .client-transaction-card{
   background:#F8FAFC!important;
 }
 </style>
+
+
+<style id="history-flat-separated-transactions">
+/* Historique : présentation plate, sans fond de carte ni effet 3D, avec traits séparateurs. */
+#history .client-transaction-list{
+  gap:0!important;
+  padding-inline:5px!important;
+}
+#history .client-transaction-card,
+#history .client-transaction-card.transaction-card-deposit,
+#history .client-transaction-card.transaction-card-withdraw,
+body.theme-night #history .client-transaction-card,
+body.theme-night #history .client-transaction-card.transaction-card-deposit,
+body.theme-night #history .client-transaction-card.transaction-card-withdraw{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-left:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:15px 5px!important;
+  margin:0!important;
+}
+#history .client-transaction-card:not(:last-child){
+  border-bottom:1px solid #CBD2DC!important;
+}
+body.theme-night #history .client-transaction-card:not(:last-child){
+  border-bottom:1px solid #8792A2!important;
+}
+#history .client-transaction-card .transaction-description,
+#history .client-transaction-card .transaction-kind,
+#history .client-transaction-card .transaction-player,
+#history .client-transaction-card .transaction-date,
+#history .client-transaction-card .transaction-reference,
+#history .client-transaction-card .transaction-value,
+#history .client-transaction-card .transaction-value strong,
+#history .client-transaction-card .transaction-value small,
+body.theme-night #history .client-transaction-card .transaction-description,
+body.theme-night #history .client-transaction-card .transaction-kind,
+body.theme-night #history .client-transaction-card .transaction-player,
+body.theme-night #history .client-transaction-card .transaction-date,
+body.theme-night #history .client-transaction-card .transaction-reference,
+body.theme-night #history .client-transaction-card .transaction-value,
+body.theme-night #history .client-transaction-card .transaction-value strong,
+body.theme-night #history .client-transaction-card .transaction-value small{
+  color:#101828!important;
+  -webkit-text-fill-color:#101828!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+#history .client-transaction-card .transaction-reference,
+#history .client-transaction-card .transaction-date{
+  color:#475467!important;
+  -webkit-text-fill-color:#475467!important;
+}
+</style>
