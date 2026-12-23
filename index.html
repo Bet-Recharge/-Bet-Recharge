@@ -2107,7 +2107,7 @@ const ADMIN_SUPABASE = window.supabase?.createClient
 
 // Authentification des clients par numéro de téléphone et mot de passe.
 let clientSession=null,clientPendingPhone='',clientPendingName='';
-function clientPhone(value){let d=String(value||'').replace(/\\D/g,'');if(d.startsWith('229')&&d.length===13)d=d.slice(3);return /^01\\d{8}$/.test(d)?'+229'+d:'';}
+function clientPhone(value){let d=String(value||'').replace(/\D/g,'');if(d.startsWith('229')&&d.length===13)d=d.slice(3);return /^01\d{8}$/.test(d)?'+229'+d:'';}
 function clientAuthMessage(message,isError=true){const el=document.getElementById('clientAuthMessage');el.textContent=message;el.style.background=isError?'#fff3d6':'#e8f5ee';el.style.color=isError?'#765000':'#176b39';el.classList.add('show');}
 function showClientAuthMode(mode){const login=mode==='login';document.getElementById('clientLoginForm').classList.toggle('hidden',!login);document.getElementById('clientRegisterForm').classList.toggle('hidden',login);document.getElementById('clientOtpForm').classList.add('hidden');document.getElementById('clientLoginTab').classList.toggle('active',login);document.getElementById('clientRegisterTab').classList.toggle('active',!login);document.getElementById('clientAuthTitle').textContent=login?'Connexion client':'Créer un compte client';document.getElementById('clientAuthMessage').classList.remove('show');}
 function clientAuthReady(session){clientSession=session;const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session);document.getElementById('clientSessionText').textContent=session?'Connecté avec le numéro '+(session.user.phone||'') :'';}if(session&&clientAuthNextPanel){const next=clientAuthNextPanel;clientAuthNextPanel='';history.replaceState({betRechargePanel:next},'',location.pathname+location.search+'#'+next);renderPanelFromHistory();}}
@@ -2117,7 +2117,8 @@ async function verifyClientOtp(e){e.preventDefault();const token=document.getEle
 async function clientLogout(){const {error}=await ADMIN_SUPABASE.auth.signOut();if(error){clientAuthMessage('Déconnexion impossible. Réessayez.');return;}clientAuthReady(null);showClientAuthMode('login');clientAuthMessage('Vous êtes déconnecté.',false);closePanel();}
 ADMIN_SUPABASE.auth.getSession().then(({data})=>clientAuthReady(data.session)).catch(()=>clientAuthReady(null));
 ADMIN_SUPABASE.auth.onAuthStateChange((_event,session)=>{clientAuthReady(session?.user?.phone?session:null);});
-\nfunction showAdminAuthenticated(user){
+
+function showAdminAuthenticated(user){
  const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL;
  document.getElementById("adminLoginForm").classList.toggle("hidden",allowed);
  document.getElementById("adminAuthenticated").classList.toggle("hidden",!allowed);
