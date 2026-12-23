@@ -3415,12 +3415,6 @@ async function adminSignOut(){
 
 
 
-
-<style id="history-transaction-card-darker-backgrounds">
-/* Fonds des cadres dépôt/retrait légèrement plus soutenus pour mieux les distinguer. */
-#history .client-transaction-card.transaction-card-deposit{background:#dfe8e1!important;border-color:#c5d2c8!important}
-#history .client-transaction-card.transaction-card-withdraw{background:#e9dfe1!important;border-color:#d5c5c8!important}
-</style>
 </body></html>
 
 <style>
@@ -3643,79 +3637,3 @@ body.theme-night #history .transaction-card-deposit .client-transaction-status.s
 body.theme-night #history .transaction-card-withdraw .client-transaction-status.status-success{background:#d94b43!important;color:#fff!important}
 </style>
 
-
-
-<style id="history-approved-high-contrast-design">
-/* Design validé : cartes blanches, fond gris clair, dépôts verts et retraits rouges. */
-#history.panel{background:#F1F5F9!important;padding:14px 12px 96px!important;border:0!important;color:#172033!important}
-#history .history-title-banner{background:#142D50!important;border-radius:18px!important;padding:17px 18px!important;min-height:76px!important;margin:2px 0 16px!important}
-#history .history-title-banner h2,#history .history-title-icon{color:#fff!important}
-#history .history-id-banner{background:#fff!important;border:1px solid #D9E2EC!important;color:#334155!important;border-radius:12px!important}
-#history .history-filter-tabs{background:#fff!important;border:1px solid #D9E2EC!important;border-radius:15px!important}
-#history .history-filter{color:#334155!important}
-#history .history-filter.active{background:#142D50!important;color:#fff!important}
-#history .history-filter .filter-deposit{color:#087A43!important}
-#history .history-filter .filter-withdraw{color:#C73535!important}
-#history .client-transaction-list{gap:12px!important}
-#history .client-transaction-card{background:#fff!important;border:1px solid #DCE3EA!important;border-radius:16px!important;padding:13px 11px!important;box-shadow:0 3px 10px rgba(20,45,80,.07)!important}
-#history .client-transaction-card.transaction-card-deposit{background:#E5F3E9!important;border:1px solid #B8D9C3!important}
-#history .client-transaction-card.transaction-card-withdraw{background:#F9E9E9!important;border:1px solid #E7C3C3!important}
-#history .symbol-deposit{background:#087A43!important;color:#fff!important}
-#history .symbol-withdraw{background:#C73535!important;color:#fff!important}
-#history .transaction-description,#history .transaction-kind,#history .transaction-player,#history .transaction-date,#history .transaction-reference{color:#172033!important}
-#history .transaction-value{border-left-color:#C8D2DC!important}
-#history .transaction-value .value-deposit{color:#087A43!important}
-#history .transaction-value .value-withdraw{color:#C73535!important}
-#history .transaction-value small{color:#475569!important}
-#history .client-transaction-status{font-weight:900!important}
-#history .transaction-card-deposit .client-transaction-status.status-success{background:#087A43!important;color:#fff!important}
-#history .transaction-card-withdraw .client-transaction-status.status-success{background:#C73535!important;color:#fff!important}
-#history .history-totals{background:#fff!important;border:1px solid #D9E2EC!important;border-radius:14px!important;color:#334155!important;padding:14px!important}
-body.theme-night #history.panel{background:#101C2E!important;color:#F8FAFC!important}
-body.theme-night #history .history-id-banner,body.theme-night #history .history-filter-tabs,body.theme-night #history .history-totals{background:#1B2B42!important;border-color:#40536D!important;color:#F8FAFC!important}
-body.theme-night #history .history-filter{color:#E2E8F0!important}
-body.theme-night #history .history-filter.active{background:#31547E!important;color:#fff!important}
-body.theme-night #history .client-transaction-card.transaction-card-deposit{background:#203A2D!important;border-color:#397653!important}
-body.theme-night #history .client-transaction-card.transaction-card-withdraw{background:#40282D!important;border-color:#80505A!important}
-body.theme-night #history .transaction-description,body.theme-night #history .transaction-kind,body.theme-night #history .transaction-player,body.theme-night #history .transaction-date,body.theme-night #history .transaction-reference,body.theme-night #history .transaction-value small{color:#F8FAFC!important}
-body.theme-night #history .transaction-value{border-left-color:#718096!important}
-body.theme-night #history .transaction-value .value-deposit{color:#86E0A8!important}
-body.theme-night #history .transaction-value .value-withdraw{color:#FF9A9A!important}
-</style>
-
-<style id="history-example-exact-correction">
-/* Correction : reprendre l'exemple avec des cartes blanches, et non des fonds verts/rouges pâles. */
-#history .client-transaction-card{
-  background:#fff!important;
-  border:1px solid #D8E0E8!important;
-  border-radius:16px!important;
-  box-shadow:0 4px 13px rgba(16,42,83,.09)!important;
-}
-#history .client-transaction-card.transaction-card-deposit{
-  background:#fff!important;
-  border:1px solid #D8E0E8!important;
-  border-left:5px solid #168A45!important;
-}
-#history .client-transaction-card.transaction-card-withdraw{
-  background:#fff!important;
-  border:1px solid #D8E0E8!important;
-  border-left:5px solid #D94B43!important;
-}
-#history .transaction-card-deposit .symbol-deposit,
-#history .symbol-deposit{background:#168A45!important;color:#fff!important}
-#history .transaction-card-withdraw .symbol-withdraw,
-#history .symbol-withdraw{background:#D94B43!important;color:#fff!important}
-#history .transaction-card-deposit .transaction-value .value-deposit{color:#087A43!important;font-weight:900!important}
-#history .transaction-card-withdraw .transaction-value .value-withdraw{color:#C73535!important;font-weight:900!important}
-#history .client-transaction-status.status-success{font-weight:900!important}
-#history .transaction-card-deposit .client-transaction-status.status-success{background:#168A45!important;color:#fff!important}
-#history .transaction-card-withdraw .client-transaction-status.status-success{background:#D94B43!important;color:#fff!important}
-body.theme-night #history .client-transaction-card.transaction-card-deposit{
-  background:#1B2B42!important;border-color:#40536D!important;border-left:5px solid #36B875!important;
-}
-body.theme-night #history .client-transaction-card.transaction-card-withdraw{
-  background:#1B2B42!important;border-color:#40536D!important;border-left:5px solid #F06A65!important;
-}
-body.theme-night #history .transaction-card-deposit .transaction-value .value-deposit{color:#86E0A8!important}
-body.theme-night #history .transaction-card-withdraw .transaction-value .value-withdraw{color:#FF9A9A!important}
-</style>
