@@ -2430,7 +2430,8 @@ function toggleTheme(){
 }
 (function(){
  try{
-  if(localStorage.getItem('betRechargeTheme')==='night'){
+  /* Le bleu nuit est le thème par défaut ; un choix clair explicite reste mémorisé. */
+  if(localStorage.getItem('betRechargeTheme')!=='light'){
    document.body.classList.add('theme-night');
    const b=document.getElementById('themeToggle'),i=document.getElementById('themeIcon');
    if(b&&i){b.setAttribute('aria-label','Activer le thème blanc clair');b.setAttribute('title','Passer au thème blanc clair');i.innerHTML='<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'}
