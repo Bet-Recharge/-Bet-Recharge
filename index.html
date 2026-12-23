@@ -2718,7 +2718,7 @@ async function pollDetachedDeposit(reference,token,provider='feexpay'){
      showDepositStatus('success');
     }else{
      document.getElementById('depositFailedTitle').textContent=result.credit_reason==='invalid_player_id'?'ID-1XBET INVALIDE':'VÉRIFICATION NÉCESSAIRE';
-     document.getElementById('depositFailedText').textContent=result.credit_reason==='invalid_player_id'?'Votre paiement a bien été confirmé, mais le crédit n’a pas pu être effectué car l’ID-1XBET renseigné est incorrect ou invalide.\n\nContacter notre support.':'Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
+     document.getElementById('depositFailedText').textContent=result.credit_reason==='invalid_player_id'?'Votre paiement a bien été confirmé, mais le crédit n’a pas pu être effectué car l’ID-1XBET renseigné est incorrect ou invalide. Contacter notre support.':'Votre paiement est confirmé,\nID-1XBET non Crédité.\nContactez notre support.';
      showDepositStatus('failed');
     }
    }
@@ -2979,7 +2979,7 @@ async function submitWithdrawal(e){
  }finally{hideWithdrawalProgress();button.disabled=false;button.textContent='Retirer';}
 }
 function demoSubmit(e,type,min){e.preventDefault();let form=e.target,amount=Number(form.querySelector('input[type=number]').value);if(amount<min||amount>2000000){alert('Montant non valide.');return}if(type==='Dépôt'){alert('Utilisez le formulaire de paiement connecté.');return}form.querySelector('.notice').classList.add('show')}
-function showNotice(title,msg){alert(title+'\n\n'+msg)}
+function showNotice(title,msg){alert(title+' '+msg)}
 function openSupportWhatsApp(){window.open('https://wa.me/2290149674331','_blank','noopener')}
 function navHistory(btn){document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');navigateMenu('history')}
 function navHome(btn){closePanel();document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
