@@ -3359,10 +3359,12 @@ async function adminSignOut(){
 #clientAuth .password-input-wrap>.password-visibility-toggle{position:absolute!important;top:50%!important;right:10px!important;left:auto!important;transform:translateY(-50%)!important;display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;margin:0!important;padding:0!important;}
 </style>
 <style id="client-account-status-indicator">
-.bottom button[aria-label="Mon compte"]{position:relative!important}
-.bottom button[aria-label="Mon compte"] .account-status-dot{position:absolute;top:5px;right:calc(50% - 20px);width:9px;height:9px;border:2px solid #fff;border-radius:50%;z-index:2;animation:accountStatusBlink 1.15s ease-in-out infinite}
-.bottom button.account-status-online .account-status-dot{background:#16c65b;box-shadow:0 0 0 2px rgba(22,198,91,.2)}
-.bottom button.account-status-offline .account-status-dot{background:#ef3434;box-shadow:0 0 0 2px rgba(239,52,52,.2)}
+.bottom button[aria-label="Mon compte"]{position:relative!important;flex:1 1 0!important;min-width:0!important;margin:5px 3px!important;height:calc(100% - 10px)!important;padding:5px 3px!important;border-radius:12px!important;background:rgba(255,255,255,.14)!important;outline:1px solid rgba(255,255,255,.28)!important;color:#fff!important;font-weight:800!important}
+.bottom button[aria-label="Mon compte"] .bottom-label{font-weight:800!important;color:#fff!important}
+.bottom button[aria-label="Mon compte"]>svg{width:25px!important;height:25px!important}
+.bottom button[aria-label="Mon compte"] .account-status-dot{position:absolute;top:5px;right:calc(50% - 19px);width:10px;height:10px;border:0!important;outline:0!important;border-radius:50%;z-index:2;animation:accountStatusBlink 1.15s ease-in-out infinite}
+.bottom button.account-status-online .account-status-dot{background:#16c65b;box-shadow:none!important}
+.bottom button.account-status-offline .account-status-dot{background:#ef3434;box-shadow:none!important}
 @keyframes accountStatusBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.28;transform:scale(.78)}}
 @media(prefers-reduced-motion:reduce){.bottom button[aria-label="Mon compte"] .account-status-dot{animation:none}}
 </style>
