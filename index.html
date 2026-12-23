@@ -1818,6 +1818,8 @@ body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.
 /* Connexion client stable : aucun clignotement, mouvement ou transition visuelle. */
 #clientAuth,#clientAuth *,#clientAuth *::before,#clientAuth *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 #clientAuth .client-auth-card,#clientAuth .client-auth-tabs button,#clientAuth button,#clientAuth input{transform:none!important;filter:none!important;}
+
+#history .client-transaction-list{display:grid;gap:12px;margin-top:14px}#history .client-transaction-card{background:#fff;border:1px solid #d9e1eb;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(15,35,65,.05)}#history .client-transaction-top{display:flex;align-items:center;justify-content:space-between;gap:8px}#history .client-transaction-top strong{font-size:15px}#history .transaction-deposit{color:#16834a}#history .transaction-withdraw{color:#c03932}#history .client-transaction-status{font-size:12px;background:#eef2f7;color:#40516a;border-radius:20px;padding:5px 9px}#history .client-transaction-amount{font-size:21px;font-weight:800;color:#172b4d;margin:10px 0 6px}#history .client-transaction-meta{font-size:12px;color:#65748b;line-height:1.55;overflow-wrap:anywhere}body.theme-night #history .client-transaction-card{background:#172b45;border-color:#38516e}body.theme-night #history .client-transaction-amount{color:#fff}body.theme-night #history .client-transaction-meta{color:#c1cee0}
 </style>
 <style id="bottom-nav-menu-layer-fix">
 /* Barre de navigation plus compacte et toujours derrière le menu latéral. */
@@ -1925,26 +1927,7 @@ body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.
     </article>
   </div>
 </section>
-<section id="history" class="panel menu-page">
-<div id="historyLookupPage">
- <div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>HISTORIQUE DES OPÉRATIONS</h2></div>
- <div class="history-lock-card">
-  <div class="history-lock-icon" aria-hidden="true">🔒</div>
-  <h3>Accès sécurisé à votre historique</h3>
-  <p>Veuillez saisir l'ID-1XBET utilisé lors de vos opérations sur BET-RECHARGE.</p>
-  <form onsubmit="consultHistory(event)">
-   <div class="field"><label for="historyIdInput">Votre ID-1XBET</label><input id="historyIdInput" type="text" inputmode="text" autocomplete="off" placeholder="Saisir votre ID-1XBET" minlength="3" maxlength="40" required></div>
-   <button class="primary" type="submit">Consulter</button>
-  </form>
-  <div class="history-security-note">🔐 Vos opérations doivent être vérifiées par le système avant affichage.</div>
- </div>
-</div>
-<div id="historyResultsPage" class="hidden">
- <div class="panel-head"><button type="button" class="back-button" onclick="backToHistoryLookup()">← Retour</button><h2>Vos opérations</h2></div>
- <div class="history-id-banner">Historique pour l'ID-1XBET : <strong id="historyRequestedId"></strong></div>
- <div id="historyResultsMessage" class="history-empty-state"><div class="history-empty-icon">🗂️</div><strong>Historique non disponible</strong><p>La consultation des opérations réelles sera activée après connexion à la base de données sécurisée.</p></div>
-</div>
-</section>
+<section id="history" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>HISTORIQUE DES TRANSACTIONS</h2></div><div class="history-id-banner">Vos opérations personnelles · ID-1XBET : <strong id="historyRequestedId">—</strong></div><div id="historyResultsMessage" class="history-empty-state"><div class="history-empty-icon">🗂️</div><strong>Chargement de votre historique…</strong><p>Vos dépôts et retraits s'afficheront ici.</p></div><div id="clientTransactionList" class="client-transaction-list" aria-live="polite"></div></section>
 
 <section id="support" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Service client</h2></div><p>Besoin d'aide concernant un dépôt ou un retrait ?</p><div class="notice show">Les coordonnées et le canal de contact du service client seront ajoutés ici.</div></section>
 <section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>BET-RECHARGE</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
@@ -2436,7 +2419,7 @@ function renderPanelFromHistory(){
  let id=decodeURIComponent(location.hash.slice(1));
  // Protection centrale : même une URL directe ou le bouton Retour ne peut
  // afficher Dépôt/Retrait sans session client authentifiée par téléphone.
- if((id==='deposit'||id==='withdraw')&&!clientSession?.user?.phone){
+ if((id==='deposit'||id==='withdraw'||id==='history')&&!clientSession?.user?.id){
   clientAuthNextPanel=id;
   id='clientAuth';
   history.replaceState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
@@ -2456,6 +2439,8 @@ function renderPanelFromHistory(){
  if(panel)panel.scrollTop=0;
  else window.scrollTo({top:0,behavior:'smooth'});
  if(panel&&panel.id==='withdraw')requestAnimationFrame(onWithdrawTurnstileLoaded);
+  if(panel&&['deposit','withdraw'].includes(panel.id))prefillClientOperationFields();
+  if(panel&&panel.id==='history')loadClientTransactionHistory();
 }
 let clientAuthNextPanel='';
 async function openPanel(id){
@@ -2474,11 +2459,11 @@ async function openPanel(id){
   renderPanelFromHistory();
   try{
    const {data,error}=await Promise.race([
-    ADMIN_SUPABASE.auth.getSession(),
+    CLIENT_SUPABASE.auth.getSession(),
     new Promise((_,reject)=>setTimeout(()=>reject(new Error('Délai de vérification dépassé')),8000))
    ]);
    if(error)throw error;
-   const session=data?.session?.user?.phone?data.session:null;
+   const session=data?.session?.user?.id && String(data.session.user.email||'').toLowerCase()!==ADMIN_EMAIL.toLowerCase() && data.session.user.app_metadata?.role!=='admin'?data.session:null;
    clientSession=session;
    if(session&&clientAuthNextPanel===requestedPanel){
     clientAuthNextPanel='';
@@ -2563,24 +2548,31 @@ window.addEventListener('popstate',function(){
 restoreOpenPanel();
 document.documentElement.classList.add('app-ready');
 
-function consultHistory(e){
- e.preventDefault();
- const input=document.getElementById('historyIdInput');
- const id=input.value.trim();
- if(!id){input.focus();return}
- document.getElementById('historyRequestedId').textContent=id;
- document.getElementById('historyLookupPage').classList.add('hidden');
- document.getElementById('historyResultsPage').classList.remove('hidden');
- input.value='';
- document.getElementById('historyResultsPage').scrollIntoView({block:'start'});
+function prefillClientOperationFields(){
+ const user=clientSession?.user,savedId=String(user?.user_metadata?.xbet_id||'').trim();
+ const d=document.getElementById('depositXbetId'),w=document.getElementById('wdPlayerId');
+ if(d&&savedId&&!d.value)d.value=savedId;if(w&&savedId&&!w.value)w.value=savedId;
+ const label=document.getElementById('historyRequestedId');if(label)label.textContent=savedId||'—';
 }
-function backToHistoryLookup(){
- document.getElementById('historyResultsPage').classList.add('hidden');
- document.getElementById('historyLookupPage').classList.remove('hidden');
- document.getElementById('historyRequestedId').textContent='';
- document.getElementById('historyIdInput').value='';
+function clientEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clientStatusLabel(v){const s=String(v||'').toLowerCase();if(['success','approved','paid','confirmed','xbet_validated'].includes(s))return 'Confirmé';if(['failed','rejected','cancelled'].includes(s))return 'Échoué / refusé';if(['review','verification_required','unknown'].includes(s))return 'En vérification';return 'En cours';}
+async function loadClientTransactionHistory(){
+ const uid=clientSession?.user?.id,list=document.getElementById('clientTransactionList'),msg=document.getElementById('historyResultsMessage'),label=document.getElementById('historyRequestedId');
+ if(!uid){if(msg)msg.innerHTML='<strong>Connexion requise</strong><p>Connectez-vous pour consulter vos transactions.</p>';return;}
+ if(label)label.textContent=String(clientSession.user.user_metadata?.xbet_id||'—');
+ if(msg){msg.classList.remove('hidden');msg.innerHTML='<strong>Chargement…</strong><p>Récupération de vos dépôts et retraits.</p>';}if(list)list.innerHTML='';
+ try{
+  const [a,b,w]=await Promise.all([
+   CLIENT_SUPABASE.from('betrecharge_feexpay_payments').select('reference,player_id,amount_fcfa,status,credit_status,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100),
+   CLIENT_SUPABASE.from('betrecharge_cashchap_payments').select('reference,player_id,amount_fcfa,status,credit_status,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100),
+   CLIENT_SUPABASE.from('xbet_withdrawal_requests').select('reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,status,momo_transfer_reference,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100)
+  ]);const err=[a,b,w].find(x=>x.error);if(err)throw err.error;
+  const tx=[...(a.data||[]).map(r=>({kind:'Dépôt',ref:r.reference,id:r.player_id,amount:r.amount_fcfa,status:r.credit_status==='success'?'success':r.status,date:r.created_at,via:'FeexPay'})),...(b.data||[]).map(r=>({kind:'Dépôt',ref:r.reference,id:r.player_id,amount:r.amount_fcfa,status:r.credit_status==='success'?'success':r.status,date:r.created_at,via:'CashChap'})),...(w.data||[]).map(r=>({kind:'Retrait',ref:r.reference,id:r.player_id,amount:r.confirmed_amount_fcfa||r.requested_amount_fcfa,status:r.status,date:r.created_at,via:r.momo_transfer_reference?'Paiement Mobile Money effectué':'Demande de retrait'}))].sort((x,y)=>new Date(y.date||0)-new Date(x.date||0));
+  if(!tx.length){if(msg)msg.innerHTML='<div class="history-empty-icon">🗂️</div><strong>Aucune transaction pour le moment</strong><p>Vos dépôts et retraits apparaîtront ici dès votre première opération.</p>';return;}
+  if(msg)msg.classList.add('hidden');
+  if(list)list.innerHTML=tx.map(r=>{const dep=r.kind==='Dépôt',date=r.date?new Date(r.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Date indisponible';return '<article class="client-transaction-card"><div class="client-transaction-top"><strong class="'+(dep?'transaction-deposit':'transaction-withdraw')+'">'+(dep?'↓':'↑')+' '+r.kind+'</strong><span class="client-transaction-status">'+clientEscape(clientStatusLabel(r.status))+'</span></div><div class="client-transaction-amount">'+clientEscape(Number(r.amount||0).toLocaleString('fr-FR'))+' FCFA</div><div class="client-transaction-meta">ID-1XBET : '+clientEscape(r.id||'—')+' · '+clientEscape(date)+'</div><div class="client-transaction-meta">Référence : '+clientEscape(r.ref)+' · '+clientEscape(r.via)+'</div></article>';}).join('');
+ }catch(e){console.error('Historique client indisponible',e);if(msg){msg.classList.remove('hidden');msg.innerHTML='<strong>Historique temporairement indisponible</strong><p>Impossible de charger vos transactions. Réessayez dans quelques instants.</p>';}}
 }
-
 function showOperationSteps(type){
  const deposit=type==='deposit';
  const depositTab=document.getElementById('howDepositTab');
@@ -2724,7 +2716,7 @@ async function checkDepositStatus(reference,token,manual=false,provider='feexpay
  }
 }
 async function submitDeposit(e){
- e.preventDefault(); if(!clientSession?.user?.phone){clientAuthNextPanel='';openPanel('clientAuth');clientAuthMessage('Connectez-vous pour poursuivre cette opération.');return;}
+ e.preventDefault(); if(!clientSession?.user?.id){clientAuthNextPanel='';openPanel('clientAuth');clientAuthMessage('Connectez-vous pour poursuivre cette opération.');return;}
 
  const form=e.target,button=form.querySelector('button[type="submit"]');
  if(activeDeposit)return;
