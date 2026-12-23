@@ -3561,3 +3561,40 @@ html body.operation-keyboard-open .bottom {
   pointer-events: none !important;
 }
 </style>
+
+
+<style id="history-night-transaction-contrast">
+/* Historique en bleu nuit : fonds assombris et textes fortement contrastés */
+body.theme-night #history .client-transaction-card.transaction-card-deposit{
+  background:#173d35!important;border-color:#2d8b62!important;
+}
+body.theme-night #history .transaction-card-deposit .transaction-description,
+body.theme-night #history .transaction-card-deposit .transaction-kind,
+body.theme-night #history .transaction-card-deposit .transaction-player,
+body.theme-night #history .transaction-card-deposit .transaction-date,
+body.theme-night #history .transaction-card-deposit .transaction-reference{
+  color:#f0fff6!important;
+}
+body.theme-night #history .transaction-card-deposit .transaction-value strong,
+body.theme-night #history .transaction-card-deposit .transaction-value small{
+  color:#8df0ad!important;
+}
+body.theme-night #history .transaction-card-deposit .transaction-value{border-left-color:#69c994!important}
+body.theme-night #history .client-transaction-card.transaction-card-withdraw{
+  background:#4a2632!important;border-color:#c34b60!important;
+}
+body.theme-night #history .transaction-card-withdraw .transaction-description,
+body.theme-night #history .transaction-card-withdraw .transaction-kind,
+body.theme-night #history .transaction-card-withdraw .transaction-player,
+body.theme-night #history .transaction-card-withdraw .transaction-date,
+body.theme-night #history .transaction-card-withdraw .transaction-reference,
+body.theme-night #history .transaction-card-withdraw .transaction-value strong,
+body.theme-night #history .transaction-card-withdraw .transaction-value small{
+  color:#fff!important;
+}
+body.theme-night #history .transaction-card-withdraw .transaction-value{border-left-color:#ffffff80!important}
+body.theme-night #history .client-transaction-status.status-success{background:#164d35!important;color:#a6f4bd!important}
+body.theme-night #history .client-transaction-status.status-pending{background:#62451b!important;color:#ffe0a0!important}
+body.theme-night #history .client-transaction-status.status-review{background:#1c4778!important;color:#c6ddff!important}
+body.theme-night #history .client-transaction-status.status-failed{background:#672b35!important;color:#ffc0c5!important}
+</style>
