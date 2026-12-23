@@ -26,7 +26,7 @@ html:not(.app-ready),html:not(.app-ready) body{background:#fff!important}html:no
 html:not(.app-ready) body>:not(.reload-screen){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .reload-screen{display:none;position:fixed;inset:0;z-index:999999;background:#fff;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 html:not(.app-ready) .reload-screen{display:flex}
-.reload-spinner{width:38px;height:38px;border:4px solid #dbe8f5;border-top-color:#1769aa;border-radius:50%;animation:reloadSpin .8s linear infinite}
+.reload-spinner{width:38px;height:38px;border:4px solid #dbe8f5;border-top-color:#1769aa;border-radius:50%;animation:none!important}
 @keyframes reloadSpin{to{transform:rotate(360deg)}}
 :root{--blue:#4d5fe8;--bg:#f3f4f7;--ink:#20232b;--muted:#777e8b;--green:#2d9d57;--red:#c94f4f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
@@ -1813,6 +1813,9 @@ body.operation-keyboard-open > nav.bottom{display:none!important}
 .client-auth-card{max-width:460px;margin:22px auto;padding:22px;background:var(--card-bg,#fff);border:1px solid var(--border-color,#dbe2ea);border-radius:18px;box-shadow:0 10px 30px rgba(10,30,60,.08)}
 .client-auth-brand{text-align:center;color:#123a70;font-weight:900;letter-spacing:.5px;margin-bottom:8px}.client-auth-card h2{text-align:center;margin:8px 0;color:var(--text-color,#172033)}.client-auth-intro{text-align:center;color:var(--muted-color,#718096);font-size:13px;margin:0 0 18px}.client-auth-tabs{display:flex;gap:8px;margin:0 0 18px}.client-auth-tabs button{flex:1;border:1px solid #173f78;border-radius:10px;padding:11px;background:transparent;color:var(--text-color,#172033);font-weight:800}.client-auth-tabs button.active{background:#173f78;color:white}.client-auth-card .field{margin-bottom:13px}.client-auth-message{display:none;margin:12px 0;padding:11px;border-radius:10px;font-size:13px;line-height:1.45;background:#fff3d6;color:#765000}.client-auth-message.show{display:block}.client-auth-secondary{width:100%;border:0;background:transparent;color:#17477f;font-weight:700;padding:12px}.client-auth-session{padding:12px;border-radius:10px;background:#e8f5ee;color:#176b39;font-size:13px;margin-bottom:12px}.client-auth-logout{width:100%;border:1px solid #b42318;background:transparent;color:#b42318;border-radius:10px;padding:11px;font-weight:800}
 body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.theme-night .client-auth-card h2{color:#f3f6fb}body.theme-night .client-auth-intro{color:#bdc8d8}body.theme-night .client-auth-tabs button{color:#f3f6fb}body.theme-night .client-auth-tabs button.active{color:#fff}
+/* Connexion client stable : aucun clignotement, mouvement ou transition visuelle. */
+#clientAuth,#clientAuth *,#clientAuth *::before,#clientAuth *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+#clientAuth .client-auth-card,#clientAuth .client-auth-tabs button,#clientAuth button,#clientAuth input{transform:none!important;filter:none!important;}
 </style>
 <style id="bottom-nav-menu-layer-fix">
 /* Barre de navigation plus compacte et toujours derrière le menu latéral. */
@@ -1840,7 +1843,7 @@ body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.
 </head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
-<script>document.documentElement.classList.add("app-ready");</script>
+<!-- app-ready est ajouté après la restauration de la page demandée. -->
 
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
