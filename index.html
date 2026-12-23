@@ -3384,6 +3384,29 @@ async function adminSignOut(){
 }
 </style>
 
+
+<style id="operation-fields-pure-black-text">
+/* Texte saisi bien noir dans tous les champs Dépôt et Retrait */
+#deposit input:not([type="hidden"]),
+#deposit select,
+#deposit textarea,
+#withdraw input:not([type="hidden"]),
+#withdraw select,
+#withdraw textarea{
+ color:#000000!important;
+ -webkit-text-fill-color:#000000!important;
+ caret-color:#000000!important;
+}
+#deposit input:not([type="hidden"]):focus,
+#deposit select:focus,
+#deposit textarea:focus,
+#withdraw input:not([type="hidden"]):focus,
+#withdraw select:focus,
+#withdraw textarea:focus{
+ color:#000000!important;
+ -webkit-text-fill-color:#000000!important;
+}
+</style>
 </body></html>
 
 <style>
