@@ -84,12 +84,12 @@ jobs:
                   updateChecker.checkForUpdate();
               }
 
-              @Override protected void onResume() {
+              @Override public void onResume() {
                   super.onResume();
                   if (updateChecker != null) updateChecker.resumeInstallIfReady();
               }
 
-              @Override protected void onDestroy() {
+              @Override public void onDestroy() {
                   if (receiverRegistered) {
                       try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) {}
                       receiverRegistered = false;
