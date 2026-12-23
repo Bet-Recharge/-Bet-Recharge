@@ -3325,6 +3325,42 @@ async function adminSignOut(){
 })();
 </script>
 
+
+<style id="client-auth-no-blink-final">
+/* Mot de passe oublié et logo : affichage totalement fixe */
+#clientAuth #clientForgotPasswordForm,
+#clientAuth #clientForgotPasswordForm *,
+#clientAuth #clientForgotPasswordForm *::before,
+#clientAuth #clientForgotPasswordForm *::after,
+#clientAuth .client-auth-brand,
+#clientAuth .client-auth-brand *,
+#clientAuth .client-auth-brand *::before,
+#clientAuth .client-auth-brand *::after{
+  animation:none!important;
+  animation-name:none!important;
+  animation-duration:0s!important;
+  transition:none!important;
+  transform:none!important;
+  filter:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+}
+#clientAuth .client-auth-brand img{
+  display:block!important;
+  width:100px!important;
+  height:100px!important;
+  object-fit:contain!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+#clientAuth #clientForgotPasswordForm button,
+#clientAuth #clientForgotPasswordForm input{
+  animation:none!important;
+  transition:none!important;
+}
+</style>
+
 </body></html>
 
 <style>
