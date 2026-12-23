@@ -1980,7 +1980,6 @@ body.theme-night .admin-client-unverified{background:#59451b;color:#ffdf8a}
 <div class="field"><label>ID-1XBET</label><input id="depositXbetId" inputmode="numeric" pattern="[0-9]{1,20}" placeholder="Ex : 123456789" required></div>
 <div class="field"><label>Montant (FCFA)</label><input id="depositAmount" type="number" min="100" max="2000000" step="1" placeholder="Ex : 1000" required><div class="small">Montant minimum : 100 F · Maximum : 2 000 000 F</div></div>
 <div class="field"><label>Pays</label><select id="depositCountry" required><option value="BJ" selected>Bénin</option><option value="TG">Togo</option><option>Côte d'Ivoire</option><option>Burkina Faso</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option></select></div>
-<div class="field"><label>Service de paiement</label><select id="depositProvider" required><option value="feexpay" selected>FeexPay</option></select></div>
 <div class="field"><label>Moyen de paiement</label><div class="networks" aria-label="Choisir un moyen de paiement"><button type="button" class="network network-mtn" aria-pressed="true" onclick="pick(this,'depNet')"><span>MTN</span></button><button type="button" class="network network-moov" onclick="pick(this,'depNet')"><span>moov</span><i></i></button><button type="button" class="network network-celtiis" onclick="pick(this,'depNet')"><span>Celtiis</span><i></i></button></div><input id="depNet" type="hidden" value="MTN" required></div>
 <div class="field"><label>Numéro de téléphone</label><input id="depositPhone" type="tel" inputmode="tel" placeholder="Ex : 0197000000" required></div>
 <button class="primary" type="submit">Payer &amp; recharger</button>
@@ -2800,7 +2799,7 @@ async function submitDeposit(e){
  const country=document.getElementById('depositCountry').value;
  const network=document.getElementById('depNet').value.trim();
  const phone=document.getElementById('depositPhone').value.trim();
- const provider=document.getElementById('depositProvider')?.value||'feexpay';
+ const provider='feexpay';
  if(country!=='BJ'){alert('Pour le moment, le paiement est disponible au Bénin uniquement.');return}
  if(provider==='cashchap'&&network.toLowerCase().includes('celtiis')){alert('CashChap prend actuellement en charge MTN et Moov au Bénin. Choisissez MTN ou Moov, ou sélectionnez FeexPay.');return}
  if(!/^\d{1,20}$/.test(xbetId)||!Number.isSafeInteger(amount)||amount<100||amount>2000000||!network||!phone){alert('Vérifiez les informations du dépôt.');return}
