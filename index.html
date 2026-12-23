@@ -1821,6 +1821,7 @@ body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.
 </head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
+<script>document.documentElement.classList.add("app-ready");</script>
 
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
@@ -2065,11 +2066,25 @@ body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.
 <script>
 
 const ADMIN_EMAIL = "betrecharge.admin@gmail.com";
-const ADMIN_SUPABASE = window.supabase.createClient(
- "https://ajbjdzikgeeazhehmfde.supabase.co",
- "sb_publishable_T2TrhyFpFy2Hf7QsaAbglg_hPXMiKHR",
- { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
-);
+const ADMIN_SUPABASE = window.supabase?.createClient
+ ? window.supabase.createClient(
+   "https://ajbjdzikgeeazhehmfde.supabase.co",
+   "sb_publishable_T2TrhyFpFy2Hf7QsaAbglg_hPXMiKHR",
+   { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
+ )
+ : {
+   auth: {
+    getSession: async()=>({data:{session:null},error:null}),
+    getUser: async()=>({data:{user:null},error:new Error("Service de connexion temporairement indisponible.")}),
+    refreshSession: async()=>({data:{session:null,user:null},error:new Error("Service de connexion temporairement indisponible.")}),
+    signInWithPassword: async()=>({data:{},error:new Error("Service de connexion temporairement indisponible. Réessayez dans quelques instants.")}),
+    signUp: async()=>({data:{},error:new Error("Service de connexion temporairement indisponible. Réessayez dans quelques instants.")}),
+    verifyOtp: async()=>({data:{},error:new Error("Service de connexion temporairement indisponible. Réessayez dans quelques instants.")}),
+    signOut: async()=>({error:null}),
+    onAuthStateChange: ()=>({data:{subscription:{unsubscribe(){}}}})
+   },
+   from: ()=>({select(){throw new Error("Service de données indisponible.")}})
+  };
 
 // Authentification des clients par numéro de téléphone et mot de passe.
 let clientSession=null,clientPendingPhone='',clientPendingName='';
@@ -2081,7 +2096,7 @@ async function clientLogin(e){e.preventDefault();const phone=clientPhone(documen
 async function clientRegister(e){e.preventDefault();const name=document.getElementById('clientFullName').value.trim(),phone=clientPhone(document.getElementById('clientRegisterPhone').value),password=document.getElementById('clientRegisterPassword').value,confirm=document.getElementById('clientRegisterPasswordConfirm').value;if(!phone){clientAuthMessage('Saisissez un numéro béninois valide.');return;}if(password.length<8){clientAuthMessage('Le mot de passe doit contenir au moins 8 caractères.');return;}if(password!==confirm){clientAuthMessage('Les deux mots de passe ne correspondent pas.');return;}clientPendingPhone=phone;clientPendingName=name;const b=document.getElementById('clientRegisterSubmit');b.disabled=true;b.textContent='ENVOI DU CODE…';try{const {data,error}=await ADMIN_SUPABASE.auth.signUp({phone,password,options:{data:{full_name:name}}});if(error)throw error;if(data.session){clientAuthReady(data.session);clientAuthMessage('Compte créé et numéro vérifié.',false);}else{document.getElementById('clientRegisterForm').classList.add('hidden');document.getElementById('clientOtpForm').classList.remove('hidden');clientAuthMessage('Un code de vérification doit être envoyé au numéro '+phone+'. Entrez le code reçu.');}}catch(err){clientAuthMessage(err.message||'Inscription impossible. Vérifiez la configuration SMS.');}finally{b.disabled=false;b.textContent='CRÉER MON COMPTE';}}
 async function verifyClientOtp(e){e.preventDefault();const token=document.getElementById('clientOtpCode').value.trim();try{const {data,error}=await ADMIN_SUPABASE.auth.verifyOtp({phone:clientPendingPhone,token,type:'sms'});if(error)throw error;clientAuthReady(data.session);clientAuthMessage('Numéro vérifié. Votre compte est activé.',false);}catch(err){clientAuthMessage(err.message||'Code invalide ou expiré.');}}
 async function clientLogout(){const {error}=await ADMIN_SUPABASE.auth.signOut();if(error){clientAuthMessage('Déconnexion impossible. Réessayez.');return;}clientAuthReady(null);showClientAuthMode('login');clientAuthMessage('Vous êtes déconnecté.',false);closePanel();}
-ADMIN_SUPABASE.auth.getSession().then(({data})=>clientAuthReady(data.session));
+ADMIN_SUPABASE.auth.getSession().then(({data})=>clientAuthReady(data.session)).catch(()=>clientAuthReady(null));
 ADMIN_SUPABASE.auth.onAuthStateChange((_event,session)=>{clientSession=session;const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session?.user?.phone);if(session?.user?.phone)document.getElementById('clientSessionText').textContent='Connecté avec le numéro '+session.user.phone;}});
 \nfunction showAdminAuthenticated(user){
  const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL;
