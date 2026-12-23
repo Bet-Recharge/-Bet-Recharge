@@ -3683,3 +3683,76 @@ body.theme-night #history .client-transaction-card.transaction-card-withdraw {
   box-shadow:0 3px 12px rgba(16,42,83,.06)!important;
 }
 </style>
+
+
+<style id="history-refined-transaction-design">
+/* Design raffiné des cartes Dépôt et Retrait : sobre, net et lisible. */
+#history .client-transaction-list{
+  gap:14px!important;
+}
+#history .client-transaction-card,
+#history .client-transaction-card.transaction-card-deposit,
+#history .client-transaction-card.transaction-card-withdraw,
+body.theme-night #history .client-transaction-card,
+body.theme-night #history .client-transaction-card.transaction-card-deposit,
+body.theme-night #history .client-transaction-card.transaction-card-withdraw{
+  background:#F8FAFC!important;
+  border:1px solid #D8E0EA!important;
+  border-left:4px solid #193B68!important;
+  border-radius:15px!important;
+  box-shadow:0 4px 14px rgba(16,42,83,.07)!important;
+  padding:14px 13px!important;
+  color:#101828!important;
+}
+#history .client-transaction-card.transaction-card-deposit{
+  border-left-color:#278653!important;
+}
+#history .client-transaction-card.transaction-card-withdraw{
+  border-left-color:#C44B50!important;
+}
+#history .client-transaction-card .transaction-description,
+#history .client-transaction-card .transaction-kind,
+#history .client-transaction-card .transaction-player,
+#history .client-transaction-card .transaction-date,
+#history .client-transaction-card .transaction-reference,
+#history .client-transaction-card .transaction-value,
+#history .client-transaction-card .transaction-value strong,
+#history .client-transaction-card .transaction-value small,
+body.theme-night #history .client-transaction-card .transaction-description,
+body.theme-night #history .client-transaction-card .transaction-kind,
+body.theme-night #history .client-transaction-card .transaction-player,
+body.theme-night #history .client-transaction-card .transaction-date,
+body.theme-night #history .client-transaction-card .transaction-reference,
+body.theme-night #history .client-transaction-card .transaction-value,
+body.theme-night #history .client-transaction-card .transaction-value strong,
+body.theme-night #history .client-transaction-card .transaction-value small{
+  color:#101828!important;
+  -webkit-text-fill-color:#101828!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+#history .client-transaction-card .transaction-value strong{
+  font-weight:850!important;
+  letter-spacing:.1px!important;
+}
+#history .client-transaction-card .transaction-reference,
+#history .client-transaction-card .transaction-date{
+  color:#475467!important;
+  -webkit-text-fill-color:#475467!important;
+}
+#history .transaction-card-deposit .client-transaction-status.status-success,
+body.theme-night #history .transaction-card-deposit .client-transaction-status.status-success{
+  background:#E5F4EA!important;
+  color:#176B3A!important;
+  border:1px solid #B9E2C7!important;
+}
+#history .transaction-card-withdraw .client-transaction-status.status-success,
+body.theme-night #history .transaction-card-withdraw .client-transaction-status.status-success{
+  background:#FCEBEC!important;
+  color:#A62F38!important;
+  border:1px solid #F2C8CB!important;
+}
+body.theme-night #history .client-transaction-card{
+  background:#F8FAFC!important;
+}
+</style>
