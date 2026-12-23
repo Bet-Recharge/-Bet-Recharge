@@ -3611,6 +3611,12 @@ body.theme-night #history .client-transaction-status.status-failed{background:#6
 body.theme-night #history .transaction-card-deposit .client-transaction-status.status-success{background:#168a45!important;color:#fff!important}
 </style>
 
+<style id="history-deposit-status-line-spacing">
+/* Rapprocher le statut DÉPÔT VALIDÉ du montant et de la mention Aucun frais. */
+#history .transaction-card-deposit{row-gap:3px!important}
+#history .transaction-card-deposit .client-transaction-status{margin-top:-2px!important}
+</style>
+
 <style id="history-withdraw-status-line-spacing">
 /* Rapprocher le statut RETRAIT VALIDÉ du montant et de la mention Aucun frais. */
 #history .transaction-card-withdraw{row-gap:3px!important}
