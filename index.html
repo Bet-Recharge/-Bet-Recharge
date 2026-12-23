@@ -2444,7 +2444,7 @@ function renderPanelFromHistory(){
 }
 let clientAuthNextPanel='';
 async function openPanel(id){
- if(id==='deposit'||id==='withdraw'){
+ if(id==='deposit'||id==='withdraw'||id==='history'){
   const requestedPanel=id;
   // Afficher immédiatement la connexion : ne pas attendre le réseau Supabase
   // avant de changer d'écran (getSession peut être lent ou bloqué dans une APK).
