@@ -1839,6 +1839,15 @@ body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.
 #history .history-filter-empty{background:#fff;border-radius:14px;padding:18px;text-align:center;color:#68758b}
 body.theme-night #history.panel{background:#111f35!important}body.theme-night #history .history-filter-tabs,body.theme-night #history .client-transaction-card,body.theme-night #history .history-filter-empty{background:#172b45;border-color:#38516e}body.theme-night #history .history-filter{color:#e7eefb}body.theme-night #history .history-filter.active{background:#24508b;color:#fff}body.theme-night #history .transaction-description,body.theme-night #history .transaction-player{color:#e5edf9}body.theme-night #history .transaction-date,body.theme-night #history .transaction-reference{color:#b9c8dc}body.theme-night #history .history-totals{background:#24395f;color:#f1f5ff}
 @media(max-width:390px){#history .client-transaction-card{grid-template-columns:42px minmax(0,1fr) 82px;gap:7px;padding:10px 8px}#history .transaction-symbol{width:40px;height:40px;font-size:30px}#history .transaction-kind{font-size:15px}#history .transaction-player{font-size:11px}#history .transaction-date,#history .transaction-reference{font-size:10px}#history .transaction-value strong{font-size:16px}#history .client-transaction-status{font-size:10px}}
+
+/* Répertoire des clients inscrits */
+.admin-client-help{font-size:12px;line-height:1.5;color:#718096;margin:-3px 0 13px}
+.admin-client-verified,.admin-client-unverified{display:inline-flex;align-items:center;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.admin-client-verified{background:#d8f5e0;color:#13743a}
+.admin-client-unverified{background:#fff0c7;color:#986100}
+body.theme-night .admin-client-help{color:#c1ccda}
+body.theme-night .admin-client-verified{background:#174a31;color:#9be6b4}
+body.theme-night .admin-client-unverified{background:#59451b;color:#ffdf8a}
 </style>
 <style id="bottom-nav-menu-layer-fix">
 /* Barre de navigation plus compacte et toujours derrière le menu latéral. */
@@ -2024,7 +2033,7 @@ body.theme-night #history.panel{background:#111f35!important}body.theme-night #h
    <div class="admin-sidebar-label">MENU PRINCIPAL</div>
    <nav class="admin-sidebar-nav" aria-label="Navigation du tableau de bord">
     <button type="button" class="active" data-admin-section="overview" onclick="adminShowSection('overview',this)"><span>▦</span> Vue générale</button>
-    <button type="button" data-admin-section="clients" onclick="adminShowSection('clients',this)"><span>♙</span> Gestion des clients</button>
+    <button type="button" data-admin-section="clients" onclick="adminShowSection('clients',this)"><span>♙</span> Clients inscrits</button>
     <button type="button" data-admin-section="deposits" onclick="adminShowSection('deposits',this)"><span>↓</span> Gestion des dépôts</button>
     <button type="button" data-admin-section="withdrawals" onclick="adminShowSection('withdrawals',this)"><span>↑</span> Gestion des retraits</button>
     <button type="button" data-admin-section="payments" onclick="adminShowSection('payments',this)"><span>▣</span> Paiements FeexPay</button>
@@ -2053,7 +2062,7 @@ body.theme-night #history.panel{background:#111f35!important}body.theme-night #h
   <div class="admin-data-card"><h4>Paiements FeexPay</h4><p style="font-size:12px;color:#718096;line-height:1.5;margin:-4px 0 12px">Dossier exceptionnel : paiement de 105 FCFA à contrôler.</p><button type="button" id="adminRetry105Button" class="admin-refresh" style="display:block;width:100%;margin:0 0 12px" onclick="adminRetry105Credit()">Vérifier et relancer le crédit de 105 FCFA</button><div id="adminRetry105Result" class="notice" role="status"></div><div id="adminPaymentTable" class="admin-table-wrap"></div></div>
  </section>
  <section id="adminSectionClients" class="admin-dashboard-section hidden">
-  <div class="admin-data-card"><h4>Liste des clients</h4><div id="adminClientTable" class="admin-table-wrap"></div></div>
+  <div class="admin-data-card"><h4>Clients inscrits</h4><p class="admin-client-help">Coordonnées saisies lors de l’inscription. Le téléphone est marqué « Vérifié » uniquement après une véritable validation du numéro.</p><div id="adminClientTable" class="admin-table-wrap"></div></div>
  </section>
  <section id="adminSectionOperations" class="admin-dashboard-section hidden">
   <div class="admin-data-card"><h4>Historique des opérations</h4><div id="adminOperationTable" class="admin-table-wrap"></div></div>
@@ -2274,7 +2283,7 @@ async function adminLoadDashboard(){
   if(!session||String(session.user?.email||"").toLowerCase()!==ADMIN_EMAIL)throw new Error("Votre session administrateur a expiré. Reconnectez-vous.");
   if(session.user?.app_metadata?.role!=="admin")throw new Error("Le rôle administrateur n'est pas présent dans votre session. Déconnectez-vous puis reconnectez-vous pour actualiser vos droits.");
   const [clients,operations,deposits,withdrawals,feexpayPayments,cashchapPayments,pendingDeposits,pendingWithdrawals,pendingFeex,pendingCashchap]=await Promise.all([
-   ADMIN_SUPABASE.from("profiles").select("client_id,full_name,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
+   ADMIN_SUPABASE.from("profiles").select("id,full_name,xbet_id,whatsapp_phone,phone_verified,created_at",{count:"exact"}).neq("id",session.user.id).order("created_at",{ascending:false}).limit(500),
    ADMIN_SUPABASE.from("operations").select("operation_type,amount,currency,payment_method,reference,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_deposit_requests").select("payment_reference,player_id,amount_fcfa,confirmed_amount_fcfa,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).limit(100),
    ADMIN_SUPABASE.from("xbet_withdrawal_requests").select("reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,phone,network,customer_name,status,momo_transfer_reference,created_at",{count:"exact"}).neq("status","rejected").order("created_at",{ascending:false}).limit(100),
@@ -2300,10 +2309,12 @@ async function adminLoadDashboard(){
   document.getElementById("adminCountWithdrawals").textContent=String(pendingWithdrawals.count??0);
   document.getElementById("adminCountPayments").textContent=String(pendingPaymentCount);
   adminRenderTable("adminClientTable",rows(clients),[
-   {key:"client_id",label:"ID client"},
-   {key:"full_name",label:"Nom"},
-   {key:"created_at",label:"Inscription",render:v=>adminFormatDate(v)}
-  ],"Aucun client enregistré.");
+   {key:"full_name",label:"Nom et prénom"},
+   {key:"xbet_id",label:"ID-1XBET"},
+   {key:"whatsapp_phone",label:"Téléphone WhatsApp"},
+   {key:"phone_verified",label:"Téléphone validé",render:v=>v?'<span class="admin-client-verified">✓ Vérifié</span>':'<span class="admin-client-unverified">À vérifier</span>',raw:true},
+   {key:"created_at",label:"Date d’inscription",render:v=>adminFormatDate(v)}
+  ],"Aucun client inscrit pour le moment.");
   adminRenderTable("adminOperationTable",rows(operations),[
    {key:"operation_type",label:"Type"},
    {key:"amount",label:"Montant",render:(v,r)=>adminFormatAmount(v,r.currency)},
