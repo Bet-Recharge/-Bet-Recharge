@@ -2110,7 +2110,7 @@ let clientSession=null,clientPendingPhone='',clientPendingName='';
 function clientPhone(value){let d=String(value||'').replace(/\\D/g,'');if(d.startsWith('229')&&d.length===13)d=d.slice(3);return /^01\\d{8}$/.test(d)?'+229'+d:'';}
 function clientAuthMessage(message,isError=true){const el=document.getElementById('clientAuthMessage');el.textContent=message;el.style.background=isError?'#fff3d6':'#e8f5ee';el.style.color=isError?'#765000':'#176b39';el.classList.add('show');}
 function showClientAuthMode(mode){const login=mode==='login';document.getElementById('clientLoginForm').classList.toggle('hidden',!login);document.getElementById('clientRegisterForm').classList.toggle('hidden',login);document.getElementById('clientOtpForm').classList.add('hidden');document.getElementById('clientLoginTab').classList.toggle('active',login);document.getElementById('clientRegisterTab').classList.toggle('active',!login);document.getElementById('clientAuthTitle').textContent=login?'Connexion client':'Créer un compte client';document.getElementById('clientAuthMessage').classList.remove('show');}
-function clientAuthReady(session){clientSession=session;const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session);document.getElementById('clientSessionText').textContent=session?'Connecté avec le numéro '+(session.user.phone||'') :'';}if(session&&clientAuthNextPanel){const next=clientAuthNextPanel;clientAuthNextPanel='';openPanel(next);}}
+function clientAuthReady(session){clientSession=session;const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session);document.getElementById('clientSessionText').textContent=session?'Connecté avec le numéro '+(session.user.phone||'') :'';}if(session&&clientAuthNextPanel){const next=clientAuthNextPanel;clientAuthNextPanel='';history.replaceState({betRechargePanel:next},'',location.pathname+location.search+'#'+next);renderPanelFromHistory();}}
 async function clientLogin(e){e.preventDefault();const phone=clientPhone(document.getElementById('clientLoginPhone').value),password=document.getElementById('clientLoginPassword').value;if(!phone){clientAuthMessage('Saisissez un numéro béninois valide.');return;}const b=document.getElementById('clientLoginSubmit');b.disabled=true;b.textContent='CONNEXION…';try{const {data,error}=await ADMIN_SUPABASE.auth.signInWithPassword({phone,password});if(error)throw error;if(!data.user?.phone)throw new Error('Ce compte ne correspond pas à un compte client par téléphone.');clientAuthReady(data.session);clientAuthMessage('Connexion réussie.',false);}catch(err){clientAuthMessage(err.message||'Connexion impossible. Vérifiez vos informations.');}finally{b.disabled=false;b.textContent='SE CONNECTER';}}
 async function clientRegister(e){e.preventDefault();const name=document.getElementById('clientFullName').value.trim(),phone=clientPhone(document.getElementById('clientRegisterPhone').value),password=document.getElementById('clientRegisterPassword').value,confirm=document.getElementById('clientRegisterPasswordConfirm').value;if(!phone){clientAuthMessage('Saisissez un numéro béninois valide.');return;}if(password.length<8){clientAuthMessage('Le mot de passe doit contenir au moins 8 caractères.');return;}if(password!==confirm){clientAuthMessage('Les deux mots de passe ne correspondent pas.');return;}clientPendingPhone=phone;clientPendingName=name;const b=document.getElementById('clientRegisterSubmit');b.disabled=true;b.textContent='ENVOI DU CODE…';try{const {data,error}=await ADMIN_SUPABASE.auth.signUp({phone,password,options:{data:{full_name:name}}});if(error)throw error;if(data.session){clientAuthReady(data.session);clientAuthMessage('Compte créé et numéro vérifié.',false);}else{document.getElementById('clientRegisterForm').classList.add('hidden');document.getElementById('clientOtpForm').classList.remove('hidden');clientAuthMessage('Un code de vérification doit être envoyé au numéro '+phone+'. Entrez le code reçu.');}}catch(err){clientAuthMessage(err.message||'Inscription impossible. Vérifiez la configuration SMS.');}finally{b.disabled=false;b.textContent='CRÉER MON COMPTE';}}
 async function verifyClientOtp(e){e.preventDefault();const token=document.getElementById('clientOtpCode').value.trim();try{const {data,error}=await ADMIN_SUPABASE.auth.verifyOtp({phone:clientPendingPhone,token,type:'sms'});if(error)throw error;clientAuthReady(data.session);clientAuthMessage('Numéro vérifié. Votre compte est activé.',false);}catch(err){clientAuthMessage(err.message||'Code invalide ou expiré.');}}
@@ -2440,22 +2440,38 @@ function renderPanelFromHistory(){
 }
 let clientAuthNextPanel='';
 async function openPanel(id){
- // Vérifier directement la session Supabase au clic, au lieu de dépendre
- // uniquement de l'état local qui peut ne pas être encore chargé dans l'APK.
  if(id==='deposit'||id==='withdraw'){
+  const requestedPanel=id;
+  // Afficher immédiatement la connexion : ne pas attendre le réseau Supabase
+  // avant de changer d'écran (getSession peut être lent ou bloqué dans une APK).
+  clientAuthNextPanel=requestedPanel;
+  showClientAuthMode('login');
+  closeMenu();
+  if(location.hash!=='#clientAuth'){
+   history.pushState({betRechargePanel:'clientAuth'},'',location.pathname+location.search+'#clientAuth');
+  }else{
+   history.replaceState({betRechargePanel:'clientAuth'},'',location.pathname+location.search+'#clientAuth');
+  }
+  renderPanelFromHistory();
   try{
-   const {data,error}=await ADMIN_SUPABASE.auth.getSession();
+   const {data,error}=await Promise.race([
+    ADMIN_SUPABASE.auth.getSession(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('Délai de vérification dépassé')),8000))
+   ]);
    if(error)throw error;
-   clientSession=data?.session?.user?.phone?data.session:null;
+   const session=data?.session?.user?.phone?data.session:null;
+   clientSession=session;
+   if(session&&clientAuthNextPanel===requestedPanel){
+    clientAuthNextPanel='';
+    history.replaceState({betRechargePanel:requestedPanel},'',location.pathname+location.search+'#'+requestedPanel);
+    renderPanelFromHistory();
+   }
   }catch(error){
    console.warn('Vérification de la session client impossible.',error);
    clientSession=null;
+   // La page de connexion reste affichée, même si Supabase ne répond pas.
   }
-  if(!clientSession?.user?.phone){
-   clientAuthNextPanel=id;
-   id='clientAuth';
-   showClientAuthMode('login');
-  }
+  return;
  }
  const panel=document.getElementById(id);
  if(!panel||!panel.classList.contains('panel'))return;
