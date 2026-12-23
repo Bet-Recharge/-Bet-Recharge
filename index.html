@@ -22,7 +22,7 @@
 <link rel="dns-prefetch" href="//challenges.cloudflare.com">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" as="script" crossorigin>
 <style>
-html:not(.app-ready),html:not(.app-ready) body{background:#fff!important}
+html:not(.app-ready),html:not(.app-ready) body{background:#fff!important}html:not(.app-ready) body{visibility:hidden!important}html.app-ready body{visibility:visible!important}
 html:not(.app-ready) body>:not(.reload-screen){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .reload-screen{display:none;position:fixed;inset:0;z-index:999999;background:#fff;align-items:center;justify-content:center;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 html:not(.app-ready) .reload-screen{display:flex}
