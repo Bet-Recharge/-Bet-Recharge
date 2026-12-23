@@ -3682,3 +3682,40 @@ body.theme-night #history .transaction-value{border-left-color:#718096!important
 body.theme-night #history .transaction-value .value-deposit{color:#86E0A8!important}
 body.theme-night #history .transaction-value .value-withdraw{color:#FF9A9A!important}
 </style>
+
+<style id="history-example-exact-correction">
+/* Correction : reprendre l'exemple avec des cartes blanches, et non des fonds verts/rouges pâles. */
+#history .client-transaction-card{
+  background:#fff!important;
+  border:1px solid #D8E0E8!important;
+  border-radius:16px!important;
+  box-shadow:0 4px 13px rgba(16,42,83,.09)!important;
+}
+#history .client-transaction-card.transaction-card-deposit{
+  background:#fff!important;
+  border:1px solid #D8E0E8!important;
+  border-left:5px solid #168A45!important;
+}
+#history .client-transaction-card.transaction-card-withdraw{
+  background:#fff!important;
+  border:1px solid #D8E0E8!important;
+  border-left:5px solid #D94B43!important;
+}
+#history .transaction-card-deposit .symbol-deposit,
+#history .symbol-deposit{background:#168A45!important;color:#fff!important}
+#history .transaction-card-withdraw .symbol-withdraw,
+#history .symbol-withdraw{background:#D94B43!important;color:#fff!important}
+#history .transaction-card-deposit .transaction-value .value-deposit{color:#087A43!important;font-weight:900!important}
+#history .transaction-card-withdraw .transaction-value .value-withdraw{color:#C73535!important;font-weight:900!important}
+#history .client-transaction-status.status-success{font-weight:900!important}
+#history .transaction-card-deposit .client-transaction-status.status-success{background:#168A45!important;color:#fff!important}
+#history .transaction-card-withdraw .client-transaction-status.status-success{background:#D94B43!important;color:#fff!important}
+body.theme-night #history .client-transaction-card.transaction-card-deposit{
+  background:#1B2B42!important;border-color:#40536D!important;border-left:5px solid #36B875!important;
+}
+body.theme-night #history .client-transaction-card.transaction-card-withdraw{
+  background:#1B2B42!important;border-color:#40536D!important;border-left:5px solid #F06A65!important;
+}
+body.theme-night #history .transaction-card-deposit .transaction-value .value-deposit{color:#86E0A8!important}
+body.theme-night #history .transaction-card-withdraw .transaction-value .value-withdraw{color:#FF9A9A!important}
+</style>
