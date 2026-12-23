@@ -2858,7 +2858,7 @@ function closeWithdrawalInvalid(){
  document.getElementById('withdrawInvalidModal').classList.remove('show');
 }
 async function submitWithdrawal(e){
- e.preventDefault(); if(!clientSession?.user?.phone){clientAuthNextPanel='';openPanel('clientAuth');clientAuthMessage('Connectez-vous pour poursuivre cette opération.');return;}
+ e.preventDefault(); if(!clientSession?.user?.id){clientAuthNextPanel='';openPanel('clientAuth');clientAuthMessage('Connectez-vous pour poursuivre cette opération.');return;}
 
  const form=e.currentTarget,button=document.getElementById('withdrawSubmit');
  const token=document.getElementById('wdTurnstileToken').value;
