@@ -3482,3 +3482,39 @@ body.theme-night #clientProfile #clientChangePasswordForm{background:rgba(255,25
 #history .transaction-card-withdraw .transaction-value{border-left-color:#ffffff80!important}
 #history .transaction-card-withdraw .client-transaction-status{background:#fff!important;color:#b51220!important}
 </style>
+
+
+<style id="deposit-withdraw-neutral-fields">
+/* Annulation des couleurs ajoutées aux champs Dépôt et Retrait : champs neutres, saisie noire. */
+#deposit.panel input:not([type="hidden"]),
+#deposit.panel select,
+#withdraw.panel input:not([type="hidden"]),
+#withdraw.panel select{
+  background:#fff!important;
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  border-color:#dfe2e9!important;
+  box-shadow:none!important;
+}
+#deposit.panel input::placeholder,
+#withdraw.panel input::placeholder{
+  color:#b8c1ce!important;
+  -webkit-text-fill-color:#b8c1ce!important;
+  opacity:1!important;
+}
+#deposit.panel input:focus,
+#deposit.panel select:focus,
+#withdraw.panel input:focus,
+#withdraw.panel select:focus{
+  background:#fff!important;
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  border-color:#9aa8b8!important;
+  box-shadow:none!important;
+}
+#deposit.panel input:-webkit-autofill,
+#withdraw.panel input:-webkit-autofill{
+  -webkit-text-fill-color:#000!important;
+  box-shadow:0 0 0 1000px #fff inset!important;
+}
+</style>
