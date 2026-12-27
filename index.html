@@ -1959,19 +1959,42 @@ header .head-icon.theme-toggle:active{
 }
 
 
-/* Titre BET-PAY de l'accueil : plus grand, avec une animation lumineuse discrète. */
+/* Titre BET-PAY : effet Comète (motif 1), sans toucher aux boutons Menu et Œil. */
 header .brand{
+  position:relative!important;
+  display:inline-block!important;
   font-size:clamp(30px,5.2vw,36px)!important;
   line-height:1.1!important;
-  text-shadow:0 0 0 rgba(54,201,245,0);
-  animation:betPayTitleGlow 3s ease-in-out infinite;
+  text-shadow:none!important;
+  animation:none!important;
+  isolation:isolate;
 }
-@keyframes betPayTitleGlow{
-  0%,100%{text-shadow:0 0 2px rgba(54,201,245,.08),0 0 0 rgba(54,201,245,0)}
-  50%{text-shadow:0 0 7px rgba(54,201,245,.32),0 0 13px rgba(54,201,245,.16)}
+header .brand::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:0;
+  top:50%;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,#fff 0 12%,#bff7ff 22%,#36c9f5 48%,rgba(54,201,245,0) 74%);
+  filter:drop-shadow(0 0 5px #36c9f5) drop-shadow(0 0 11px #079fc9);
+  transform:translate(-50%,-50%);
+  animation:betPayComet 4s linear infinite;
+}
+@keyframes betPayComet{
+  0%{left:-5%;top:55%;opacity:0;transform:translate(-50%,-50%) scale(.65)}
+  8%{opacity:1}
+  25%{left:50%;top:-35%;transform:translate(-50%,-50%) scale(1)}
+  50%{left:105%;top:55%;transform:translate(-50%,-50%) scale(1.15)}
+  75%{left:50%;top:145%;transform:translate(-50%,-50%) scale(.9)}
+  92%{opacity:1}
+  100%{left:-5%;top:55%;opacity:0;transform:translate(-50%,-50%) scale(.65)}
 }
 @media(prefers-reduced-motion:reduce){
-  header .brand{animation:none!important}
+  header .brand::after{animation:none!important;display:none!important}
 }
 
 /* Identité BET-PAY — logo RE conservé sans aucune modification */
