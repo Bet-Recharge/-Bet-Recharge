@@ -2510,10 +2510,17 @@ async function adminLoadDashboard(){
    {key:"amount",label:"Montant"},
    {key:"country",label:"Pays"},
    {key:"phone",label:"Téléphone"},
-   {key:"feexpay_status",label:"Statut FeexPay",render:v=>adminStatus(v),raw:true},
+   {key:"feexpay_status",label:"Statut FeexPay",render:v=>{
+    const s=String(v||"").toLowerCase().replace(/[ _-]+/g," ");
+    if(["success","successful","succeeded","confirmed","confirmé","confirme","approved","paid","completed","complete"].includes(s))return '<span style="display:inline-block;font-weight:800;color:#16803c">Confirmé</span>';
+    if(["failed","failure","échec","echec","rejected","refused","declined","cancelled","canceled","expired","timeout","not paid","unpaid"].includes(s))return '<span style="display:inline-block;font-weight:800;color:#b42318">Échoué</span>';
+    return adminStatus(v);
+   },raw:true},
    {key:"operation_status",label:"Statut Dépôt/Retrait",render:(v,r)=>{
-    const s=String(v||"").toLowerCase();
-    const validated=["validated","validé","valide","completed","complete","success","successful","paid","credited","xbet_validated"].includes(s);
+    const s=String(v||"").toLowerCase().replace(/[ _-]+/g," ");
+    const rejected=["rejected","reject","refused","refuse","refusé","refusee","declined","denied","cancelled","canceled"].includes(s);
+    if(rejected)return '<span style="display:inline-block;font-weight:800;color:#b42318">'+(r.kind==="Dépôt"?"Dépôt - Rejeté":"Retrait - Refusé")+'</span>';
+    const validated=["validated","validé","valide","completed","complete","success","successful","paid","credited","xbet validated","approved"].includes(s);
     if(validated)return '<span style="display:inline-block;font-weight:800;color:'+(r.kind==="Dépôt"?'#16803c':'#1769c2')+'">'+(r.kind==="Dépôt"?"Dépôt - Validé":"Retrait - Validé")+'</span>';
     return adminStatus(v);
    },raw:true}
