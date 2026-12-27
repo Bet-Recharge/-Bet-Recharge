@@ -2593,7 +2593,7 @@ async function adminLoadDashboard(){
   rows(operations).forEach(r=>{
    const ref=String(r.reference||"");
    if(recentRefs.has(ref))return;
-   recent.push({ref,created_at:r.created_at,kind:r.operation_type==="depot"?"Dépôt":"Retrait",player:"—",client:"—",amount:adminFormatAmount(r.amount,r.currency),country:"—",phone:"—",feexpay_status:feexByReference.get(ref)?.status||"—",operation_status:r.status||"—"});
+   recent.push({ref,created_at:r.created_at,kind:r.operation_type==="depot"?"Dépôt":"Retrait",player:"—",client:"—",amount:adminFormatAmount(r.amount,r.currency),country:"—",phone:"—",feexpay_status:r.operation_type==="depot"?(feexByReference.get(ref)?.status||"—"):"—",operation_status:r.status||"—"});
   });
   recent.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
   adminRenderTable("adminRecentActivity",recent.slice(0,20),[
@@ -2603,7 +2603,7 @@ async function adminLoadDashboard(){
    {key:"amount",label:"Montant"},
    {key:"country",label:"Pays"},
    {key:"phone",label:"Téléphone"},
-   {key:"feexpay_status",label:"Statut FeexPay",render:v=>{
+   {key:"feexpay_status",label:"Statut FeexPay",render:(v,r)=>{ if(r.kind==="Retrait")return "—";
     const s=String(v||"").toLowerCase().replace(/[ _-]+/g," ");
     if(["success","successful","succeeded","confirmed","confirmé","confirme","approved","paid","completed","complete"].includes(s))return '<span style="display:inline-block;font-weight:800;color:#16803c">Confirmé</span>';
     if(["failed","failure","échec","echec","rejected","refused","declined","cancelled","canceled","expired","timeout","not paid","unpaid"].includes(s))return '<span style="display:inline-block;font-weight:800;color:#b42318">Échoué</span>';
