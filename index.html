@@ -2114,6 +2114,7 @@ body.theme-night .theme-toggle{background:#263b59;color:#fff}
   <button onclick="navigateMenu('history')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span>Historique des opérations</button>
   <button onclick="openSupportWhatsApp()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM12 20h3"/></svg></span>Service client</button>
   <button onclick="navigateMenu('about')"><span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>À propos</button>
+  <button id="adminMenuDashboard" class="menu-logout-item hidden" type="button" onclick="adminReturnToDashboard();closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-6h6v6"/></svg></span>Tableau de bord</button>
   <button id="clientMenuLogout" class="menu-logout-item hidden" type="button" onclick="clientLogout();closeMenu()"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5"/></svg></span>Se déconnecter</button>
  </div>
 </aside>
@@ -2155,13 +2156,13 @@ const CLIENT_SUPABASE = window.supabase?.createClient
  : ADMIN_SUPABASE;
 
 // Authentification des clients par adresse e-mail et mot de passe.
-let clientSession=null,clientPendingPhone='',clientPendingName='';
+let clientSession=null,clientPendingPhone='',clientPendingName='',adminClientMode=false;
 function clientPhone(value){let d=String(value||'').replace(/\D/g,'');if(d.startsWith('229')&&d.length===13)d=d.slice(3);return /^01\d{8}$/.test(d)?'+229'+d:'';}
 function clientAuthMessage(message,isError=true){const el=document.getElementById('clientAuthMessage');el.textContent=message;el.style.background=isError?'#fff3d6':'#e8f5ee';el.style.color=isError?'#765000':'#176b39';el.classList.add('show');}
 function showClientLegal(type){const modal=document.getElementById('clientLegalModal'),title=document.getElementById('clientLegalTitle'),text=document.getElementById('clientLegalText');if(!modal||!title||!text)return;if(type==='terms'){title.textContent='Conditions générales';text.textContent='En créant un compte Recharge-Express, vous confirmez que les informations fournies sont exactes et que vous êtes autorisé à utiliser le compte 1XBET indiqué. Vous êtes responsable de la confidentialité de vos identifiants. Les dépôts et retraits restent soumis aux contrôles de sécurité, aux conditions des opérateurs de paiement et aux règles applicables. Recharge-Express peut suspendre une opération en cas d’anomalie ou de suspicion de fraude.';}else{title.textContent='Politique de confidentialité';text.textContent='Les informations saisies (nom, téléphone, ID-1XBET et adresse e-mail) sont utilisées pour créer et sécuriser votre compte, traiter vos demandes de dépôt et de retrait, vous contacter au sujet des opérations et prévenir les abus. Elles ne doivent être accessibles qu’aux personnes autorisées pour le fonctionnement du service. Vous pouvez contacter le support Recharge-Express pour toute demande relative à vos informations.';}modal.classList.remove('hidden');}function closeClientLegal(){document.getElementById('clientLegalModal')?.classList.add('hidden');}
 function showClientAuthMode(mode){const login=mode==='login';document.getElementById('clientLoginForm').classList.toggle('hidden',!login);document.getElementById('clientRegisterForm').classList.toggle('hidden',login);document.getElementById('clientForgotPasswordForm').classList.add('hidden');document.getElementById('clientOtpForm').classList.add('hidden');document.getElementById('clientPasswordRecoveryForm').classList.add('hidden');document.querySelector('#clientAuth .client-auth-tabs').classList.remove('hidden');document.getElementById('clientLoginTab').classList.toggle('active',login);document.getElementById('clientRegisterTab').classList.toggle('active',!login);document.getElementById('clientAuthTitle').textContent=login?'Connexion client':'Créer un compte client';document.getElementById('clientAuthMessage').classList.remove('show');}
-function clientAuthReady(session){if(session&&(String(session.user?.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase()||session.user?.app_metadata?.role==='admin'))session=null;clientSession=session;const accountButton=document.querySelector('.bottom button[aria-label="Mon compte"]');if(accountButton){accountButton.classList.toggle('account-status-online',!!session);accountButton.classList.toggle('account-status-offline',!session);}const logoutButton=document.getElementById('clientMenuLogout');if(logoutButton)logoutButton.classList.toggle('hidden',!session);const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session);document.getElementById('clientSessionText').textContent=session?'Connecté avec '+(session.user.email||session.user.phone||'votre compte client') :'';}if(session&&location.hash==='#clientAuth'){clientAuthNextPanel='';history.replaceState({betRechargePanel:null},'',location.pathname+location.search);renderPanelFromHistory();}}
-async function openClientProfile(){try{let session=clientSession;if(!session?.user?.id){const result=await Promise.race([CLIENT_SUPABASE.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Délai de vérification dépassé")),8000))]);if(result.error)throw result.error;session=result.data?.session||null;clientSession=session;}if(!session?.user?.id||String(session.user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()||session.user.app_metadata?.role==="admin"){clientSession=null;showClientAuthMode("login");openPanel("clientAuth");return;}const meta=session.user.user_metadata||{};const fields={clientProfileName:meta.full_name||meta.name||"Mon compte",clientProfileEmail:session.user.email||"Non renseigné",clientProfilePhone:meta.phone||session.user.phone||"Non renseigné",clientProfileXbet:meta.xbet_id||"Non renseigné"};for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value;}openPanel("clientProfile");}catch(error){console.warn("Ouverture du compte impossible",error);showClientAuthMode("login");openPanel("clientAuth");clientAuthMessage("Impossible de vérifier votre session. Réessayez.");}}
+function clientAuthReady(session){if(session&&(String(session.user?.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase()||session.user?.app_metadata?.role==='admin'))session=null;clientSession=session;const accountButton=document.querySelector('.bottom button[aria-label="Mon compte"]');if(accountButton){accountButton.classList.toggle('account-status-online',!!session);accountButton.classList.toggle('account-status-offline',!session);}const logoutButton=document.getElementById('clientMenuLogout');if(logoutButton)logoutButton.classList.toggle('hidden',!session||adminClientMode);const adminMenuButton=document.getElementById("adminMenuDashboard");if(adminMenuButton)adminMenuButton.classList.toggle("hidden",!adminClientMode);const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session);document.getElementById('clientSessionText').textContent=session?'Connecté avec '+(session.user.email||session.user.phone||'votre compte client') :'';}if(session&&location.hash==='#clientAuth'){clientAuthNextPanel='';history.replaceState({betRechargePanel:null},'',location.pathname+location.search);renderPanelFromHistory();}}
+async function openClientProfile(){try{if(adminClientMode){const {data,error}=await ADMIN_SUPABASE.auth.getUser();if(error||!data?.user)throw error||new Error("Session administrateur introuvable.");const meta=data.user.user_metadata||{};const fields={clientProfileName:meta.full_name||meta.name||"Administrateur",clientProfileEmail:data.user.email||"Non renseigné",clientProfilePhone:meta.phone||"Non renseigné",clientProfileXbet:meta.xbet_id||"Non renseigné"};for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value;}openPanel("clientProfile");return;}let session=clientSession;if(!session?.user?.id){const result=await Promise.race([CLIENT_SUPABASE.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Délai de vérification dépassé")),8000))]);if(result.error)throw result.error;session=result.data?.session||null;clientSession=session;}if(!session?.user?.id||String(session.user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()||session.user.app_metadata?.role==="admin"){clientSession=null;showClientAuthMode("login");openPanel("clientAuth");return;}const meta=session.user.user_metadata||{};const fields={clientProfileName:meta.full_name||meta.name||"Mon compte",clientProfileEmail:session.user.email||"Non renseigné",clientProfilePhone:meta.phone||session.user.phone||"Non renseigné",clientProfileXbet:meta.xbet_id||"Non renseigné"};for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value;}openPanel("clientProfile");}catch(error){console.warn("Ouverture du compte impossible",error);showClientAuthMode("login");openPanel("clientAuth");clientAuthMessage("Impossible de vérifier votre session. Réessayez.");}}
 function toggleClientPasswordVisibility(id,button){const input=document.getElementById(id);if(!input||!button)return;const visible=input.type==='password';input.type=visible?'text':'password';button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'Masquer le mot de passe':'Afficher le mot de passe');button.title=visible?'Masquer le mot de passe':'Afficher le mot de passe';const slash=button.querySelector('.eye-slash');if(slash)slash.style.display=visible?'inline':'none';}
 async function clientLogin(e){
  e.preventDefault();
@@ -2220,8 +2221,12 @@ function showAdminAuthenticated(user){
  }
 }
 function adminOpenClientArea(){
- ADMIN_SUPABASE.auth.getUser().then(({data,error})=>{
-  if(error||!data?.user||String(data.user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()||data.user.app_metadata?.role!=="admin"){alert("Session administrateur non valide. Reconnectez-vous.");return;}
+ ADMIN_SUPABASE.auth.getSession().then(({data,error})=>{
+  const session=data?.session,user=session?.user;
+  if(error||!user||String(user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()||user.app_metadata?.role!=="admin"){alert("Session administrateur non valide. Reconnectez-vous.");return;}
+  adminClientMode=true;clientSession=session;
+  const logout=document.getElementById("clientMenuLogout");if(logout)logout.classList.add("hidden");
+  document.getElementById("adminMenuDashboard")?.classList.remove("hidden");
   history.pushState({betRechargePanel:null,adminClientView:true},"",location.pathname+location.search);
   renderPanelFromHistory();document.getElementById("adminReturnButton")?.classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -2230,6 +2235,7 @@ function adminOpenClientArea(){
 function adminReturnToDashboard(){
  ADMIN_SUPABASE.auth.getUser().then(({data,error})=>{
   if(error||!data?.user||String(data.user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()||data.user.app_metadata?.role!=="admin"){alert("Session administrateur non valide. Reconnectez-vous.");return;}
+  adminClientMode=false;clientSession=null;document.getElementById("adminMenuDashboard")?.classList.add("hidden");
   history.pushState({betRechargePanel:"adminLogin"},"",location.pathname+location.search+"#adminLogin");
   renderPanelFromHistory();showAdminAuthenticated(data.user);
  });
@@ -2527,7 +2533,7 @@ function renderPanelFromHistory(){
  let id=decodeURIComponent(location.hash.slice(1));
  // Protection centrale : même une URL directe ou le bouton Retour ne peut
  // afficher Dépôt/Retrait sans session client authentifiée par téléphone.
- if((id==='deposit'||id==='withdraw'||id==='history')&&!clientSession?.user?.id){
+ if((id==='deposit'||id==='withdraw'||id==='history')&&!clientSession?.user?.id&&!adminClientMode){
   clientAuthNextPanel=id;
   id='clientAuth';
   history.replaceState({betRechargePanel:id},'',location.pathname+location.search+'#'+id);
@@ -2552,6 +2558,9 @@ function renderPanelFromHistory(){
 }
 let clientAuthNextPanel='';
 async function openPanel(id){
+ if((id==='deposit'||id==='withdraw'||id==='history')&&adminClientMode){
+  history.pushState({betRechargePanel:id,adminClientView:true},'',location.pathname+location.search+'#'+id);renderPanelFromHistory();return;
+ }
  if(id==='deposit'||id==='withdraw'||id==='history'){
   const requestedPanel=id;
   // Afficher immédiatement la connexion : ne pas attendre le réseau Supabase
@@ -2680,15 +2689,15 @@ function renderClientHistoryList(){
  list.innerHTML=rows.map(r=>{const dep=r.kind==='Dépôt',date=r.date?new Date(r.date).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Date indisponible';const status=clientStatusLabel(r.status,r.kind),statusClass=status==='DÉPÔT VALIDÉ'||status==='Payé'||status==='RETRAIT VALIDÉ'?'status-success':status.includes('cours')?'status-pending':status.includes('refus')||status.includes('Échoué')?'status-failed':'status-review';return '<article class="client-transaction-card '+(dep?'transaction-card-deposit':'transaction-card-withdraw')+'"><div class="history-bank-top"><div class="history-bank-heading"><span class="transaction-symbol '+(dep?'symbol-deposit':'symbol-withdraw')+'">'+(dep?'↓':'↑')+'</span><div class="history-bank-kind"><strong class="transaction-kind">'+(dep?'DÉPÔT VALIDÉ':'RETRAIT VALIDÉ')+'</strong><small>'+(dep?'Opération entrante':'Opération sortante')+'</small></div></div><div class="transaction-value"><strong class="'+(dep?'value-deposit':'value-withdraw')+'">'+clientEscape(Number(r.amount||0).toLocaleString('fr-FR'))+' F</strong><small>Aucun frais</small></div></div><div class="history-bank-id"><span> ID-1XBET </span><strong class="transaction-player">'+clientEscape(r.id||'—')+'</strong></div><div class="history-bank-reference"><span>RÉFÉRENCE DE TRANSACTION</span><strong class="transaction-reference">'+clientEscape(r.ref||'—')+'</strong><button type="button" class="history-copy-reference" data-reference="'+clientEscape(r.ref||'')+'" onclick="copyHistoryReference(this)" '+(!r.ref?'disabled':'')+'><span aria-hidden="true">▢</span> Copier la référence</button></div><div class="history-bank-footer"><span class="transaction-date">▦ '+clientEscape(date)+'</span><span class="client-transaction-status '+statusClass+'">'+clientEscape(status)+'</span></div></article>';}).join('');
 }
 async function loadClientTransactionHistory(){
- const uid=clientSession?.user?.id,msg=document.getElementById('historyResultsMessage'),label=document.getElementById('historyRequestedId');
+ const uid=clientSession?.user?.id,historyDb=adminClientMode?ADMIN_SUPABASE:CLIENT_SUPABASE,msg=document.getElementById('historyResultsMessage'),label=document.getElementById('historyRequestedId');
  if(!uid){if(msg)msg.innerHTML='<strong>Connexion requise</strong><p>Connectez-vous pour consulter vos transactions.</p>';return;}
  if(label)label.textContent=String(clientSession.user.user_metadata?.xbet_id||'—');
  if(msg){msg.classList.remove('hidden');msg.innerHTML='<strong>Chargement…</strong><p>Récupération de vos dépôts et retraits.</p>';}
  const list=document.getElementById('clientTransactionList');if(list)list.innerHTML='';
  try{
   const [a,w]=await Promise.all([
-   CLIENT_SUPABASE.from('betrecharge_feexpay_payments').select('reference,player_id,amount_fcfa,status,credit_status,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100),
-   CLIENT_SUPABASE.from('xbet_withdrawal_requests').select('reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,status,momo_transfer_reference,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100)
+   historyDb.from('betrecharge_feexpay_payments').select('reference,player_id,amount_fcfa,status,credit_status,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100),
+   historyDb.from('xbet_withdrawal_requests').select('reference,player_id,requested_amount_fcfa,confirmed_amount_fcfa,status,momo_transfer_reference,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100)
   ]);
   const err=[a,w].find(x=>x.error);if(err)throw err.error;
   const tx=[...(a.data||[]).map(r=>({kind:'Dépôt',ref:r.reference,id:r.player_id,amount:r.amount_fcfa,status:r.credit_status==='success'?'success':(r.credit_status&&r.credit_status!=='not_started'?r.credit_status:(r.status==='approved'?'processing':r.status)),date:r.created_at,via:'Paiement mobile'})),...(w.data||[]).map(r=>({kind:'Retrait',ref:r.reference,id:r.player_id,amount:r.confirmed_amount_fcfa||r.requested_amount_fcfa,status:r.status,date:r.created_at,via:r.momo_transfer_reference?'Paiement Mobile Money effectué':'Demande de retrait'}))].sort((x,y)=>new Date(y.date||0)-new Date(x.date||0));
