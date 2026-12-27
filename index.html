@@ -1893,7 +1893,25 @@ body.theme-night .admin-client-unverified{background:#59451b;color:#ffdf8a}
 body.theme-night .theme-toggle{background:#263b59;color:#fff}
 .theme-toggle:focus-visible{outline:2px solid #4d5fe8;outline-offset:3px}
 </style>
-<style id="admin-client-area-navigation">.admin-dashboard-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.admin-client-access,.admin-return-button{border:1px solid #cbd8e9;border-radius:10px;background:#102a53;color:#fff;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer}.admin-return-button{display:block;width:100%;margin:0 0 16px;text-align:center;font-size:13px;padding:13px}.admin-return-button.hidden{display:none!important}@media(max-width:390px){.admin-dashboard-actions{gap:5px}.admin-client-access,.admin-refresh{padding:10px 9px;font-size:11px}}</style></head>
+<style id="admin-client-area-navigation">.admin-dashboard-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.admin-client-access,.admin-return-button{border:1px solid #cbd8e9;border-radius:10px;background:#102a53;color:#fff;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer}.admin-return-button{display:block;width:100%;margin:0 0 16px;text-align:center;font-size:13px;padding:13px}.admin-return-button.hidden{display:none!important}@media(max-width:390px){.admin-dashboard-actions{gap:5px}.admin-client-access,.admin-refresh{padding:10px 9px;font-size:11px}}</style>
+/* Entête compact et professionnel du tableau de bord */
+#adminLogin .admin-login-card.admin-dashboard-mode>.admin-shield,
+#adminLogin .admin-login-card.admin-dashboard-mode>.admin-brand,
+#adminLogin .admin-login-card.admin-dashboard-mode>h2,
+#adminLogin .admin-login-card.admin-dashboard-mode>.admin-subtitle{display:none!important}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:0 0 16px;background:#102a53;border-radius:16px;color:#fff;box-shadow:0 7px 20px #102a531c}
+.admin-topbar-brand,.admin-topbar-right{display:flex;align-items:center;gap:9px;min-width:0}
+.admin-topbar-logo{width:40px;height:40px;display:grid;place-items:center;flex:none;border:1px solid #ffffff55;border-radius:12px;color:#fff;font-weight:900;letter-spacing:-1px}
+.admin-topbar-brand strong{display:block;font-size:12px;letter-spacing:.35px;white-space:nowrap}
+.admin-topbar-brand small{display:block;margin-top:3px;color:#c7d5e8;font-size:10px}
+.admin-topbar-right{flex-wrap:wrap;justify-content:flex-end}
+.admin-topbar-status{display:inline-flex;align-items:center;gap:6px;color:#dce9f7;font-size:10px;font-weight:700;white-space:nowrap}
+.admin-topbar-status i{width:7px;height:7px;border-radius:50%;background:#45d483;box-shadow:0 0 0 3px #45d48324}
+.admin-topbar-logout{border:1px solid #ffffff45;border-radius:10px;background:#b42318;color:#fff;padding:10px 12px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+#adminLogin .admin-dashboard-heading{margin:0 0 16px;align-items:center}
+#adminLogin .admin-dashboard-actions{gap:8px}
+@media(max-width:430px){.admin-topbar{align-items:flex-start;padding:12px 10px}.admin-topbar-right{gap:7px}.admin-topbar-status{font-size:9px}.admin-topbar-logout{padding:9px 8px;font-size:10px}.admin-topbar-brand strong{font-size:10px}.admin-topbar-logo{width:35px;height:35px}}
+</head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
 <!-- app-ready est ajouté après la restauration de la page demandée. -->
@@ -2092,8 +2110,7 @@ body.theme-night .theme-toggle{background:#263b59;color:#fff}
   </div>
  </div>
  <p class="admin-readonly-note">Mode consultation : les paiements et les retraits ne peuvent pas être modifiés depuis ce tableau de bord.</p>
- <button type="button" class="primary admin-logout" onclick="adminSignOut()">SE DÉCONNECTER</button>
-</div>
+ </div>
 <div id="adminPreviewNote" class="admin-preview-note">Connexion sécurisée par Supabase</div>
 </div>
 </section>
