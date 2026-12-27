@@ -46,80 +46,31 @@ jobs:
       - name: Generate native Android project
         run: npx cap add android
 
-      - name: Install native in-app update support
+      - name: Disable forced in-app APK update prompt
         run: |
-          mkdir -p android/app/src/main/java/com/betrecharge/app android/app/src/main/res/xml
-          cp native/android/app/src/main/java/com/betrecharge/app/UpdateChecker.java android/app/src/main/java/com/betrecharge/app/UpdateChecker.java
-          cp native/android/app/src/main/res/xml/recharge_file_paths.xml android/app/src/main/res/xml/recharge_file_paths.xml
+          mkdir -p android/app/src/main/java/com/betrecharge/app
           cat > android/app/src/main/java/com/betrecharge/app/MainActivity.java <<'JAVA'
           package com.betrecharge.app;
 
-          import android.app.DownloadManager;
-          import android.content.BroadcastReceiver;
-          import android.content.Context;
-          import android.content.Intent;
-          import android.content.IntentFilter;
-          import android.os.Build;
           import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
-              private UpdateChecker updateChecker;
-              private boolean receiverRegistered = false;
-              private final BroadcastReceiver downloadReceiver = new BroadcastReceiver() {
-                  @Override public void onReceive(Context context, Intent intent) {
-                      if (DownloadManager.ACTION_DOWNLOAD_COMPLETE.equals(intent.getAction()) && updateChecker != null) {
-                          updateChecker.onDownloadComplete(intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1));
-                      }
-                  }
-              };
-
-              @Override public void onCreate(Bundle savedInstanceState) {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  updateChecker = new UpdateChecker(this);
-                  IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
-                  if (Build.VERSION.SDK_INT >= 33) registerReceiver(downloadReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
-                  else registerReceiver(downloadReceiver, filter);
-                  receiverRegistered = true;
-                  updateChecker.checkForUpdate();
-              }
-
-              @Override public void onResume() {
-                  super.onResume();
-                  if (updateChecker != null) updateChecker.resumeInstallIfReady();
-              }
-
-              @Override public void onDestroy() {
-                  if (receiverRegistered) {
-                      try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) {}
-                      receiverRegistered = false;
+                  // Le contenu est servi par le site officiel en HTTPS.
+                  // Désactive le cache HTTP de la WebView pour récupérer les publications récentes.
+                  WebView webView = getBridge().getWebView();
+                  if (webView != null) {
+                      WebSettings settings = webView.getSettings();
+                      settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
                   }
-                  super.onDestroy();
               }
           }
           JAVA
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
-          text = manifest.read_text()
-          if "REQUEST_INSTALL_PACKAGES" not in text:
-              text = re.sub(r'(<manifest[^>]*>)', r'\1\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />', text, count=1)
-          if "recharge.fileprovider" not in text:
-              provider = '''
-                  <provider
-                      android:name="androidx.core.content.FileProvider"
-                      android:authorities="\${applicationId}.fileprovider"
-                      android:exported="false"
-                      android:grantUriPermissions="true">
-                      <meta-data
-                          android:name="android.support.FILE_PROVIDER_PATHS"
-                          android:resource="@xml/recharge_file_paths" />
-                  </provider>
-              '''
-              text = text.replace("</application>", provider + "\n    </application>")
-          manifest.write_text(text)
-          PY
 
       - name: Generate official Recharge-Express Android icons and splash
         run: |
