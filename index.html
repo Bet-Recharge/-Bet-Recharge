@@ -2438,28 +2438,13 @@ async function adminLoadDashboard(){
    {key:"phone_verified",label:"Téléphone validé",render:v=>v?'<span class="admin-client-verified">✓ Vérifié</span>':'<span class="admin-client-unverified">À vérifier</span>',raw:true},
    {key:"created_at",label:"Date d’inscription",render:v=>adminFormatDate(v)}
   ],"Aucun client inscrit pour le moment.");
-  const clientByXbetId=new Map(rows(clients).map(client=>[String(client.xbet_id||""),client]));
-  const paymentByReference=new Map(payments.map(payment=>[String(payment.reference||""),payment]));
-  const unifiedOperations=[
-   ...rows(deposits).map(deposit=>{
-    const payment=paymentByReference.get(String(deposit.payment_reference||""));
-    const client=clientByXbetId.get(String(deposit.player_id||""));
-    return {reference:deposit.payment_reference,created_at:deposit.created_at,operation:"Dépôt",client_name:client?.full_name||"—",player_id:deposit.player_id,amount:deposit.confirmed_amount_fcfa??deposit.amount_fcfa,country:"Bénin",phone:payment?.phone||client?.whatsapp_phone||"—",feexpay_status:payment?.status||"—",operation_status:deposit.status};
-   }),
-   ...rows(withdrawals).map(withdrawal=>{
-    const client=clientByXbetId.get(String(withdrawal.player_id||""));
-    return {reference:withdrawal.reference,created_at:withdrawal.created_at,operation:"Retrait",client_name:withdrawal.customer_name||client?.full_name||"—",player_id:withdrawal.player_id,amount:withdrawal.requested_amount_fcfa,country:"Bénin",phone:withdrawal.phone||client?.whatsapp_phone||"—",feexpay_status:"—",operation_status:withdrawal.status};
-   })
-  ].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-  adminRenderTable("adminOperationTable",unifiedOperations,[
-   {key:"reference",label:"Référence / Date",render:(v,r)=>adminEscape(v||"—")+"<br><small>"+adminEscape(adminFormatDate(r.created_at))+"</small>",raw:true},
-   {key:"operation",label:"Opération"},
-   {key:"client_name",label:"Client / ID 1XBET",render:(v,r)=>adminEscape(v)+"<br><small>"+adminEscape(r.player_id||"—")+"</small>",raw:true},
-   {key:"amount",label:"Montant",render:v=>adminFormatAmount(v)},
-   {key:"country",label:"Pays"},
-   {key:"phone",label:"Téléphone"},
-   {key:"feexpay_status",label:"Statut FeexPay",render:v=>v==="—"?"—":adminStatus(v),raw:true},
-   {key:"operation_status",label:"Statut Dépôt/Retrait",render:v=>adminStatus(v),raw:true}
+  adminRenderTable("adminOperationTable",rows(operations),[
+   {key:"operation_type",label:"Type"},
+   {key:"amount",label:"Montant",render:(v,r)=>adminFormatAmount(v,r.currency)},
+   {key:"payment_method",label:"Moyen de paiement"},
+   {key:"reference",label:"Référence"},
+   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
+   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
   ],"Aucune opération enregistrée.");
   const depositPhoneByReference=new Map(payments.map(payment=>[payment.reference,payment.phone]));
   const depositsWithPhone=rows(deposits).map(deposit=>({...deposit,phone:depositPhoneByReference.get(deposit.payment_reference)||"—"}));
