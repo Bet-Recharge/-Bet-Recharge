@@ -2024,42 +2024,6 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 
 </style>
 
-<style id="bet-pay-deposit-withdraw-blink-contours">
-/* Version 1 : contour lumineux doux et élégant autour de Dépôt et Retrait. */
-#homePage .actions .action.deposit,
-#homePage .actions .action.withdraw{
-  position:relative!important;
-  isolation:isolate;
-}
-#homePage .actions .action.deposit::after,
-#homePage .actions .action.withdraw::after{
-  content:"";
-  position:absolute;
-  inset:-4px;
-  border:2px solid currentColor;
-  border-radius:22px;
-  pointer-events:none;
-  opacity:.45;
-  animation:betPayActionContourSoft 2s ease-in-out infinite;
-}
-#homePage .actions .action.deposit::after{
-  color:#20d86a;
-  box-shadow:0 0 5px 1px rgba(32,216,106,.38);
-}
-#homePage .actions .action.withdraw::after{
-  color:#ff5555;
-  box-shadow:0 0 5px 1px rgba(255,85,85,.38);
-}
-@keyframes betPayActionContourSoft{
-  0%,100%{opacity:.28;filter:brightness(.9)}
-  50%{opacity:.9;filter:brightness(1.15)}
-}
-@media(prefers-reduced-motion:reduce){
-  #homePage .actions .action.deposit::after,
-  #homePage .actions .action.withdraw::after{animation:none;opacity:.65}
-}
-</style>
-
 </head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
