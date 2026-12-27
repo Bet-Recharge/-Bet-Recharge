@@ -2206,10 +2206,10 @@ async function clientLogout(){const {error}=await CLIENT_SUPABASE.auth.signOut()
 CLIENT_SUPABASE.auth.onAuthStateChange((event,session)=>{clientAuthReady(session||null);if(event==='PASSWORD_RECOVERY'){setTimeout(showClientPasswordRecovery,0);}});
 
 function showAdminAuthenticated(user){
- const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL;
- document.getElementById("adminLoginForm").classList.toggle("hidden",allowed);
+ const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()&&user?.app_metadata?.role==="admin";
+ document.getElementById("adminLoginForm").classList.add("hidden");
  document.getElementById("adminAuthenticated").classList.toggle("hidden",!allowed);
- document.getElementById("adminPreviewNote").classList.toggle("hidden",allowed);
+ document.getElementById("adminPreviewNote").classList.add("hidden");
  document.querySelector("#adminLogin .admin-login-card").classList.toggle("admin-dashboard-mode",allowed);
  if(allowed){
   document.getElementById("adminLoginError").classList.remove("show");
@@ -3133,6 +3133,8 @@ async function adminSignOut(){
  document.getElementById("adminLoginForm").reset();
  document.getElementById("adminEmail").value="";
  showAdminAuthenticated(null);
+ showClientAuthMode("login");
+ openPanel("clientAuth");
 }
 
 
