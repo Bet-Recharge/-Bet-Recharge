@@ -1959,29 +1959,60 @@ header .head-icon.theme-toggle:active{
 }
 
 
-/* Titre BET-PAY : effet Pulse (motif 4), sans toucher aux boutons Menu et Œil. */
+/* Titre BET-PAY : véritable effet Comète en orbite, inspiré du GIF fourni.
+   Le texte reste net ; seule la traînée cyan tourne autour du titre. */
 header .brand{
   position:relative!important;
   display:inline-block!important;
+  isolation:isolate;
+  z-index:0;
   font-size:clamp(30px,5.2vw,36px)!important;
   line-height:1.1!important;
-  transform-origin:center;
-  animation:betPayPulse 2.4s ease-in-out infinite!important;
+  white-space:nowrap!important;
+  animation:none!important;
+  filter:none!important;
+  text-shadow:none!important;
 }
-@keyframes betPayPulse{
-  0%,100%{
-    transform:scale(1);
-    filter:drop-shadow(0 0 1px rgba(54,201,245,.08));
-    text-shadow:0 0 0 rgba(54,201,245,0);
-  }
-  50%{
-    transform:scale(1.045);
-    filter:drop-shadow(0 0 5px rgba(54,201,245,.5)) drop-shadow(0 0 12px rgba(54,201,245,.25));
-    text-shadow:0 0 8px rgba(54,201,245,.28);
-  }
+header .brand::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-13px -18px;
+  border:2px solid transparent;
+  border-radius:50%;
+  background:
+    linear-gradient(transparent,transparent) padding-box,
+    conic-gradient(from 205deg,
+      transparent 0deg,
+      rgba(0,190,255,.12) 35deg,
+      #00cfff 78deg,
+      rgba(0,190,255,.32) 112deg,
+      transparent 155deg,
+      transparent 360deg) border-box;
+  transform:rotate(-7deg);
+  animation:betPayOrbit 3.6s linear infinite;
+  filter:drop-shadow(0 0 4px rgba(0,207,255,.72));
 }
+header .brand::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  width:8px;
+  height:8px;
+  left:50%;
+  top:50%;
+  border-radius:50%;
+  background:#eaffff;
+  box-shadow:0 0 5px 3px #00d9ff,0 0 13px 6px rgba(0,190,255,.8);
+  offset-path:ellipse(58% 78% at 50% 50%);
+  offset-rotate:0deg;
+  animation:betPayComet 3.6s linear infinite;
+  pointer-events:none;
+}
+@keyframes betPayOrbit{to{transform:rotate(353deg)}}
+@keyframes betPayComet{to{offset-distance:100%}}
 @media(prefers-reduced-motion:reduce){
-  header .brand{animation:none!important;filter:none!important;transform:none!important}
+  header .brand::before,header .brand::after{animation:none!important}
 }
 
 /* Identité BET-PAY — logo RE conservé sans aucune modification */
