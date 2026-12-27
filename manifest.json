@@ -1,7 +1,7 @@
 {
-  "name": "BET-RECHARGE",
-  "short_name": "BET-RECHARGE",
-  "description": "Dépôt et retrait Mobile Money BET-RECHARGE",
+  "name": "BET-PAY",
+  "short_name": "BET-PAY",
+  "description": "BET-PAY — dépôt et retrait instantané",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
