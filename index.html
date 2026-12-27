@@ -1858,6 +1858,8 @@ body.theme-night .admin-client-unverified{background:#59451b;color:#ffdf8a}
 .admin-page-brand span{display:block;color:#718096;font-size:13px;margin-top:4px}
 .admin-page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}
 .admin-page-toolbar-left{display:flex;align-items:center;gap:8px;color:#102a53;font-weight:800;font-size:13px}
+.admin-page-toolbar-left .admin-client-access{background:#eaf2fb!important;color:#102a53!important;border:1px solid #d5e1f0!important;border-radius:12px!important;padding:12px 14px!important;font-size:12px;font-weight:800}
+.admin-dashboard-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}
 .admin-page-toolbar-left .admin-mobile-menu-button{display:flex!important;width:auto;min-width:48px;height:46px;margin:0;padding:0 12px!important;background:#102a53!important;color:#fff!important;border:0!important;border-radius:13px!important}
 .admin-page-toolbar-left .admin-mobile-menu-button svg{stroke:#fff!important}
 .admin-page-toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
@@ -2087,13 +2089,12 @@ body.theme-night .theme-toggle{background:#263b59;color:#fff}
 </form>
 <div id="adminAuthenticated" class="hidden" style="text-align:left">
   <div class="admin-page-brand"><img src="/assets/recharge-express-official-logo.webp" alt="Logo officiel Recharge-Express"><div><strong>RECHARGE-EXPRESS</strong><span>Espace administrateur</span></div></div>
-  <div class="admin-page-toolbar"><div class="admin-page-toolbar-left" aria-hidden="true"></div><div class="admin-page-toolbar-actions"><button type="button" class="admin-client-access" onclick="adminOpenClientArea()">Espace client</button><button type="button" class="admin-topbar-logout" onclick="adminSignOut()">Déconnexion</button></div></div>
+  <div class="admin-page-toolbar"><div class="admin-page-toolbar-left"><button type="button" class="admin-client-access" onclick="adminOpenClientArea()">Espace client</button></div><div class="admin-page-toolbar-actions"><button type="button" class="admin-topbar-logout" onclick="adminSignOut()">Déconnexion</button></div></div>
   <div class="admin-page-divider"></div><div class="admin-dashboard-heading">
   <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de Recharge - Express</p></div>
-  <div class="admin-dashboard-actions"><button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button></div>
  </div>
  <div id="adminDashboardError" class="notice" role="alert"></div>
- <button type="button" class="head-icon menu-trigger admin-mobile-menu-button" aria-label="Ouvrir le menu administrateur" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <div class="admin-dashboard-controls"><button type="button" class="head-icon menu-trigger admin-mobile-menu-button" aria-label="Ouvrir le menu administrateur" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button></div>
  <div id="adminMenuOverlay" class="admin-menu-overlay" onclick="adminToggleMenu(false)"></div>
  <div class="admin-workspace">
   <aside id="adminSidebar" class="admin-sidebar" aria-label="Menu administrateur">
