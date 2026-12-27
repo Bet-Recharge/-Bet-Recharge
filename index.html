@@ -2023,6 +2023,43 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 .bottom{background:#102A53!important;border-top-color:#36C9F5!important}
 
 </style>
+
+<style id="bet-pay-deposit-withdraw-blink-contours">
+/* Contours clignotants bien visibles uniquement autour des boutons Dépôt et Retrait. */
+#homePage .actions .action.deposit,
+#homePage .actions .action.withdraw{
+  position:relative!important;
+  isolation:isolate;
+}
+#homePage .actions .action.deposit::after,
+#homePage .actions .action.withdraw::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:3px solid currentColor;
+  border-radius:23px;
+  pointer-events:none;
+  opacity:1;
+  animation:betPayActionContourBlink .9s steps(2,end) infinite;
+}
+#homePage .actions .action.deposit::after{
+  color:#19e66b;
+  box-shadow:0 0 9px 2px rgba(25,230,107,.85),inset 0 0 5px rgba(25,230,107,.35);
+}
+#homePage .actions .action.withdraw::after{
+  color:#ff3434;
+  box-shadow:0 0 9px 2px rgba(255,52,52,.9),inset 0 0 5px rgba(255,52,52,.35);
+}
+@keyframes betPayActionContourBlink{
+  0%,100%{opacity:.22}
+  50%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  #homePage .actions .action.deposit::after,
+  #homePage .actions .action.withdraw::after{animation:none;opacity:1}
+}
+</style>
+
 </head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
