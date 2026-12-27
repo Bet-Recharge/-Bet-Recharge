@@ -1958,6 +1958,22 @@ header .head-icon.theme-toggle:active{
   background:#edf3fa!important;
 }
 
+
+/* Titre BET-PAY de l'accueil : plus grand, avec une animation lumineuse discrète. */
+header .brand{
+  font-size:clamp(30px,5.2vw,36px)!important;
+  line-height:1.1!important;
+  text-shadow:0 0 0 rgba(54,201,245,0);
+  animation:betPayTitleGlow 3s ease-in-out infinite;
+}
+@keyframes betPayTitleGlow{
+  0%,100%{text-shadow:0 0 2px rgba(54,201,245,.08),0 0 0 rgba(54,201,245,0)}
+  50%{text-shadow:0 0 7px rgba(54,201,245,.32),0 0 13px rgba(54,201,245,.16)}
+}
+@media(prefers-reduced-motion:reduce){
+  header .brand{animation:none!important}
+}
+
 /* Identité BET-PAY — logo RE conservé sans aucune modification */
 :root{--blue:#102A53;--accent:#36C9F5;--ink:#111827}
 header{background:#102A53!important;border-bottom:3px solid #36C9F5!important}
