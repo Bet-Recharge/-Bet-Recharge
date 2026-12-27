@@ -2299,8 +2299,17 @@ function adminFormatAmount(value,currency){
  return Number.isFinite(n)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n)+" "+(currency||"FCFA"):"—";
 }
 function adminStatus(value){
- const s=String(value||"inconnu").toLowerCase();
- return '<span class="admin-status '+adminEscape(s)+'">'+adminEscape(String(value||"Inconnu").replace(/_/g," "))+'</span>';
+ const raw=String(value??"").trim();
+ const s=raw.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[ _-]+/g," ");
+ const labels={
+  "success":"Validé","successful":"Validé","succeeded":"Validé","confirmed":"Confirmé","confirme":"Confirmé","approved":"Approuvé","paid":"Payé","completed":"Terminé","complete":"Terminé","validated":"Validé","xbet validated":"Validé par 1XBET","momo paid":"Paiement Mobile Money effectué",
+  "pending":"En attente","processing":"En cours de traitement","in progress":"En cours de traitement","queued":"En attente de traitement","waiting":"En attente","review":"En vérification","verification required":"Vérification requise","unknown":"À vérifier","inconnu":"À vérifier","unverified":"Non vérifié",
+  "failed":"Échoué","failure":"Échec","error":"Erreur","rejected":"Rejeté","reject":"Rejeté","refused":"Refusé","declined":"Refusé","denied":"Refusé","cancelled":"Annulé","canceled":"Annulé","expired":"Expiré","timeout":"Délai dépassé","not paid":"Non payé","unpaid":"Non payé","refunded":"Remboursé","cancel":"Annulé",
+  "sent to cashdesk":"Envoyé vers la caisse","cashdesk sent":"Envoyé vers la caisse","awaiting payment":"En attente de paiement","payment pending":"Paiement en attente","credit pending":"Crédit en attente","credit failed":"Échec du crédit","credited":"Crédité"
+ };
+ const label=raw?(labels[s]||"À vérifier"):"À vérifier";
+ const css=s.replace(/[^a-z0-9 _-]/g,"").replace(/ /g,"-")||"inconnu";
+ return '<span class="admin-status '+adminEscape(css)+'">'+adminEscape(label)+'</span>';
 }
 function adminRenderTable(targetId,rows,columns,emptyMessage){
  const target=document.getElementById(targetId);
@@ -2480,7 +2489,7 @@ async function adminLoadDashboard(){
    {key:"phone",label:"Téléphone"},
    {key:"network",label:"Réseau"},
    {key:"status",label:"Paiement",render:v=>adminStatus(v),raw:true},
-   {key:"credit_status",label:"Crédit XBET"},
+   {key:"credit_status",label:"Crédit XBET",render:v=>adminStatus(v),raw:true},
    {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
   ],"Aucun paiement enregistré.");
   const recent=[];
