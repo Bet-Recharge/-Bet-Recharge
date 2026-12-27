@@ -1959,60 +1959,42 @@ header .head-icon.theme-toggle:active{
 }
 
 
-/* Titre BET-PAY : véritable effet Comète en orbite, inspiré du GIF fourni.
-   Le texte reste net ; seule la traînée cyan tourne autour du titre. */
+/* Titre BET-PAY : effet Comète (motif 1), sans toucher aux boutons Menu et Œil. */
 header .brand{
   position:relative!important;
   display:inline-block!important;
-  isolation:isolate;
-  z-index:0;
   font-size:clamp(30px,5.2vw,36px)!important;
   line-height:1.1!important;
-  white-space:nowrap!important;
-  animation:none!important;
-  filter:none!important;
   text-shadow:none!important;
-}
-header .brand::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:-5px -9px;
-  border:2px solid transparent;
-  border-radius:50%;
-  background:
-    linear-gradient(transparent,transparent) padding-box,
-    conic-gradient(from 205deg,
-      transparent 0deg,
-      rgba(0,190,255,.12) 35deg,
-      #00cfff 78deg,
-      rgba(0,190,255,.32) 112deg,
-      transparent 155deg,
-      transparent 360deg) border-box;
-  transform:rotate(-7deg);
-  animation:betPayOrbit 3.6s linear infinite;
-  filter:drop-shadow(0 0 4px rgba(0,207,255,.72));
+  animation:none!important;
+  isolation:isolate;
 }
 header .brand::after{
   content:"";
   position:absolute;
-  z-index:1;
-  width:8px;
-  height:8px;
-  left:50%;
+  z-index:2;
+  left:0;
   top:50%;
+  width:17px;
+  height:17px;
   border-radius:50%;
-  background:#eaffff;
-  box-shadow:0 0 5px 3px #00d9ff,0 0 13px 6px rgba(0,190,255,.8);
-  offset-path:ellipse(52% 66% at 50% 50%);
-  offset-rotate:0deg;
-  animation:betPayComet 3.6s linear infinite;
   pointer-events:none;
+  background:radial-gradient(circle,#fff 0 12%,#bff7ff 22%,#36c9f5 48%,rgba(54,201,245,0) 74%);
+  filter:drop-shadow(0 0 5px #36c9f5) drop-shadow(0 0 11px #079fc9);
+  transform:translate(-50%,-50%);
+  animation:betPayComet 4s linear infinite;
 }
-@keyframes betPayOrbit{to{transform:rotate(353deg)}}
-@keyframes betPayComet{to{offset-distance:100%}}
+@keyframes betPayComet{
+  0%{left:-5%;top:55%;opacity:0;transform:translate(-50%,-50%) scale(.65)}
+  8%{opacity:1}
+  25%{left:50%;top:-35%;transform:translate(-50%,-50%) scale(1)}
+  50%{left:105%;top:55%;transform:translate(-50%,-50%) scale(1.15)}
+  75%{left:50%;top:145%;transform:translate(-50%,-50%) scale(.9)}
+  92%{opacity:1}
+  100%{left:-5%;top:55%;opacity:0;transform:translate(-50%,-50%) scale(.65)}
+}
 @media(prefers-reduced-motion:reduce){
-  header .brand::before,header .brand::after{animation:none!important}
+  header .brand::after{animation:none!important;display:none!important}
 }
 
 /* Identité BET-PAY — logo RE conservé sans aucune modification */
