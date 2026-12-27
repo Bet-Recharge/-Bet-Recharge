@@ -1959,42 +1959,29 @@ header .head-icon.theme-toggle:active{
 }
 
 
-/* Titre BET-PAY : effet Comète (motif 1), sans toucher aux boutons Menu et Œil. */
+/* Titre BET-PAY : effet Pulse (motif 4), sans toucher aux boutons Menu et Œil. */
 header .brand{
   position:relative!important;
   display:inline-block!important;
   font-size:clamp(30px,5.2vw,36px)!important;
   line-height:1.1!important;
-  text-shadow:none!important;
-  animation:none!important;
-  isolation:isolate;
+  transform-origin:center;
+  animation:betPayPulse 2.4s ease-in-out infinite!important;
 }
-header .brand::after{
-  content:"";
-  position:absolute;
-  z-index:2;
-  left:0;
-  top:50%;
-  width:17px;
-  height:17px;
-  border-radius:50%;
-  pointer-events:none;
-  background:radial-gradient(circle,#fff 0 12%,#bff7ff 22%,#36c9f5 48%,rgba(54,201,245,0) 74%);
-  filter:drop-shadow(0 0 5px #36c9f5) drop-shadow(0 0 11px #079fc9);
-  transform:translate(-50%,-50%);
-  animation:betPayComet 4s linear infinite;
-}
-@keyframes betPayComet{
-  0%{left:-5%;top:55%;opacity:0;transform:translate(-50%,-50%) scale(.65)}
-  8%{opacity:1}
-  25%{left:50%;top:-35%;transform:translate(-50%,-50%) scale(1)}
-  50%{left:105%;top:55%;transform:translate(-50%,-50%) scale(1.15)}
-  75%{left:50%;top:145%;transform:translate(-50%,-50%) scale(.9)}
-  92%{opacity:1}
-  100%{left:-5%;top:55%;opacity:0;transform:translate(-50%,-50%) scale(.65)}
+@keyframes betPayPulse{
+  0%,100%{
+    transform:scale(1);
+    filter:drop-shadow(0 0 1px rgba(54,201,245,.08));
+    text-shadow:0 0 0 rgba(54,201,245,0);
+  }
+  50%{
+    transform:scale(1.045);
+    filter:drop-shadow(0 0 5px rgba(54,201,245,.5)) drop-shadow(0 0 12px rgba(54,201,245,.25));
+    text-shadow:0 0 8px rgba(54,201,245,.28);
+  }
 }
 @media(prefers-reduced-motion:reduce){
-  header .brand::after{animation:none!important;display:none!important}
+  header .brand{animation:none!important;filter:none!important;transform:none!important}
 }
 
 /* Identité BET-PAY — logo RE conservé sans aucune modification */
