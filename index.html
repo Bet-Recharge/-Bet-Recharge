@@ -2234,7 +2234,7 @@ async function clientLogin(e){
   if(!data.user?.email)throw new Error('Ce compte ne possède pas d’adresse e-mail de connexion.');
   if(data.user.app_metadata?.role==='admin'){await CLIENT_SUPABASE.auth.signOut();throw new Error('Compte administrateur non autorisé sur cet accès.');}
   clientAuthReady(data.session);clientAuthMessage('Connexion réussie.',false);
- }catch(err){clientAuthMessage(err.message||'Connexion impossible. Vérifiez votre e-mail et votre mot de passe.');}
+ }catch(err){const message=String(err?.message||'');clientAuthMessage(message==='Invalid login credentials'?'Adresse e-mail ou mot de passe incorrect.':'Connexion impossible. Vérifiez votre connexion et réessayez.');}
  finally{b.disabled=false;b.textContent='SE CONNECTER';}
 }
 let clientPasswordRecoveryActive=false;
