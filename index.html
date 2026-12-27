@@ -2565,6 +2565,7 @@ async function adminLoadDashboard(){
     return '<span>—</span>';
    },raw:true}
   ],"Aucune demande de retrait XBET.");
+  const withdrawalReferences=new Set(rows(withdrawals).map(r=>String(r.reference||"")));
   adminRenderTable("adminPaymentTable",payments,[
    {key:"payment_provider",label:"Fournisseur"},
    {key:"reference",label:"Référence"},
@@ -2572,7 +2573,7 @@ async function adminLoadDashboard(){
    {key:"amount_fcfa",label:"Montant",render:v=>adminFormatAmount(v)},
    {key:"phone",label:"Téléphone"},
    {key:"network",label:"Réseau"},
-   {key:"status",label:"Paiement",render:v=>adminStatus(v),raw:true},
+   {key:"status",label:"Paiement",render:(v,r)=>withdrawalReferences.has(String(r.reference||""))?"—":adminStatus(v),raw:true},
    {key:"credit_status",label:"Crédit XBET",render:v=>adminStatus(v),raw:true},
    {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
   ],"Aucun paiement enregistré.");
