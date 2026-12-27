@@ -12,7 +12,7 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/app-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/app-icon.svg">
-<title>BET-PAY</title>
+<title>Recharge-Express</title>
 <!-- Connexions anticipées vers les services utilisés par l'application -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://ajbjdzikgeeazhehmfde.supabase.co" crossorigin>
@@ -1327,7 +1327,7 @@ body.panel-open #withdraw.panel.active form{
 .withdraw-invalid-instruction{margin:0 0 22px;color:#102a53;font-size:16px;font-weight:600;line-height:1.45}
 .withdraw-invalid-close{width:100%;border:0;border-radius:16px;background:#e60012;color:#fff;padding:17px 16px;font-size:18px;font-weight:900;cursor:pointer}
 
-/* BET-PAY — retour tactile cohérent et interactions mobiles */
+/* Recharge-Express — retour tactile cohérent et interactions mobiles */
 html{-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
 button,[role="button"],a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:not(:disabled):active,[role="button"]:active,a:active{
@@ -2024,13 +2024,155 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 
 </style>
 
+
+<style id="recharge-express-complete-visual-refresh">
+:root{
+ --re-navy:#071b3b;--re-navy-2:#102a53;--re-cyan:#18bce8;--re-cyan-soft:#e8f8fd;
+ --re-paper:#f4f7fb;--re-ink:#10213d;--re-muted:#64748b;--re-line:#dbe5f0;
+ --re-green:#159447;--re-red:#e51b2b;
+}
+html,body{background:var(--re-paper)!important;color:var(--re-ink)!important}
+body{font-family:Inter,Arial,Helvetica,sans-serif!important}
+.app{max-width:1180px!important;background:var(--re-paper)!important;padding-bottom:92px!important;box-shadow:0 0 48px #0b21400b}
+header{
+ min-height:76px!important;height:auto!important;padding:12px clamp(16px,3vw,34px)!important;
+ background:linear-gradient(112deg,var(--re-navy),var(--re-navy-2))!important;
+ color:#fff!important;border-bottom:2px solid var(--re-cyan)!important;
+ box-shadow:0 8px 24px #071b3b22!important;
+}
+header .head-icon{width:46px!important;height:46px!important;border-radius:14px!important;background:#ffffff12!important;color:#fff!important;border:1px solid #ffffff24!important}
+header .brand{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+ color:#fff!important;font-size:clamp(19px,3vw,27px)!important;font-weight:900!important;
+ letter-spacing:-.6px!important;text-shadow:none!important;
+}
+header .brand em{font-style:normal!important;color:var(--re-cyan)!important}
+header .site-brand-logo{width:44px!important;height:44px!important;object-fit:contain!important;border-radius:11px!important}
+main{padding:clamp(16px,3vw,30px)!important}
+#homePage>.balance{padding:clamp(18px,3vw,34px)!important;background:
+ radial-gradient(circle at 78% 35%,#0b5b9b 0,#102a53 34%,#071b3b 78%)!important;
+ border:1px solid #1a5b8a!important;border-radius:24px!important;
+ box-shadow:0 18px 38px #071b3b22!important;overflow:hidden!important;position:relative!important;
+}
+#homePage>.balance:after{
+ content:"";position:absolute;right:-85px;top:-125px;width:390px;height:390px;border:1px solid #19c5f455;
+ border-radius:50%;box-shadow:0 0 0 26px #19c5f414,0 0 0 58px #19c5f40b;pointer-events:none
+}
+#homePage .address-card{
+ position:relative!important;z-index:1!important;background:transparent!important;border:0!important;
+ border-radius:0!important;padding:0!important;box-shadow:none!important;margin:0!important;color:#fff!important;
+}
+#homePage .address-card .label{
+ color:#fff!important;font-size:clamp(25px,5vw,42px)!important;font-weight:950!important;
+ letter-spacing:-1.2px!important;text-align:left!important;line-height:1.08!important;margin:0 0 15px!important;
+}
+#homePage .address-divider{height:2px!important;background:linear-gradient(90deg,var(--re-cyan),transparent)!important;margin:0 0 18px!important}
+#homePage .address-title{display:inline-flex!important;background:#ffffff12!important;color:#8ceaff!important;
+ border:1px solid #27c8f45c!important;border-radius:10px!important;padding:8px 12px!important;font-weight:850!important}
+#homePage .address-info-grid{display:flex!important;align-items:center!important;gap:18px!important;flex-wrap:wrap!important}
+#homePage .address-info-item{color:#fff!important}
+#homePage .address-icon{color:var(--re-cyan)!important}
+#homePage .address-detail span,#homePage .address-detail b{color:#fff!important}
+#homePage .address-info-separator{background:#ffffff44!important}
+#homePage .actions{gap:16px!important;margin:20px 0!important}
+#homePage .action{min-height:76px!important;height:auto!important;flex-direction:row!important;justify-content:center!important;
+ gap:12px!important;border-radius:16px!important;box-shadow:0 9px 22px #0b214022!important;padding:15px!important}
+#homePage .action .symbol{width:40px;height:40px;display:grid!important;place-items:center;background:#ffffff20;border-radius:50%;font-size:28px!important;margin:0!important}
+#homePage .action-label{font-size:clamp(18px,2.5vw,23px)!important;font-weight:900!important}
+#homePage .action-subtitle{display:none!important}
+#homePage .deposit{background:linear-gradient(135deg,#13a64c,#087b39)!important}
+#homePage .withdraw{background:linear-gradient(135deg,#f02035,#c90d25)!important}
+#homePage .available-operators,#homePage .how-operation{background:#fff!important;border:1px solid var(--re-line)!important;border-radius:18px!important;padding:20px!important;box-shadow:0 7px 22px #102a530a!important}
+#homePage .available-operators h2,#homePage .section-title{color:var(--re-navy-2)!important}
+#homePage .operators-country-note{color:var(--re-muted)!important}
+.panel{background:#fff!important;border:1px solid var(--re-line)!important;border-radius:22px!important;box-shadow:0 12px 30px #102a530d!important}
+.panel h2,.panel-head h2{color:var(--re-navy-2)!important;font-weight:900!important}
+.panel-head{border-bottom:1px solid var(--re-line)!important;padding-bottom:15px!important}
+.back-button{background:#e4f4fb!important;color:var(--re-navy-2)!important;border:1px solid #b8e7f5!important;border-radius:10px!important}
+#deposit.panel{background:#f0faf3!important;border:1px solid #c5e9d0!important}
+#withdraw.panel{background:#fff3f3!important;border:1px solid #f2c9cd!important}
+#deposit .panel-head h2{color:#138344!important}
+#withdraw .panel-head h2{color:#cf1e31!important}
+.field label{color:var(--re-navy-2)!important;font-weight:800!important}
+.field input,.field select,input,select{
+ border:1px solid #cbd8e7!important;border-radius:11px!important;background:#fff!important;color:#111827!important;
+ box-shadow:0 1px 2px #102a5308!important;
+}
+.field input:focus,.field select:focus,input:focus,select:focus{outline:3px solid #18bce82b!important;border-color:#18bce8!important}
+.field input::placeholder,.field select::placeholder{color:#9aa8b9!important;opacity:1!important}
+#deposit .primary{background:linear-gradient(90deg,#159447,#0c7b3b)!important}
+#withdraw .primary{background:linear-gradient(90deg,#e51b2b,#bd1023)!important}
+.primary{border-radius:12px!important;box-shadow:0 6px 15px #102a5318!important}
+.network{border-radius:12px!important}
+#history .history-title-banner{background:linear-gradient(110deg,var(--re-navy),var(--re-navy-2))!important;border:0!important;border-bottom:3px solid var(--re-cyan)!important;border-radius:16px!important;color:#fff!important}
+#history .history-title-banner h2{color:#fff!important}
+#history .history-lock-card,#history .client-transaction-card{border:1px solid var(--re-line)!important;border-radius:16px!important;box-shadow:0 7px 22px #102a530b!important}
+#history .history-bank-reference{background:#f4f7fb!important}
+#history .history-copy-reference{border-color:#cbd8e7!important;color:var(--re-navy-2)!important}
+.client-auth-card,.client-profile-card,.admin-login-card{
+ border:1px solid var(--re-line)!important;border-radius:22px!important;box-shadow:0 14px 34px #102a5314!important;
+}
+.client-auth-card h2,.client-profile-card h2{color:var(--re-navy-2)!important}
+.client-auth-card .primary,.admin-login-card .primary{background:linear-gradient(100deg,var(--re-navy-2),#07568c)!important}
+.admin-login-card{background:#fff!important}
+.admin-login-card .admin-shield{background:var(--re-cyan-soft)!important;color:var(--re-navy-2)!important}
+.admin-brand{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;color:var(--re-navy-2)!important}
+.admin-brand em{font-style:normal!important;color:#079fc9!important}
+.admin-brand .site-brand-logo{width:42px;height:42px;object-fit:contain}
+#adminLogin .admin-login-card{border-top:4px solid var(--re-cyan)!important}
+#adminLogin .primary{background:var(--re-navy-2)!important}
+.admin-page-brand img{width:42px!important;height:42px!important;object-fit:contain!important;border-radius:10px!important}
+.admin-page-brand strong{color:var(--re-navy-2)!important}
+.admin-page-brand em{color:#079fc9!important}
+.admin-page-toolbar,.admin-sidebar,.admin-page-nav{background:var(--re-navy)!important}
+.admin-page-toolbar{border-bottom:2px solid var(--re-cyan)!important}
+.admin-stat,.admin-dashboard-card,.admin-table-wrap{border-radius:15px!important;border-color:var(--re-line)!important;box-shadow:0 5px 18px #102a530a!important}
+.admin-page button.primary,.admin-page .primary{background:var(--re-navy-2)!important}
+.bottom{
+ width:min(1180px,100%)!important;height:76px!important;min-height:76px!important;
+ background:var(--re-navy)!important;border-top:2px solid var(--re-cyan)!important;
+ box-shadow:0 -8px 24px #071b3b18!important;
+}
+.bottom button,.bottom button.active{color:#dbeafe!important}
+.bottom button.active{color:var(--re-cyan)!important}
+.bottom .bottom-icon{font-size:25px!important}
+.bottom .bottom-label{font-size:11px!important;font-weight:800!important}
+.main-menu{background:#fff!important}
+.menu-heading{color:var(--re-navy-2)!important;border-bottom-color:var(--re-line)!important}
+.menu-heading strong span{color:#079fc9!important}
+.menu-items>button{color:var(--re-navy-2)!important;border-radius:11px!important}
+.menu-items>button:hover,.menu-items>button:active{background:var(--re-cyan-soft)!important}
+.menu-icon{color:#079fc9!important}
+@media(min-width:800px){
+ #homePage>.balance{min-height:270px!important;display:flex!important;align-items:center!important}
+ #homePage .address-card{max-width:68%!important}
+ #homePage .actions{max-width:720px!important;margin-left:auto!important;margin-right:auto!important}
+}
+@media(max-width:600px){
+ .app{padding-bottom:84px!important}
+ header{min-height:66px!important;padding:9px 13px!important}
+ header .brand{font-size:18px!important;gap:7px!important}
+ header .site-brand-logo{width:35px!important;height:35px!important}
+ header .head-icon{width:40px!important;height:40px!important}
+ #homePage>.balance{padding:20px 17px!important;border-radius:19px!important}
+ #homePage .address-info-grid{gap:10px!important}
+ #homePage .address-info-separator{display:none!important}
+ #homePage .actions{gap:10px!important}
+ #homePage .action{min-height:68px!important;gap:7px!important;padding:10px 7px!important}
+ #homePage .action .symbol{width:32px;height:32px;font-size:22px!important}
+ #homePage .action-label{font-size:17px!important}
+ .panel{border-radius:18px!important}
+ .bottom{height:68px!important;min-height:68px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
 <!-- app-ready est ajouté après la restauration de la page demandée. -->
 
 <div class="app" id="appView">
-<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">BET-<span>PAY</span></div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeToggleIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
+<header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><img class="site-brand-logo" src="/assets/recharge-express-official-logo.webp" alt="Logo Recharge-Express"><span>Recharge-<em>Express</em></span></div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeToggleIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
 <main id="homePage">
 <button type="button" id="adminReturnButton" class="admin-return-button hidden" onclick="adminReturnToDashboard()">← Retour au tableau de bord administrateur</button>
 <section class="balance">
@@ -2112,7 +2254,7 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 <section id="history" class="panel menu-page"><div class="history-title-banner"><span class="history-title-icon">◷</span><h2>Historique de transactions</h2></div><div class="history-id-banner">Vos opérations personnelles · ID-1XBET : <strong id="historyRequestedId">—</strong></div><div class="history-filter-tabs" role="group" aria-label="Filtrer les transactions"><button type="button" class="history-filter active" data-filter="all" aria-pressed="true" onclick="filterClientHistory('all')"><span>↓</span> Tous</button><button type="button" class="history-filter" data-filter="deposit" aria-pressed="false" onclick="filterClientHistory('deposit')"><span class="filter-deposit">↓</span> Dépôts</button><button type="button" class="history-filter" data-filter="withdraw" aria-pressed="false" onclick="filterClientHistory('withdraw')"><span class="filter-withdraw">↑</span> Retraits</button></div><div id="historyResultsMessage" class="history-empty-state"><div class="history-empty-icon">🗂️</div><strong>Chargement de votre historique…</strong><p>Vos dépôts et retraits s'afficheront ici.</p></div><div id="clientTransactionList" class="client-transaction-list" aria-live="polite"></div><div id="historyTotals" class="history-totals hidden"></div></section>
 
 <section id="support" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>Service client</h2></div><p>Besoin d'aide concernant un dépôt ou un retrait ?</p><div class="notice show">Les coordonnées et le canal de contact du service client seront ajoutés ici.</div></section>
-<section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>BET-PAY</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
+<section id="about" class="panel menu-page"><div class="panel-head"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><h2>À propos</h2></div><p><strong>Recharge-Express</strong></p><p>Plateforme de présentation dédiée aux demandes de dépôt et de retrait.</p><div class="notice show">Cette version est une maquette : aucun paiement ni transfert réel n'est effectué pour le moment.</div></section>
 
 <section id="deposit" class="panel"><div class="panel-head operation-panel-head"><h2>EFFECTUER UN DÉPÔT</h2><div class="operation-panel-actions"><button type="button" class="back-button" onclick="closePanel()">← Retour</button><button type="button" class="support-shortcut" onclick="openSupportWhatsApp()" aria-label="Contacter le service client" title="Contacter le service client"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="11" width="4" height="8" rx="2"/><rect x="17" y="11" width="4" height="8" rx="2"/><path d="M17 19a5 5 0 0 1-5 3h-1"/></svg></button></div></div><form onsubmit="submitDeposit(event)">
 <div class="field"><label>ID-1XBET</label><input id="depositXbetId" inputmode="numeric" pattern="[0-9]{1,20}" placeholder="Ex : 123456789" required></div>
@@ -2162,7 +2304,7 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 <path d="M10.3 10.4V8.9a1.7 1.7 0 0 1 3.4 0v1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
 </svg>
 </div>
-<div class="admin-brand">BET-<span>PAY</span></div>
+<div class="admin-brand"><img class="site-brand-logo" src="/assets/recharge-express-official-logo.webp" alt="Logo Recharge-Express"><span>Recharge-<em>Express</em></span></div>
 <h2>Se connecter</h2>
 <div class="admin-subtitle">Accès réservé à l'administration</div>
 <form id="adminLoginForm" class="hidden" onsubmit="adminLoginPreview(event)">
@@ -2172,7 +2314,7 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 <div id="adminLoginError" class="notice" role="alert"></div>
 </form>
 <div id="adminAuthenticated" class="hidden" style="text-align:left">
-  <div class="admin-page-brand"><img src="/assets/bp-logo-site.webp?v=20261227-2" alt="Logo BP"><div><strong>BET-<em>PAY</em></strong><span>Espace administrateur</span></div></div>
+  <div class="admin-page-brand"><img src="/assets/recharge-express-official-logo.webp" alt="Logo Recharge-Express"><div><strong>Recharge-<em>Express</em></strong><span>Espace administrateur</span></div></div>
   <div class="admin-page-toolbar"><div class="admin-page-toolbar-left"><button type="button" class="admin-client-access" onclick="adminOpenClientArea()">Espace client</button></div><div class="admin-page-toolbar-actions"><button type="button" class="admin-topbar-logout" onclick="adminSignOut()">Déconnexion</button></div></div>
   <div class="admin-page-divider"></div><div class="admin-dashboard-heading">
   <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de BET-PAY</p></div>
@@ -2235,7 +2377,7 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 <nav class="bottom"><button class="active" onclick="navHome(this)" aria-label="Accueil"><span class="bottom-icon">⌂</span><span class="bottom-label">Accueil</span></button><button onclick="navHistory(this)" aria-label="Historique" title="Historique"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span class="bottom-label">Historique</span></button><button onclick="openSupportWhatsApp()" aria-label="Service support" title="Service support"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M3 13v4a2 2 0 0 0 2 2h2v-7H5a2 2 0 0 0-2 2Zm18 0v4a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2Z"/><path d="M16 19a4 4 0 0 1-4 2h-1"/></svg><span class="bottom-label">Support</span></button><button class="account-status-offline" onclick="openClientProfile()" aria-label="Mon compte" title="Mon compte"><span class="account-status-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span class="bottom-label">Mon compte</span></button></nav>
 <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
 <aside id="mainMenu" class="main-menu" aria-label="Menu principal">
- <div class="menu-heading"><strong>BET-<span>PAY</span></strong><button type="button" onclick="closeMenu()" aria-label="Fermer le menu">×</button></div>
+ <div class="menu-heading"><strong>Recharge-<span>Express</span></strong><button type="button" onclick="closeMenu()" aria-label="Fermer le menu">×</button></div>
  <div class="menu-items">
   <button onclick="navigateMenu('home')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg></span>Accueil</button>
   <button onclick="navigateMenu('deposit')"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg></span>Effectuer un dépôt</button>
