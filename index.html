@@ -1811,7 +1811,7 @@ body.operation-keyboard-open > nav.bottom{display:none!important}
 }
 .client-consents{display:flex;flex-direction:column;gap:14px;margin:18px 0 8px}.client-consent{display:flex!important;align-items:flex-start;gap:11px;font-size:14px!important;font-weight:500!important;line-height:1.45;color:var(--text-color,#20232b);cursor:pointer}.client-consent input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;flex:0 0 20px;width:20px!important;height:20px!important;min-height:20px!important;margin:1px 0 0!important;padding:0!important;accent-color:#1557c0;cursor:pointer}.client-consent a{color:#1557c0;text-decoration:none;font-weight:700}.client-consent a:focus-visible{outline:2px solid #1557c0;outline-offset:2px}body.theme-night .client-consent{color:#f3f6fb}
 .client-legal-modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;background:#10182899}.client-legal-modal.hidden{display:none!important}.client-legal-card{width:100%;max-width:440px;max-height:80vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;color:#20232b;box-shadow:0 15px 45px #0003}.client-legal-card h3{margin:0 0 12px;font-size:19px}.client-legal-card p{font-size:14px;line-height:1.6;margin:0}.client-legal-card .primary{margin-top:18px}
-/* Espace client BET-PAY */
+/* Espace client Recharge-Express */
 .client-auth-card{max-width:460px;margin:22px auto;padding:22px;background:var(--card-bg,#fff);border:1px solid var(--border-color,#dbe2ea);border-radius:18px;box-shadow:0 10px 30px rgba(10,30,60,.08)}
 .client-auth-brand{text-align:center;margin:0 auto 8px;display:flex;justify-content:center;align-items:center}.client-auth-brand img{display:block;width:100px;height:100px;object-fit:contain;border-radius:16px}.client-auth-card h2{text-align:center;margin:8px 0;color:var(--text-color,#172033)}.client-auth-intro{text-align:center;color:var(--muted-color,#718096);font-size:13px;margin:0 0 18px}.client-auth-tabs{display:flex;gap:8px;margin:0 0 18px}.client-auth-tabs button{flex:1;border:1px solid #173f78;border-radius:10px;padding:11px;background:transparent;color:var(--text-color,#172033);font-weight:800}.client-auth-tabs button.active{background:#173f78;color:white}.client-auth-card .field{margin-bottom:13px}.client-auth-message{display:none;margin:12px 0;padding:11px;border-radius:10px;font-size:13px;line-height:1.45;background:#fff3d6;color:#765000}.client-auth-message.show{display:block}.client-auth-secondary{width:100%;border:0;background:transparent;color:#17477f;font-weight:700;padding:12px}.client-auth-session{padding:12px;border-radius:10px;background:#e8f5ee;color:#176b39;font-size:13px;margin-bottom:12px}.client-auth-logout{width:100%;border:1px solid #b42318;background:transparent;color:#b42318;border-radius:10px;padding:11px;font-weight:800}
 body.theme-night .client-auth-card{background:#17253b;border-color:#34445c}body.theme-night .client-auth-card h2{color:#f3f6fb}body.theme-night .client-auth-intro{color:#bdc8d8}body.theme-night .client-auth-tabs button{color:#f3f6fb}body.theme-night .client-auth-tabs button.active{color:#fff}
@@ -1959,7 +1959,7 @@ header .head-icon.theme-toggle:active{
 }
 
 
-/* Titre BET-PAY : effet Comète (motif 1), sans toucher aux boutons Menu et Œil. */
+/* Titre Recharge-Express : effet Comète (motif 1), sans toucher aux boutons Menu et Œil. */
 header .brand{
   position:relative!important;
   display:inline-block!important;
@@ -1997,7 +1997,7 @@ header .brand::after{
   header .brand::after{animation:none!important;display:none!important}
 }
 
-/* Identité BET-PAY — logo RE conservé sans aucune modification */
+/* Identité Recharge-Express — logo RE conservé sans aucune modification */
 :root{--blue:#102A53;--accent:#36C9F5;--ink:#111827}
 header{background:#102A53!important;border-bottom:3px solid #36C9F5!important}
 header .head-icon{background:#173963!important;color:#fff!important}
@@ -2317,7 +2317,7 @@ main{padding:clamp(16px,3vw,30px)!important}
   <div class="admin-page-brand"><img src="/assets/recharge-express-official-logo.webp" alt="Logo Recharge-Express"><div><strong>Recharge-<em>Express</em></strong><span>Espace administrateur</span></div></div>
   <div class="admin-page-toolbar"><div class="admin-page-toolbar-left"><button type="button" class="admin-client-access" onclick="adminOpenClientArea()">Espace client</button></div><div class="admin-page-toolbar-actions"><button type="button" class="admin-topbar-logout" onclick="adminSignOut()">Déconnexion</button></div></div>
   <div class="admin-page-divider"></div><div class="admin-dashboard-heading">
-  <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de BET-PAY</p></div>
+  <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de Recharge-Express</p></div>
  </div>
  <div id="adminDashboardError" class="notice" role="alert"></div>
  <div class="admin-dashboard-controls"><button type="button" class="head-icon menu-trigger admin-mobile-menu-button" aria-label="Ouvrir le menu administrateur" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button></div>
@@ -2390,7 +2390,7 @@ main{padding:clamp(16px,3vw,30px)!important}
  </div>
 </aside>
 </div>
-<div class="install-welcome" id="installWelcome" role="dialog" aria-modal="true" aria-labelledby="installWelcomeTitle"><div class="install-welcome-card"><div class="install-welcome-icon" aria-hidden="true">📲</div><h2 id="installWelcomeTitle">Installer BET-PAY ?</h2><p>Ajoutez l’application du site sur votre téléphone pour y accéder facilement depuis votre écran d’accueil.</p><div class="install-welcome-actions"><button type="button" class="install-welcome-yes" onclick="acceptSiteInstall()">Installer</button><button type="button" class="install-welcome-later" onclick="dismissSiteInstall()">Plus tard</button></div></div></div>
+<div class="install-welcome" id="installWelcome" role="dialog" aria-modal="true" aria-labelledby="installWelcomeTitle"><div class="install-welcome-card"><div class="install-welcome-icon" aria-hidden="true">📲</div><h2 id="installWelcomeTitle">Installer Recharge-Express ?</h2><p>Ajoutez l’application du site sur votre téléphone pour y accéder facilement depuis votre écran d’accueil.</p><div class="install-welcome-actions"><button type="button" class="install-welcome-yes" onclick="acceptSiteInstall()">Installer</button><button type="button" class="install-welcome-later" onclick="dismissSiteInstall()">Plus tard</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
@@ -2430,7 +2430,7 @@ const CLIENT_SUPABASE = window.supabase?.createClient
 let clientSession=null,clientPendingPhone='',clientPendingName='',adminClientMode=false;
 function clientPhone(value){let d=String(value||'').replace(/\D/g,'');if(d.startsWith('229')&&d.length===13)d=d.slice(3);return /^01\d{8}$/.test(d)?'+229'+d:'';}
 function clientAuthMessage(message,isError=true){const el=document.getElementById('clientAuthMessage');el.textContent=message;el.style.background=isError?'#fff3d6':'#e8f5ee';el.style.color=isError?'#765000':'#176b39';el.classList.add('show');}
-function showClientLegal(type){const modal=document.getElementById('clientLegalModal'),title=document.getElementById('clientLegalTitle'),text=document.getElementById('clientLegalText');if(!modal||!title||!text)return;if(type==='terms'){title.textContent='Conditions générales';text.textContent='En créant un compte BET-PAY, vous confirmez que les informations fournies sont exactes et que vous êtes autorisé à utiliser le compte 1XBET indiqué. Vous êtes responsable de la confidentialité de vos identifiants. Les dépôts et retraits restent soumis aux contrôles de sécurité, aux conditions des opérateurs de paiement et aux règles applicables. BET-PAY peut suspendre une opération en cas d’anomalie ou de suspicion de fraude.';}else{title.textContent='Politique de confidentialité';text.textContent='Les informations saisies (nom, téléphone, ID-1XBET et adresse e-mail) sont utilisées pour créer et sécuriser votre compte, traiter vos demandes de dépôt et de retrait, vous contacter au sujet des opérations et prévenir les abus. Elles ne doivent être accessibles qu’aux personnes autorisées pour le fonctionnement du service. Vous pouvez contacter le support BET-PAY pour toute demande relative à vos informations.';}modal.classList.remove('hidden');}function closeClientLegal(){document.getElementById('clientLegalModal')?.classList.add('hidden');}
+function showClientLegal(type){const modal=document.getElementById('clientLegalModal'),title=document.getElementById('clientLegalTitle'),text=document.getElementById('clientLegalText');if(!modal||!title||!text)return;if(type==='terms'){title.textContent='Conditions générales';text.textContent='En créant un compte Recharge-Express, vous confirmez que les informations fournies sont exactes et que vous êtes autorisé à utiliser le compte 1XBET indiqué. Vous êtes responsable de la confidentialité de vos identifiants. Les dépôts et retraits restent soumis aux contrôles de sécurité, aux conditions des opérateurs de paiement et aux règles applicables. Recharge-Express peut suspendre une opération en cas d’anomalie ou de suspicion de fraude.';}else{title.textContent='Politique de confidentialité';text.textContent='Les informations saisies (nom, téléphone, ID-1XBET et adresse e-mail) sont utilisées pour créer et sécuriser votre compte, traiter vos demandes de dépôt et de retrait, vous contacter au sujet des opérations et prévenir les abus. Elles ne doivent être accessibles qu’aux personnes autorisées pour le fonctionnement du service. Vous pouvez contacter le support Recharge-Express pour toute demande relative à vos informations.';}modal.classList.remove('hidden');}function closeClientLegal(){document.getElementById('clientLegalModal')?.classList.add('hidden');}
 function showClientAuthMode(mode){const login=mode==='login';document.getElementById('clientLoginForm').classList.toggle('hidden',!login);document.getElementById('clientRegisterForm').classList.toggle('hidden',login);document.getElementById('clientForgotPasswordForm').classList.add('hidden');document.getElementById('clientOtpForm').classList.add('hidden');document.getElementById('clientPasswordRecoveryForm').classList.add('hidden');document.querySelector('#clientAuth .client-auth-tabs').classList.remove('hidden');document.getElementById('clientLoginTab').classList.toggle('active',login);document.getElementById('clientRegisterTab').classList.toggle('active',!login);document.getElementById('clientAuthTitle').textContent=login?'Connexion client':'Créer un compte client';document.getElementById('clientAuthMessage').classList.remove('show');}
 function clientAuthReady(session){if(adminClientMode){const accountButton=document.querySelector('.bottom button[aria-label="Mon compte"]');if(accountButton){accountButton.classList.add('account-status-online');accountButton.classList.remove('account-status-offline');}const logoutButton=document.getElementById('clientMenuLogout');if(logoutButton)logoutButton.classList.add('hidden');document.getElementById("adminMenuDashboard")?.classList.remove("hidden");return;}if(session&&(String(session.user?.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase()||session.user?.app_metadata?.role==='admin'))session=null;clientSession=session;const accountButton=document.querySelector('.bottom button[aria-label="Mon compte"]');if(accountButton){accountButton.classList.toggle('account-status-online',!!session);accountButton.classList.toggle('account-status-offline',!session);}const logoutButton=document.getElementById('clientMenuLogout');if(logoutButton)logoutButton.classList.toggle('hidden',!session||adminClientMode);const adminMenuButton=document.getElementById("adminMenuDashboard");if(adminMenuButton)adminMenuButton.classList.toggle("hidden",!adminClientMode);const box=document.getElementById('clientSessionBox');if(box){box.classList.toggle('hidden',!session);document.getElementById('clientSessionText').textContent=session?'Connecté avec '+(session.user.email||session.user.phone||'votre compte client') :'';}if(session&&location.hash==='#clientAuth'){clientAuthNextPanel='';history.replaceState({betRechargePanel:null},'',location.pathname+location.search);renderPanelFromHistory();}}
 async function openClientProfile(){try{if(adminClientMode){const {data,error}=await ADMIN_SUPABASE.auth.getUser();if(error||!data?.user)throw error||new Error("Session administrateur introuvable.");const meta=data.user.user_metadata||{};const fields={clientProfileName:meta.full_name||meta.name||"Administrateur",clientProfileEmail:data.user.email||"Non renseigné",clientProfilePhone:meta.phone||"Non renseigné",clientProfileXbet:meta.xbet_id||"Non renseigné"};for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value;}openPanel("clientProfile");return;}let session=clientSession;if(!session?.user?.id){const result=await Promise.race([CLIENT_SUPABASE.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Délai de vérification dépassé")),8000))]);if(result.error)throw result.error;session=result.data?.session||null;clientSession=session;}if(!session?.user?.id||String(session.user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()||session.user.app_metadata?.role==="admin"){clientSession=null;showClientAuthMode("login");openPanel("clientAuth");return;}const meta=session.user.user_metadata||{};const fields={clientProfileName:meta.full_name||meta.name||"Mon compte",clientProfileEmail:session.user.email||"Non renseigné",clientProfilePhone:meta.phone||session.user.phone||"Non renseigné",clientProfileXbet:meta.xbet_id||"Non renseigné"};for(const [id,value] of Object.entries(fields)){const el=document.getElementById(id);if(el)el.textContent=value;}openPanel("clientProfile");}catch(error){console.warn("Ouverture du compte impossible",error);showClientAuthMode("login");openPanel("clientAuth");clientAuthMessage("Impossible de vérifier votre session. Réessayez.");}}
@@ -3415,11 +3415,11 @@ async function installSiteApp(){
    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
  if(isStandalone){
-  alert("BET-PAY est déjà installé sur cet appareil.");
+  alert("Recharge-Express est déjà installé sur cet appareil.");
  }else if(isIos){
-  alert("Pour installer BET-PAY : appuie sur Partager dans Safari, puis sur « Sur l’écran d’accueil » et confirme.");
+  alert("Pour installer Recharge-Express : appuie sur Partager dans Safari, puis sur « Sur l’écran d’accueil » et confirme.");
  }else{
-  alert("L’installation directe n’est pas disponible dans ce navigateur pour le moment. Ouvre BET-PAY dans Chrome et vérifie que le site est à jour, puis réessaie. Sur iPhone, utilise le bouton Partager puis « Sur l’écran d’accueil ».");
+  alert("L’installation directe n’est pas disponible dans ce navigateur pour le moment. Ouvre Recharge-Express dans Chrome et vérifie que le site est à jour, puis réessaie. Sur iPhone, utilise le bouton Partager puis « Sur l’écran d’accueil ».");
  }
 }
 if("serviceWorker" in navigator){
@@ -3517,7 +3517,7 @@ async function adminSignOut(){
 
 
 <script>
-/* Actualisation par glissement vers le bas sur le site et dans l'APK Android BET-PAY. */
+/* Actualisation par glissement vers le bas sur le site et dans l'APK Android Recharge-Express. */
 (function installPullToRefresh(){
  if(document.getElementById("appPullRefresh"))return;
  const indicator=document.createElement("div");
@@ -4104,7 +4104,7 @@ body.theme-night #history .client-transaction-card .transaction-value small{
 
 
 <style id="history-bank-premium-final">
-/* Historique BET-PAY : design bancaire raffiné, référence complète et copie individuelle. */
+/* Historique Recharge-Express : design bancaire raffiné, référence complète et copie individuelle. */
 #history .client-transaction-list{display:grid!important;gap:13px!important;padding:0 3px!important;margin-top:12px!important}
 #history .client-transaction-card,
 #history .client-transaction-card.transaction-card-deposit,
