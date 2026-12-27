@@ -1,4 +1,4 @@
-name: Build Recharge-Express signed Android APK # Rebuild requested for current production web origin
+name: Build BET-PAY signed Android APK # Rebuild requested for current production web origin
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: recharge-express-android-release
+  group: bet-pay-android-release
   cancel-in-progress: true
 
 jobs:
@@ -72,7 +72,7 @@ jobs:
           }
           JAVA
 
-      - name: Generate official Recharge-Express Android icons and splash
+      - name: Generate official BET-PAY Android icons and splash
         run: |
           mkdir -p assets
           cp a_clean_graphic_app_logo_on_a_dark_navy_blue_round.png assets/icon.png
@@ -97,7 +97,7 @@ jobs:
           if count_code != 1 or count_name != 1:
               raise SystemExit("Impossible de définir versionCode/versionName Android")
           path.write_text(source)
-          print(f"Recharge-Express version 1.0.{code} (code {code})")
+          print(f"BET-PAY version 1.0.{code} (code {code})")
           PY
 
       - name: Restore protected release signing key
@@ -163,7 +163,7 @@ jobs:
               "versionCode": n,
               "versionName": f"1.0.{n}",
               "apkUrl": "https://github.com/Bet-Recharge/-Bet-Recharge/releases/latest/download/app-release.apk",
-              "notes": "Améliorations et corrections de Recharge-Express."
+              "notes": "Améliorations et corrections de BET-PAY."
           }
           with open("release-assets/latest.json", "w", encoding="utf-8") as f:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
@@ -172,7 +172,7 @@ jobs:
       - name: Upload signed release APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: recharge-express-android-release
+          name: bet-pay-android-release
           path: android-app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
@@ -181,7 +181,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Recharge-Express 1.0.${{ github.run_number }}
+          name: BET-PAY 1.0.${{ github.run_number }}
           target_commitish: main
           make_latest: true
           generate_release_notes: true
