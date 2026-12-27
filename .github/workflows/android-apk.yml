@@ -1,4 +1,4 @@
-name: Build Recharge-Express Android APK
+name: Build BET-PAY Android APK
 
 on:
   push:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   build-debug:
-    name: Generate and build Recharge-Express debug APK
+    name: Generate and build BET-PAY debug APK
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -51,12 +51,14 @@ jobs:
       - name: Generate native Android project
         run: npx cap add android
 
-      - name: Prepare Recharge-Express launcher and splash assets
+      - name: Prepare BET-PAY launcher icon and startup splash
         run: |
           mkdir -p assets
-          cp a_clean_graphic_app_logo_on_a_dark_navy_blue_round.png assets/logo.png
-          file assets/logo.png
-          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#FFFFFF' --splashBackgroundColor '#245A83' --splashBackgroundColorDark '#245A83'
+          cp bp-logo-site.webp assets/logo.webp
+          magick assets/logo.webp assets/logo.png
+          cp assets/logo.png assets/splash.png
+          file assets/logo.png assets/splash.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#102A53' --splashBackgroundColor '#102A53' --splashBackgroundColorDark '#102A53'
 
       - name: Sync web assets and Capacitor plugins
         run: npx cap sync android
@@ -70,7 +72,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: recharge-express-android-debug
+          name: bet-pay-android-debug
           path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
