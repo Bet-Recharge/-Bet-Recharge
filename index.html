@@ -1940,6 +1940,24 @@ body.theme-night .theme-toggle{background:#263b59;color:#fff}
 #adminLogin .admin-dashboard-actions{gap:8px}
 @media(max-width:430px){.admin-topbar{align-items:flex-start;padding:12px 10px}.admin-topbar-right{gap:7px}.admin-topbar-status{font-size:9px}.admin-topbar-logout{padding:9px 8px;font-size:10px}.admin-topbar-brand strong{font-size:10px}.admin-topbar-logo{width:35px;height:35px}}
 
+
+/* Préserver les deux boutons blancs de l'en-tête de l'accueil : Menu et icône Œil/thème. */
+header .head-icon.menu-trigger,
+header .head-icon.theme-toggle{
+  background:#fff!important;
+  color:#102A53!important;
+  border:1px solid #d8e2ef!important;
+  box-shadow:0 3px 9px #071A3340!important;
+}
+header .head-icon.menu-trigger svg,
+header .head-icon.theme-toggle svg{
+  stroke:#102A53!important;
+}
+header .head-icon.menu-trigger:active,
+header .head-icon.theme-toggle:active{
+  background:#edf3fa!important;
+}
+
 /* Identité BET-PAY — logo RE conservé sans aucune modification */
 :root{--blue:#102A53;--accent:#36C9F5;--ink:#111827}
 header{background:#102A53!important;border-bottom:3px solid #36C9F5!important}
