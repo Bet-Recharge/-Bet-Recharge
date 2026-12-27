@@ -55,7 +55,8 @@ jobs:
         run: |
           mkdir -p assets
           cp bp-logo-site.webp assets/logo.webp
-          magick assets/logo.webp assets/logo.png
+          npm install --no-save --no-audit --no-fund sharp
+          node -e "require('sharp')('assets/logo.webp').png().toFile('assets/logo.png').then(()=>console.log('Logo converted to PNG'))"
           cp assets/logo.png assets/splash.png
           file assets/logo.png assets/splash.png
           npx --yes @capacitor/assets generate --android --iconBackgroundColor '#102A53' --splashBackgroundColor '#102A53' --splashBackgroundColorDark '#102A53'
