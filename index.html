@@ -2505,13 +2505,18 @@ async function adminLoadDashboard(){
   recent.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
   adminRenderTable("adminRecentActivity",recent.slice(0,20),[
    {key:"ref",label:"Référence / Date",render:(v,r)=>adminEscape(v||"—")+"<br><small>"+adminEscape(adminFormatDate(r.created_at))+"</small>",raw:true},
-   {key:"kind",label:"Opération"},
+   {key:"kind",label:"Opération",render:v=>'<span style="display:inline-block;font-weight:800;color:'+(String(v).toLowerCase()==="dépôt"?'#16803c':'#1769c2')+'">'+adminEscape(v)+'</span>',raw:true},
    {key:"client",label:"Client / ID 1XBET",render:(v,r)=>adminEscape(v)+"<br><small>"+adminEscape(r.player||"—")+"</small>",raw:true},
    {key:"amount",label:"Montant"},
    {key:"country",label:"Pays"},
    {key:"phone",label:"Téléphone"},
    {key:"feexpay_status",label:"Statut FeexPay",render:v=>adminStatus(v),raw:true},
-   {key:"operation_status",label:"Statut Dépôt/Retrait",render:v=>adminStatus(v),raw:true}
+   {key:"operation_status",label:"Statut Dépôt/Retrait",render:(v,r)=>{
+    const s=String(v||"").toLowerCase();
+    const validated=["validated","validé","valide","completed","complete","success","successful","paid","credited","xbet_validated"].includes(s);
+    if(validated)return '<span style="display:inline-block;font-weight:800;color:'+(r.kind==="Dépôt"?'#16803c':'#1769c2')+'">'+(r.kind==="Dépôt"?"Dépôt - Validé":"Retrait - Validé")+'</span>';
+    return adminStatus(v);
+   },raw:true}
   ],"Aucune activité enregistrée pour le moment.");
  }catch(error){
   if(errorBox){errorBox.textContent=error.message||"Impossible de charger les données administrateur.";errorBox.classList.add("show");}
