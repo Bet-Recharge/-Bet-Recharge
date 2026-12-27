@@ -1893,7 +1893,7 @@ body.theme-night .admin-client-unverified{background:#59451b;color:#ffdf8a}
 body.theme-night .theme-toggle{background:#263b59;color:#fff}
 .theme-toggle:focus-visible{outline:2px solid #4d5fe8;outline-offset:3px}
 </style>
-</head>
+<style id="admin-client-area-navigation">.admin-dashboard-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.admin-client-access,.admin-return-button{border:1px solid #cbd8e9;border-radius:10px;background:#102a53;color:#fff;padding:11px 12px;font-size:12px;font-weight:800;cursor:pointer}.admin-return-button{display:block;width:100%;margin:0 0 16px;text-align:center;font-size:13px;padding:13px}.admin-return-button.hidden{display:none!important}@media(max-width:390px){.admin-dashboard-actions{gap:5px}.admin-client-access,.admin-refresh{padding:10px 9px;font-size:11px}}</style></head>
 <body>
 <div class="reload-screen" role="status" aria-label="Chargement en cours"><span class="reload-spinner"></span></div>
 <!-- app-ready est ajouté après la restauration de la page demandée. -->
@@ -1901,6 +1901,7 @@ body.theme-night .theme-toggle{background:#263b59;color:#fff}
 <div class="app" id="appView">
 <header><button class="head-icon menu-trigger" type="button" onclick="openMenu()" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand">Recharge - Express</div><button class="head-icon theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Activer le thème bleu nuit" title="Changer le thème"><svg id="themeToggleIcon" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></header>
 <main id="homePage">
+<button type="button" id="adminReturnButton" class="admin-return-button hidden" onclick="adminReturnToDashboard()">← Retour au tableau de bord administrateur</button>
 <section class="balance">
 <div class="address-card">
 <div class="label">DÉPÔT &amp; RETRAIT INSTANTANÉ</div>
@@ -2043,7 +2044,7 @@ body.theme-night .theme-toggle{background:#263b59;color:#fff}
  <div class="notice show" style="background:#e0f5e5;border-color:#b9dfc5;color:#176b39">Connexion administrateur réussie.</div>
  <div class="admin-dashboard-heading">
   <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de Recharge - Express</p></div>
-  <button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button>
+  <div class="admin-dashboard-actions"><button type="button" class="admin-client-access" onclick="adminOpenClientArea()">⌂ Espace client</button><button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button></div>
  </div>
  <div id="adminDashboardError" class="notice" role="alert"></div>
  <button type="button" class="head-icon menu-trigger admin-mobile-menu-button" aria-label="Ouvrir le menu administrateur" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -2207,6 +2208,7 @@ CLIENT_SUPABASE.auth.onAuthStateChange((event,session)=>{clientAuthReady(session
 
 function showAdminAuthenticated(user){
  const allowed=String(user?.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase()&&user?.app_metadata?.role==="admin";
+ const homeReturn=document.getElementById("adminReturnButton");if(homeReturn)homeReturn.classList.toggle("hidden",!allowed);
  document.getElementById("adminLoginForm").classList.add("hidden");
  document.getElementById("adminAuthenticated").classList.toggle("hidden",!allowed);
  document.getElementById("adminPreviewNote").classList.add("hidden");
@@ -2216,6 +2218,21 @@ function showAdminAuthenticated(user){
   document.getElementById("adminPassword").value="";
   adminLoadDashboard();
  }
+}
+function adminOpenClientArea(){
+ ADMIN_SUPABASE.auth.getUser().then(({data,error})=>{
+  if(error||!data?.user||String(data.user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()||data.user.app_metadata?.role!=="admin"){alert("Session administrateur non valide. Reconnectez-vous.");return;}
+  history.pushState({betRechargePanel:null,adminClientView:true},"",location.pathname+location.search);
+  renderPanelFromHistory();document.getElementById("adminReturnButton")?.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+}
+function adminReturnToDashboard(){
+ ADMIN_SUPABASE.auth.getUser().then(({data,error})=>{
+  if(error||!data?.user||String(data.user.email||"").toLowerCase()!==ADMIN_EMAIL.toLowerCase()||data.user.app_metadata?.role!=="admin"){alert("Session administrateur non valide. Reconnectez-vous.");return;}
+  history.pushState({betRechargePanel:"adminLogin"},"",location.pathname+location.search+"#adminLogin");
+  renderPanelFromHistory();showAdminAuthenticated(data.user);
+ });
 }
 function adminEscape(value){
  return String(value??"").replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});
