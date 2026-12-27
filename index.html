@@ -2484,18 +2484,34 @@ async function adminLoadDashboard(){
    {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
   ],"Aucun paiement enregistré.");
   const recent=[];
-  rows(operations).forEach(r=>recent.push({kind:r.operation_type==="depot"?"Opération dépôt":"Opération retrait",ref:r.reference,player:"—",amount:adminFormatAmount(r.amount,r.currency),status:r.status,created_at:r.created_at}));
-  rows(deposits).forEach(r=>recent.push({kind:"Dépôt XBET",ref:r.payment_reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
-  rows(withdrawals).forEach(r=>recent.push({kind:"Retrait XBET",ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.requested_amount_fcfa),status:r.status,created_at:r.created_at}));
-  payments.forEach(r=>recent.push({kind:"Paiement "+r.payment_provider,ref:r.reference,player:r.player_id,amount:adminFormatAmount(r.amount_fcfa),status:r.status,created_at:r.created_at}));
+  const clientByXbetId=new Map(rows(clients).map(client=>[String(client.xbet_id||""),client]));
+  const feexByReference=new Map(payments.map(payment=>[String(payment.reference||""),payment]));
+  rows(deposits).forEach(r=>{
+   const ref=String(r.payment_reference||"");
+   const payment=feexByReference.get(ref);
+   const client=clientByXbetId.get(String(r.player_id||""));
+   recent.push({ref,created_at:r.created_at,kind:"Dépôt",player:r.player_id||"—",client:client?.full_name||"—",amount:adminFormatAmount(r.amount_fcfa),country:r.country||"—",phone:payment?.phone||client?.whatsapp_phone||"—",feexpay_status:payment?.status||"—",operation_status:r.status||"—"});
+  });
+  rows(withdrawals).forEach(r=>{
+   const client=clientByXbetId.get(String(r.player_id||""));
+   recent.push({ref:r.reference,created_at:r.created_at,kind:"Retrait",player:r.player_id||"—",client:r.customer_name||client?.full_name||"—",amount:adminFormatAmount(r.requested_amount_fcfa),country:r.country||"—",phone:r.phone||client?.whatsapp_phone||"—",feexpay_status:"—",operation_status:r.status||"—"});
+  });
+  const recentRefs=new Set(recent.map(r=>String(r.ref||"")));
+  rows(operations).forEach(r=>{
+   const ref=String(r.reference||"");
+   if(recentRefs.has(ref))return;
+   recent.push({ref,created_at:r.created_at,kind:r.operation_type==="depot"?"Dépôt":"Retrait",player:"—",client:"—",amount:adminFormatAmount(r.amount,r.currency),country:"—",phone:"—",feexpay_status:feexByReference.get(ref)?.status||"—",operation_status:r.status||"—"});
+  });
   recent.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
   adminRenderTable("adminRecentActivity",recent.slice(0,20),[
-   {key:"kind",label:"Activité"},
-   {key:"ref",label:"Référence"},
-   {key:"player",label:"ID client"},
+   {key:"ref",label:"Référence / Date",render:(v,r)=>adminEscape(v||"—")+"<br><small>"+adminEscape(adminFormatDate(r.created_at))+"</small>",raw:true},
+   {key:"kind",label:"Opération"},
+   {key:"client",label:"Client / ID 1XBET",render:(v,r)=>adminEscape(v)+"<br><small>"+adminEscape(r.player||"—")+"</small>",raw:true},
    {key:"amount",label:"Montant"},
-   {key:"status",label:"Statut",render:v=>adminStatus(v),raw:true},
-   {key:"created_at",label:"Date",render:v=>adminFormatDate(v)}
+   {key:"country",label:"Pays"},
+   {key:"phone",label:"Téléphone"},
+   {key:"feexpay_status",label:"Statut FeexPay",render:v=>adminStatus(v),raw:true},
+   {key:"operation_status",label:"Statut Dépôt/Retrait",render:v=>adminStatus(v),raw:true}
   ],"Aucune activité enregistrée pour le moment.");
  }catch(error){
   if(errorBox){errorBox.textContent=error.message||"Impossible de charger les données administrateur.";errorBox.classList.add("show");}
