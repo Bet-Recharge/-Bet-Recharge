@@ -2025,7 +2025,7 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 </style>
 
 <style id="bet-pay-deposit-withdraw-blink-contours">
-/* Contours clignotants renforcés, avec un dépôt vert nettement plus visible. */
+/* Version 1 : contour lumineux doux et élégant autour de Dépôt et Retrait. */
 #homePage .actions .action.deposit,
 #homePage .actions .action.withdraw{
   position:relative!important;
@@ -2035,28 +2035,28 @@ header .brand span,.menu-heading strong span,.admin-brand span{color:#36C9F5!imp
 #homePage .actions .action.withdraw::after{
   content:"";
   position:absolute;
-  inset:-6px;
-  border:4px solid currentColor;
-  border-radius:24px;
+  inset:-4px;
+  border:2px solid currentColor;
+  border-radius:22px;
   pointer-events:none;
-  opacity:1;
-  animation:betPayActionContourBlink .75s steps(2,end) infinite;
+  opacity:.45;
+  animation:betPayActionContourSoft 2s ease-in-out infinite;
 }
 #homePage .actions .action.deposit::after{
-  color:#00ff5e;
-  box-shadow:0 0 7px 3px #00ff5e,0 0 18px 7px rgba(0,255,94,.95),0 0 30px 10px rgba(0,255,94,.55),inset 0 0 8px rgba(0,255,94,.65);
+  color:#20d86a;
+  box-shadow:0 0 5px 1px rgba(32,216,106,.38);
 }
 #homePage .actions .action.withdraw::after{
-  color:#ff3434;
-  box-shadow:0 0 9px 2px rgba(255,52,52,.9),inset 0 0 5px rgba(255,52,52,.35);
+  color:#ff5555;
+  box-shadow:0 0 5px 1px rgba(255,85,85,.38);
 }
-@keyframes betPayActionContourBlink{
-  0%,100%{opacity:.18}
-  50%{opacity:1}
+@keyframes betPayActionContourSoft{
+  0%,100%{opacity:.28;filter:brightness(.9)}
+  50%{opacity:.9;filter:brightness(1.15)}
 }
 @media(prefers-reduced-motion:reduce){
   #homePage .actions .action.deposit::after,
-  #homePage .actions .action.withdraw::after{animation:none;opacity:1}
+  #homePage .actions .action.withdraw::after{animation:none;opacity:.65}
 }
 </style>
 
