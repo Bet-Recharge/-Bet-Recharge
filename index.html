@@ -1849,10 +1849,11 @@ body.theme-night .admin-client-help{color:#c1ccda}
 body.theme-night .admin-client-verified{background:#174a31;color:#9be6b4}
 body.theme-night .admin-client-unverified{background:#59451b;color:#ffdf8a}
 
-/* Barre supérieure : un seul accès Espace client, placé à côté de Déconnexion. */
+/* Entête : déconnexion à droite, accès client conservé près du titre. */
 .admin-page-toolbar-left{display:none!important}
-.admin-page-toolbar-actions .admin-client-access-primary{background:#102a53!important;color:#fff!important;border:1px solid #102a53!important;border-radius:12px!important;padding:12px 14px!important;font-size:12px;font-weight:800}
-@media(max-width:430px){.admin-page-toolbar-actions .admin-client-access-primary{padding:10px 9px!important;font-size:10px}}
+#adminLogin .admin-dashboard-actions .admin-client-access-primary{background:linear-gradient(135deg,#102a53 0%,#174477 100%)!important;color:#fff!important;border:1px solid #1b5b91!important;border-radius:12px!important;padding:11px 14px!important;font-size:12px;font-weight:800;box-shadow:0 4px 10px #102a5322}
+#adminLogin .admin-dashboard-actions .admin-refresh{background:#edf5fc!important;color:#102a53!important;border:1px solid #d5e5f4!important;border-radius:12px!important;padding:11px 13px!important;font-weight:800}
+@media(max-width:430px){#adminLogin .admin-dashboard-actions .admin-client-access-primary,#adminLogin .admin-dashboard-actions .admin-refresh{padding:10px 9px!important;font-size:10px}}
 /* Présentation du tableau de bord inspirée du modèle validé */
 #adminLogin .admin-login-card.admin-dashboard-mode{padding:24px 18px!important;background:#fff!important;border:1px solid #e4eaf2!important;border-radius:22px!important}
 .admin-page-brand{display:flex;align-items:center;gap:12px;margin:0 0 20px}
@@ -2090,10 +2091,10 @@ body.theme-night .theme-toggle{background:#263b59;color:#fff}
 </form>
 <div id="adminAuthenticated" class="hidden" style="text-align:left">
   <div class="admin-page-brand"><img src="/assets/recharge-express-official-logo.webp" alt="Logo officiel Recharge-Express"><div><strong>RECHARGE-EXPRESS</strong><span>Espace administrateur</span></div></div>
-  <div class="admin-page-toolbar"><div class="admin-page-toolbar-left" aria-hidden="true"></div><div class="admin-page-toolbar-actions"><button type="button" class="admin-client-access admin-client-access-primary" onclick="adminOpenClientArea()">⌂ Espace client</button><button type="button" class="admin-topbar-logout" onclick="adminSignOut()">Déconnexion</button></div></div>
+  <div class="admin-page-toolbar"><div class="admin-page-toolbar-left" aria-hidden="true"></div><div class="admin-page-toolbar-actions"><button type="button" class="admin-topbar-logout" onclick="adminSignOut()">Déconnexion</button></div></div>
   <div class="admin-page-divider"></div><div class="admin-dashboard-heading">
   <div><h3>Tableau de bord</h3><p>Gestion et suivi des activités de Recharge - Express</p></div>
-  <div class="admin-dashboard-actions"><button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button></div>
+  <div class="admin-dashboard-actions"><button type="button" class="admin-client-access admin-client-access-primary" onclick="adminOpenClientArea()">⌂ Espace client</button><button type="button" class="admin-refresh" onclick="adminLoadDashboard()">↻ Actualiser</button></div>
  </div>
  <div id="adminDashboardError" class="notice" role="alert"></div>
  <button type="button" class="head-icon menu-trigger admin-mobile-menu-button" aria-label="Ouvrir le menu administrateur" aria-expanded="false" aria-controls="adminSidebar" onclick="adminToggleMenu()"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
